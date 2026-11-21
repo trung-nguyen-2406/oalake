@@ -17,7 +17,7 @@ export GSA_EMAIL="${GSA}@${PROJECT_ID}.iam.gserviceaccount.com"
 export SVC_MACHINE="e2-standard-4"
 export WORK_MACHINE="e2-highmem-4"
 export WORK_NODES="2"
-export DISK_GB="100"
+export DISK_GB="60"
 
 # gcloud dùng đúng project kể cả khi Cloud Shell mở phiên mới chưa chọn project.
 export CLOUDSDK_CORE_PROJECT="$PROJECT_ID"
