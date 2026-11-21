@@ -1,0 +1,52 @@
+# Spark History Server: đọc event log ở gs://BUCKET/spark-events để xem lại DAG, SQL plan, task của job đã xong.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-history
+  namespace: lake
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: spark-history}
+  template:
+    metadata:
+      labels: {app: spark-history}
+    spec:
+      nodeSelector: {pool: svc}
+      containers:
+        - name: history
+          image: ${SPARK_IMAGE}
+          imagePullPolicy: Always
+          command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+          env:
+            - {name: GOOGLE_APPLICATION_CREDENTIALS, value: /etc/gcp/key.json}
+            - name: SPARK_HISTORY_OPTS
+              value: >-
+                -Dspark.history.fs.logDirectory=gs://${BUCKET}/spark-events
+                -Dspark.history.fs.update.interval=30s
+                -Dspark.history.ui.port=18080
+                -Dspark.hadoop.fs.gs.impl=com.google.cloud.hadoop.fs.gcs.GoogleHadoopFileSystem
+                -Dspark.hadoop.fs.AbstractFileSystem.gs.impl=com.google.cloud.hadoop.fs.gcs.GoogleHadoopFS
+                -Dspark.hadoop.google.cloud.auth.service.account.enable=true
+                -Dspark.hadoop.google.cloud.auth.service.account.json.keyfile=/etc/gcp/key.json
+          ports:
+            - containerPort: 18080
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 1500Mi}
+          volumeMounts:
+            - {name: gcp-key, mountPath: /etc/gcp, readOnly: true}
+      volumes:
+        - name: gcp-key
+          secret: {secretName: gcp-key}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-history
+  namespace: lake
+spec:
+  selector: {app: spark-history}
+  ports:
+    - port: 18080
+      targetPort: 18080

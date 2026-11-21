@@ -1,0 +1,78 @@
+# Superset 1 replica, metadata trong Postgres, không Redis/Celery (đủ cho demo).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: superset-config
+  namespace: lake
+data:
+  superset_config.py: |
+    import os
+    SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
+    SQLALCHEMY_DATABASE_URI = "postgresql+psycopg2://lake:lakepass@postgres.lake.svc.cluster.local:5432/superset"
+    # Chỉ truy cập qua kubectl port-forward / Cloud Shell Web Preview nên tắt các lớp chặn gây lỗi sau proxy.
+    WTF_CSRF_ENABLED = False
+    TALISMAN_ENABLED = False
+    ENABLE_PROXY_FIX = True
+    ROW_LIMIT = 50000
+    SQLLAB_TIMEOUT = 300
+    SUPERSET_WEBSERVER_TIMEOUT = 300
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: superset
+  namespace: lake
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: superset}
+  template:
+    metadata:
+      labels: {app: superset}
+    spec:
+      nodeSelector: {pool: svc}
+      containers:
+        - name: superset
+          image: ${SUPERSET_IMAGE}
+          imagePullPolicy: Always
+          command: ["/bin/sh", "-c"]
+          args:
+            - >-
+              superset db upgrade &&
+              (superset fab create-admin --username admin --firstname Lake --lastname Admin
+              --email admin@example.com --password "$ADMIN_PASSWORD" || true) &&
+              superset init &&
+              gunicorn --bind 0.0.0.0:8088 --workers 2 --worker-class gthread --threads 8
+              --timeout 300 "superset.app:create_app()"
+          env:
+            - {name: SUPERSET_CONFIG_PATH, value: /app/pythonpath/superset_config.py}
+            - name: SUPERSET_SECRET_KEY
+              valueFrom: {secretKeyRef: {name: superset-secret, key: SECRET_KEY}}
+            - name: ADMIN_PASSWORD
+              valueFrom: {secretKeyRef: {name: superset-secret, key: ADMIN_PASSWORD}}
+          ports:
+            - containerPort: 8088
+          readinessProbe:
+            httpGet: {path: /health, port: 8088}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 30
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 2Gi}
+          volumeMounts:
+            - {name: config, mountPath: /app/pythonpath}
+      volumes:
+        - name: config
+          configMap: {name: superset-config}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: superset
+  namespace: lake
+spec:
+  selector: {app: superset}
+  ports:
+    - port: 8088
+      targetPort: 8088

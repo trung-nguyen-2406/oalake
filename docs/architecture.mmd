@@ -1,0 +1,39 @@
+%% Sơ đồ kiến trúc cho báo cáo và slide. Dán vào https://mermaid.live rồi Export PNG/SVG.
+flowchart LR
+  subgraph SRC["Nguồn"]
+    OA["OpenAlex public snapshot<br/>s3://openalex/data/jsonl"]
+  end
+  subgraph GKE["GKE us-central1-a · namespace lake"]
+    subgraph SVC["pool svc · 1 x e2-standard-4"]
+      PG[("PostgreSQL 16<br/>Iceberg JDBC catalog")]
+      DRV["Spark driver"]
+      TC["Trino coordinator"]
+      SS["Superset"]
+      HS["Spark History Server"]
+      OP["Spark Operator"]
+    end
+    subgraph WORK["pool work · 2 x e2-highmem-4"]
+      DL["Downloader Job"]
+      EX["4 Spark executor<br/>2 core, 9g mỗi executor"]
+      TW["2 Trino worker"]
+    end
+  end
+  subgraph GCS["Google Cloud Storage · bucket PROJECT-lake"]
+    RAW["raw/openalex<br/>JSONL.gz + selection.json"]
+    WH["warehouse (Iceberg)<br/>bronze · silver · gold · layouts · meta"]
+    EV["spark-events"]
+    XP["experiments/plans"]
+  end
+  OA -->|"stream 8 luồng"| DL --> RAW
+  RAW -->|"etl_bronze"| EX
+  EX <-->|"đọc / ghi Parquet"| WH
+  OP -->|"tạo pod"| DRV
+  DRV -->|"lập lịch task"| EX
+  DRV -->|"commit bảng"| PG
+  DRV --> EV
+  DRV --> XP
+  EV --> HS
+  TC -->|"tra metadata"| PG
+  TC --> TW
+  TW -->|"đọc Parquet"| WH
+  SS -->|"SQL"| TC

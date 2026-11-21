@@ -1,0 +1,105 @@
+%% ERD lớp silver. Dán vào https://mermaid.live để xuất PNG/SVG cho báo cáo.
+erDiagram
+    WORKS ||--o{ WORK_TOPICS : "has topics"
+    TOPICS ||--o{ WORK_TOPICS : "assigned to"
+    WORKS ||--o{ WORK_AUTHORSHIPS : "has authorships"
+    WORK_AUTHORSHIPS ||--o{ AUTHORSHIP_INSTITUTIONS : "affiliated with"
+    INSTITUTIONS ||--o{ AUTHORSHIP_INSTITUTIONS : "employs"
+    WORKS ||--o{ WORK_INSTITUTIONS : "derived distinct"
+    INSTITUTIONS ||--o{ WORK_INSTITUTIONS : "produces"
+    WORKS ||--o{ WORK_COUNTRIES : "derived distinct"
+    WORKS ||--o{ WORK_REFERENCES : "cites (citing_work_id)"
+    WORKS |o--o{ WORK_REFERENCES : "cited by (cited_work_id, may be outside subset)"
+    SOURCES |o--o{ WORKS : "publishes (source_id nullable)"
+    TOPICS |o--o{ WORKS : "primary topic (nullable)"
+
+    WORKS {
+        bigint work_id PK
+        string doi
+        int publication_year
+        date publication_date
+        string type
+        string language
+        bigint cited_by_count
+        boolean is_oa
+        string oa_status
+        bigint source_id FK
+        bigint primary_topic_id FK
+        boolean is_retracted
+        int n_authors
+        int n_institutions
+        int n_countries
+        int n_topics
+        int n_refs
+        int tier
+    }
+    WORK_TOPICS {
+        bigint work_id PK
+        bigint topic_id PK
+        double score
+        int rank
+        boolean is_primary
+        int tier
+    }
+    WORK_AUTHORSHIPS {
+        bigint work_id PK
+        int author_seq PK
+        bigint author_id
+        string author_position
+        boolean is_corresponding
+        int n_institutions
+        bigint first_institution_id FK
+        int tier
+    }
+    AUTHORSHIP_INSTITUTIONS {
+        bigint work_id PK
+        int author_seq PK
+        bigint institution_id PK
+        bigint author_id
+        int tier
+    }
+    WORK_INSTITUTIONS {
+        bigint work_id PK
+        bigint institution_id PK
+        int tier
+    }
+    WORK_COUNTRIES {
+        bigint work_id PK
+        string country_code PK
+        int tier
+    }
+    WORK_REFERENCES {
+        bigint citing_work_id PK
+        bigint cited_work_id PK
+        int tier
+    }
+    INSTITUTIONS {
+        bigint institution_id PK
+        string display_name
+        string ror
+        string country_code
+        string type
+        bigint works_count
+        bigint cited_by_count
+    }
+    TOPICS {
+        bigint topic_id PK
+        string display_name
+        bigint subfield_id
+        string subfield_name
+        bigint field_id
+        string field_name
+        bigint domain_id
+        string domain_name
+        bigint works_count
+    }
+    SOURCES {
+        bigint source_id PK
+        string display_name
+        string type
+        boolean is_oa
+        boolean is_in_doaj
+        string host_organization_name
+        string country_code
+        bigint works_count
+    }

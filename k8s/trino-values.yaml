@@ -1,0 +1,48 @@
+# Values cho Helm chart trino/trino 1.40.0 (Trino 476).
+# 1 coordinator ở pool svc + 2 worker ở pool work. Catalog "lake" trỏ vào cùng Iceberg JDBC catalog với Spark.
+image:
+  tag: "476"
+server:
+  workers: 2
+  config:
+    query:
+      maxMemory: "4GB"
+coordinator:
+  jvm:
+    maxHeapSize: "2G"
+  config:
+    query:
+      maxMemoryPerNode: "1GB"
+  resources:
+    requests: {cpu: 500m, memory: 3Gi}
+    limits: {memory: 3Gi}
+  nodeSelector:
+    pool: svc
+worker:
+  jvm:
+    maxHeapSize: "4G"
+  config:
+    query:
+      maxMemoryPerNode: "2GB"
+  resources:
+    requests: {cpu: 100m, memory: 5Gi}
+    limits: {memory: 5Gi}
+  nodeSelector:
+    pool: work
+catalogs:
+  lake: |
+    connector.name=iceberg
+    iceberg.catalog.type=jdbc
+    iceberg.jdbc-catalog.catalog-name=lake
+    iceberg.jdbc-catalog.driver-class=org.postgresql.Driver
+    iceberg.jdbc-catalog.connection-url=jdbc:postgresql://postgres.lake.svc.cluster.local:5432/iceberg
+    iceberg.jdbc-catalog.connection-user=lake
+    iceberg.jdbc-catalog.connection-password=lakepass
+    iceberg.jdbc-catalog.default-warehouse-dir=gs://${BUCKET}/warehouse
+    fs.native-gcs.enabled=true
+    gcs.project-id=${PROJECT_ID}
+    gcs.json-key-file-path=/etc/gcp/key.json
+secretMounts:
+  - name: gcp-key
+    secretName: gcp-key
+    path: /etc/gcp
