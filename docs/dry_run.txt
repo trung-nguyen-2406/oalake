@@ -1,0 +1,14 @@
+== Đọc manifest OpenAlex ==
+  release date: 2026-10-14  format: jsonl
+  works (toàn bộ snapshot)     files=  1898  size=  675.30 GB  records= 464,765,485
+== Works được chọn ==
+  tier 1                       files=    28  size=   10.08 GB  records=   7,210,633
+  tier 2                       files=    27  size=   10.20 GB  records=   6,088,261
+  tier 3                       files=    52  size=   20.24 GB  records=  13,462,100
+  tổng subset                  files=   107  size=   40.52 GB  records=  26,760,994
+  tỷ lệ lấy mẫu: 6.0002% dung lượng, 5.7580% bản ghi
+== Dimension (tải toàn bộ) ==
+  institutions                 files=    83  size=    0.20 GB  records=     143,455
+  topics                       files=     6  size=    0.01 GB  records=       4,516
+  sources                      files=   136  size=    0.36 GB  records=     268,629
+DRY RUN: không tải gì.
