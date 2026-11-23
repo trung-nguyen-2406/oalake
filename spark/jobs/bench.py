@@ -210,7 +210,7 @@ def stage_metrics(spark, label):
     return out
 
 
-def measure(spark, exp, variant, rep, sql, cols, conf, n_exec):
+def measure(spark, exp, variant, rep, sql, cols, conf, n_exec, table="lake.meta.bench_results"):
     sc = spark.sparkContext
     applied = {**DEFAULTS, **conf}
     for k, v in applied.items():
@@ -245,7 +245,7 @@ def measure(spark, exp, variant, rep, sql, cols, conf, n_exec):
            m["task_read_p50_mb"], m["task_read_max_mb"], join_ops, n_exch, json.dumps(conf),
            sc.applicationId, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     spark.conf.set("spark.sql.adaptive.enabled", "true")
-    spark.createDataFrame([rec], RESULT_SCHEMA).writeTo("lake.meta.bench_results").append()
+    spark.createDataFrame([rec], RESULT_SCHEMA).writeTo(table).append()
     print(f"RESULT {label:<44} wall={wall:8.1f}s rows={row['out_rows']:>10} checksum={row['checksum']} "
           f"shuffleR={m['shuffle_read_mb'] or 0:9.0f}MB spill={m['spill_disk_mb'] or 0:7.0f}MB "
           f"task p50/max={m['task_p50_s']}/{m['task_max_s']}s joins={join_ops} exch={n_exch}", flush=True)
@@ -257,12 +257,14 @@ def main():
     ap.add_argument("--exp", required=True, choices=["e1", "e2", "e3", "e4", "e5", "e6"])
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--variant", default="clean", help="chỉ dùng cho e6: clean | fault_early | fault_late")
+    ap.add_argument("--table", default="lake.meta.bench_results",
+                    help="bảng ghi kết quả; e2e_check.sh dùng lake.meta.bench_smoke để không lẫn số thật")
     ap.add_argument("--only", default="", help="chỉ chạy các biến thể có tên chứa chuỗi này (ngăn bằng dấu phẩy)")
     args = ap.parse_args()
 
     spark = get_spark(f"bench-{args.exp}")
     spark.sql("CREATE NAMESPACE IF NOT EXISTS lake.meta")
-    spark.sql(f"CREATE TABLE IF NOT EXISTS lake.meta.bench_results ({RESULT_SCHEMA}) USING iceberg")
+    spark.sql(f"CREATE TABLE IF NOT EXISTS {args.table} ({RESULT_SCHEMA}) USING iceberg")
     n_exec = wait_for_executors(spark)
     print(f"executors={n_exec} app={spark.sparkContext.applicationId}")
 
@@ -288,7 +290,7 @@ def main():
         for name, sql, cols, conf in vs:
             if args.exp == "e6" and args.variant.startswith("fault"):
                 print("E6_FAULT_WINDOW_START", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), flush=True)
-            recs.append(measure(spark, args.exp, name, rep, sql, cols, conf, n_exec))
+            recs.append(measure(spark, args.exp, name, rep, sql, cols, conf, n_exec, args.table))
 
     if args.exp == "e6":
         print("== EXECUTORS (kể cả đã chết) ==")

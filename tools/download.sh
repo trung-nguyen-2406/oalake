@@ -2,7 +2,7 @@
 # Chạy downloader như một Kubernetes Job trong cụm (S3 public -> GCS, không qua máy cá nhân).
 #   tools/download.sh [tham số của download_openalex.py]
 # Ví dụ: tools/download.sh --tiers-gb 1          (pilot ~1 GB)
-#        tools/download.sh --tiers-gb 10,20,40   (đầy đủ)
+#        tools/download.sh --tiers-gb 10,20,30   (đầy đủ)
 set -euo pipefail
 cd "$(dirname "$0")/.." && source env.sh
 tools/sync_jobs.sh
@@ -21,7 +21,6 @@ spec:
   template:
     spec:
       restartPolicy: Never
-      nodeSelector: {pool: work}
       containers:
         - name: dl
           image: ${SPARK_IMAGE}
@@ -44,4 +43,5 @@ YAML
 kubectl -n "$NS" wait --for=condition=Ready pod -l job-name=oa-download --timeout=300s || true
 mkdir -p logs
 kubectl -n "$NS" logs -f job/oa-download | tee "logs/download-$(date +%Y%m%d-%H%M%S).log"
-kubectl -n "$NS" get job oa-download
+# Trả mã lỗi khác 0 nếu Job thất bại (để e2e_check.sh biết)
+kubectl -n "$NS" wait --for=condition=complete job/oa-download --timeout=120s
