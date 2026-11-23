@@ -22,6 +22,6 @@ export DISK_GB="60"
 # gcloud dùng đúng project kể cả khi Cloud Shell mở phiên mới chưa chọn project.
 export CLOUDSDK_CORE_PROJECT="$PROJECT_ID"
 
-if [ "$PROJECT_ID" = "oalake-1742" ]; then
+if [ "$PROJECT_ID" = "CHANGE_ME" ]; then
   echo "!! Chưa đặt PROJECT_ID trong env.sh" >&2
 fi
