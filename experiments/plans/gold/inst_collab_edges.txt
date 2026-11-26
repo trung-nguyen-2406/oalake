@@ -1,0 +1,164 @@
+
+    WITH wi AS (
+      SELECT wi.work_id, wi.institution_id
+      FROM lake.silver.work_institutions wi JOIN lake.silver.works w ON w.work_id = wi.work_id
+      WHERE w.publication_year BETWEEN 2000 AND 2025 AND w.n_institutions BETWEEN 2 AND 100)
+    SELECT a.institution_id AS inst_a, b.institution_id AS inst_b, count(*) AS n_works
+    FROM wi a JOIN wi b ON a.work_id = b.work_id AND a.institution_id < b.institution_id
+    GROUP BY a.institution_id, b.institution_id
+
+== Physical Plan ==
+AdaptiveSparkPlan (28)
++- HashAggregate (27)
+   +- Exchange (26)
+      +- HashAggregate (25)
+         +- Project (24)
+            +- SortMergeJoin Inner (23)
+               :- Project (11)
+               :  +- SortMergeJoin Inner (10)
+               :     :- Sort (4)
+               :     :  +- Exchange (3)
+               :     :     +- Filter (2)
+               :     :        +- BatchScan lake.silver.work_institutions (1)
+               :     +- Sort (9)
+               :        +- Exchange (8)
+               :           +- Project (7)
+               :              +- Filter (6)
+               :                 +- BatchScan lake.silver.works (5)
+               +- Project (22)
+                  +- SortMergeJoin Inner (21)
+                     :- Sort (15)
+                     :  +- Exchange (14)
+                     :     +- Filter (13)
+                     :        +- BatchScan lake.silver.work_institutions (12)
+                     +- Sort (20)
+                        +- Exchange (19)
+                           +- Project (18)
+                              +- Filter (17)
+                                 +- BatchScan lake.silver.works (16)
+
+
+(1) BatchScan lake.silver.work_institutions
+Output [2]: [work_id#2497L, institution_id#2498L]
+lake.silver.work_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [2]: [work_id#2497L, institution_id#2498L]
+Condition : (isnotnull(work_id#2497L) AND isnotnull(institution_id#2498L))
+
+(3) Exchange
+Input [2]: [work_id#2497L, institution_id#2498L]
+Arguments: hashpartitioning(work_id#2497L, 200), ENSURE_REQUIREMENTS, [plan_id=3665]
+
+(4) Sort
+Input [2]: [work_id#2497L, institution_id#2498L]
+Arguments: [work_id#2497L ASC NULLS FIRST], false, 0
+
+(5) BatchScan lake.silver.works
+Output [3]: [work_id#2500L, publication_year#2502, n_institutions#2513]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, n_institutions IS NOT NULL, publication_year >= 2000, publication_year <= 2025, n_institutions >= 2, n_institutions <= 100, work_id IS NOT NULL, groupedBy=]
+
+(6) Filter
+Input [3]: [work_id#2500L, publication_year#2502, n_institutions#2513]
+Condition : ((((((isnotnull(publication_year#2502) AND isnotnull(n_institutions#2513)) AND (publication_year#2502 >= 2000)) AND (publication_year#2502 <= 2025)) AND (n_institutions#2513 >= 2)) AND (n_institutions#2513 <= 100)) AND isnotnull(work_id#2500L))
+
+(7) Project
+Output [1]: [work_id#2500L]
+Input [3]: [work_id#2500L, publication_year#2502, n_institutions#2513]
+
+(8) Exchange
+Input [1]: [work_id#2500L]
+Arguments: hashpartitioning(work_id#2500L, 200), ENSURE_REQUIREMENTS, [plan_id=3666]
+
+(9) Sort
+Input [1]: [work_id#2500L]
+Arguments: [work_id#2500L ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [work_id#2497L]
+Right keys [1]: [work_id#2500L]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [2]: [work_id#2497L, institution_id#2498L]
+Input [3]: [work_id#2497L, institution_id#2498L, work_id#2500L]
+
+(12) BatchScan lake.silver.work_institutions
+Output [2]: [work_id#2559L, institution_id#2560L]
+lake.silver.work_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=]
+
+(13) Filter
+Input [2]: [work_id#2559L, institution_id#2560L]
+Condition : (isnotnull(work_id#2559L) AND isnotnull(institution_id#2560L))
+
+(14) Exchange
+Input [2]: [work_id#2559L, institution_id#2560L]
+Arguments: hashpartitioning(work_id#2559L, 200), ENSURE_REQUIREMENTS, [plan_id=3672]
+
+(15) Sort
+Input [2]: [work_id#2559L, institution_id#2560L]
+Arguments: [work_id#2559L ASC NULLS FIRST], false, 0
+
+(16) BatchScan lake.silver.works
+Output [3]: [work_id#2562L, publication_year#2564, n_institutions#2575]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, n_institutions IS NOT NULL, publication_year >= 2000, publication_year <= 2025, n_institutions >= 2, n_institutions <= 100, work_id IS NOT NULL, groupedBy=]
+
+(17) Filter
+Input [3]: [work_id#2562L, publication_year#2564, n_institutions#2575]
+Condition : ((((((isnotnull(publication_year#2564) AND isnotnull(n_institutions#2575)) AND (publication_year#2564 >= 2000)) AND (publication_year#2564 <= 2025)) AND (n_institutions#2575 >= 2)) AND (n_institutions#2575 <= 100)) AND isnotnull(work_id#2562L))
+
+(18) Project
+Output [1]: [work_id#2562L]
+Input [3]: [work_id#2562L, publication_year#2564, n_institutions#2575]
+
+(19) Exchange
+Input [1]: [work_id#2562L]
+Arguments: hashpartitioning(work_id#2562L, 200), ENSURE_REQUIREMENTS, [plan_id=3673]
+
+(20) Sort
+Input [1]: [work_id#2562L]
+Arguments: [work_id#2562L ASC NULLS FIRST], false, 0
+
+(21) SortMergeJoin
+Left keys [1]: [work_id#2559L]
+Right keys [1]: [work_id#2562L]
+Join type: Inner
+Join condition: None
+
+(22) Project
+Output [2]: [work_id#2559L, institution_id#2560L]
+Input [3]: [work_id#2559L, institution_id#2560L, work_id#2562L]
+
+(23) SortMergeJoin
+Left keys [1]: [work_id#2497L]
+Right keys [1]: [work_id#2559L]
+Join type: Inner
+Join condition: (institution_id#2498L < institution_id#2560L)
+
+(24) Project
+Output [2]: [institution_id#2498L, institution_id#2560L]
+Input [4]: [work_id#2497L, institution_id#2498L, work_id#2559L, institution_id#2560L]
+
+(25) HashAggregate
+Input [2]: [institution_id#2498L, institution_id#2560L]
+Keys [2]: [institution_id#2498L, institution_id#2560L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#2590L]
+Results [3]: [institution_id#2498L, institution_id#2560L, count#2591L]
+
+(26) Exchange
+Input [3]: [institution_id#2498L, institution_id#2560L, count#2591L]
+Arguments: hashpartitioning(institution_id#2498L, institution_id#2560L, 200), ENSURE_REQUIREMENTS, [plan_id=3683]
+
+(27) HashAggregate
+Input [3]: [institution_id#2498L, institution_id#2560L, count#2591L]
+Keys [2]: [institution_id#2498L, institution_id#2560L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#2518L]
+Results [3]: [institution_id#2498L AS inst_a#2494L, institution_id#2560L AS inst_b#2495L, count(1)#2518L AS n_works#2496L]
+
+(28) AdaptiveSparkPlan
+Output [3]: [inst_a#2494L, inst_b#2495L, n_works#2496L]
+Arguments: isFinalPlan=false
+

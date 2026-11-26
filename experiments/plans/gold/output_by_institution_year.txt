@@ -1,0 +1,117 @@
+
+    SELECT i.institution_id, i.display_name AS institution_name, i.country_code, i.type AS institution_type,
+           w.publication_year AS year, count(*) AS n_works, sum(w.cited_by_count) AS n_citations
+    FROM lake.silver.work_institutions wi
+    JOIN lake.silver.works w ON w.work_id = wi.work_id
+    JOIN lake.silver.institutions i ON i.institution_id = wi.institution_id
+    WHERE w.publication_year BETWEEN 2000 AND 2025
+    GROUP BY i.institution_id, i.display_name, i.country_code, i.type, w.publication_year
+
+== Physical Plan ==
+AdaptiveSparkPlan (19)
++- HashAggregate (18)
+   +- Exchange (17)
+      +- HashAggregate (16)
+         +- Project (15)
+            +- BroadcastHashJoin Inner BuildRight (14)
+               :- Project (10)
+               :  +- SortMergeJoin Inner (9)
+               :     :- Sort (4)
+               :     :  +- Exchange (3)
+               :     :     +- Filter (2)
+               :     :        +- BatchScan lake.silver.work_institutions (1)
+               :     +- Sort (8)
+               :        +- Exchange (7)
+               :           +- Filter (6)
+               :              +- BatchScan lake.silver.works (5)
+               +- BroadcastExchange (13)
+                  +- Filter (12)
+                     +- BatchScan lake.silver.institutions (11)
+
+
+(1) BatchScan lake.silver.work_institutions
+Output [2]: [work_id#846L, institution_id#847L]
+lake.silver.work_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [2]: [work_id#846L, institution_id#847L]
+Condition : (isnotnull(work_id#846L) AND isnotnull(institution_id#847L))
+
+(3) Exchange
+Input [2]: [work_id#846L, institution_id#847L]
+Arguments: hashpartitioning(work_id#846L, 200), ENSURE_REQUIREMENTS, [plan_id=1167]
+
+(4) Sort
+Input [2]: [work_id#846L, institution_id#847L]
+Arguments: [work_id#846L ASC NULLS FIRST], false, 0
+
+(5) BatchScan lake.silver.works
+Output [3]: [work_id#849L, publication_year#851, cited_by_count#855L]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, work_id IS NOT NULL, groupedBy=]
+
+(6) Filter
+Input [3]: [work_id#849L, publication_year#851, cited_by_count#855L]
+Condition : (((isnotnull(publication_year#851) AND (publication_year#851 >= 2000)) AND (publication_year#851 <= 2025)) AND isnotnull(work_id#849L))
+
+(7) Exchange
+Input [3]: [work_id#849L, publication_year#851, cited_by_count#855L]
+Arguments: hashpartitioning(work_id#849L, 200), ENSURE_REQUIREMENTS, [plan_id=1168]
+
+(8) Sort
+Input [3]: [work_id#849L, publication_year#851, cited_by_count#855L]
+Arguments: [work_id#849L ASC NULLS FIRST], false, 0
+
+(9) SortMergeJoin
+Left keys [1]: [work_id#846L]
+Right keys [1]: [work_id#849L]
+Join type: Inner
+Join condition: None
+
+(10) Project
+Output [3]: [institution_id#847L, publication_year#851, cited_by_count#855L]
+Input [5]: [work_id#846L, institution_id#847L, work_id#849L, publication_year#851, cited_by_count#855L]
+
+(11) BatchScan lake.silver.institutions
+Output [4]: [institution_id#867L, display_name#868, country_code#870, type#871]
+lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(12) Filter
+Input [4]: [institution_id#867L, display_name#868, country_code#870, type#871]
+Condition : isnotnull(institution_id#867L)
+
+(13) BroadcastExchange
+Input [4]: [institution_id#867L, display_name#868, country_code#870, type#871]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=1174]
+
+(14) BroadcastHashJoin
+Left keys [1]: [institution_id#847L]
+Right keys [1]: [institution_id#867L]
+Join type: Inner
+Join condition: None
+
+(15) Project
+Output [6]: [publication_year#851, cited_by_count#855L, institution_id#867L, display_name#868, country_code#870, type#871]
+Input [7]: [institution_id#847L, publication_year#851, cited_by_count#855L, institution_id#867L, display_name#868, country_code#870, type#871]
+
+(16) HashAggregate
+Input [6]: [publication_year#851, cited_by_count#855L, institution_id#867L, display_name#868, country_code#870, type#871]
+Keys [5]: [institution_id#867L, display_name#868, country_code#870, type#871, publication_year#851]
+Functions [2]: [partial_count(1), partial_sum(cited_by_count#855L)]
+Aggregate Attributes [2]: [count#913L, sum#914L]
+Results [7]: [institution_id#867L, display_name#868, country_code#870, type#871, publication_year#851, count#915L, sum#916L]
+
+(17) Exchange
+Input [7]: [institution_id#867L, display_name#868, country_code#870, type#871, publication_year#851, count#915L, sum#916L]
+Arguments: hashpartitioning(institution_id#867L, display_name#868, country_code#870, type#871, publication_year#851, 200), ENSURE_REQUIREMENTS, [plan_id=1179]
+
+(18) HashAggregate
+Input [7]: [institution_id#867L, display_name#868, country_code#870, type#871, publication_year#851, count#915L, sum#916L]
+Keys [5]: [institution_id#867L, display_name#868, country_code#870, type#871, publication_year#851]
+Functions [2]: [count(1), sum(cited_by_count#855L)]
+Aggregate Attributes [2]: [count(1)#874L, sum(cited_by_count#855L)#875L]
+Results [7]: [institution_id#867L, display_name#868 AS institution_name#841, country_code#870, type#871 AS institution_type#842, publication_year#851 AS year#843, count(1)#874L AS n_works#844L, sum(cited_by_count#855L)#875L AS n_citations#845L]
+
+(19) AdaptiveSparkPlan
+Output [7]: [institution_id#867L, institution_name#841, country_code#870, institution_type#842, year#843, n_works#844L, n_citations#845L]
+Arguments: isFinalPlan=false
+

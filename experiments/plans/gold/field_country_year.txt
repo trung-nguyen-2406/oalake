@@ -1,0 +1,212 @@
+
+    SELECT  w.publication_year AS year, t.field_name, i.country_code,
+           count(DISTINCT w.work_id) AS n_works
+    FROM lake.silver.works w
+    JOIN lake.silver.work_topics wt ON wt.work_id = w.work_id
+    JOIN lake.silver.work_institutions wi ON wi.work_id = w.work_id
+    JOIN lake.silver.institutions i ON i.institution_id = wi.institution_id
+    JOIN lake.silver.topics t ON t.topic_id = wt.topic_id
+    WHERE w.publication_year BETWEEN 2000 AND 2025
+      AND i.country_code IS NOT NULL
+      AND w.tier <= 3 AND wt.tier <= 3 AND wi.tier <= 3
+    GROUP BY w.publication_year, t.field_name, i.country_code
+    
+
+== Physical Plan ==
+AdaptiveSparkPlan (35)
++- HashAggregate (34)
+   +- Exchange (33)
+      +- HashAggregate (32)
+         +- HashAggregate (31)
+            +- HashAggregate (30)
+               +- Project (29)
+                  +- BroadcastHashJoin Inner BuildRight (28)
+                     :- Project (24)
+                     :  +- BroadcastHashJoin Inner BuildRight (23)
+                     :     :- Project (19)
+                     :     :  +- SortMergeJoin Inner (18)
+                     :     :     :- Project (12)
+                     :     :     :  +- SortMergeJoin Inner (11)
+                     :     :     :     :- Sort (5)
+                     :     :     :     :  +- Exchange (4)
+                     :     :     :     :     +- Project (3)
+                     :     :     :     :        +- Filter (2)
+                     :     :     :     :           +- BatchScan lake.silver.works (1)
+                     :     :     :     +- Sort (10)
+                     :     :     :        +- Exchange (9)
+                     :     :     :           +- Project (8)
+                     :     :     :              +- Filter (7)
+                     :     :     :                 +- BatchScan lake.silver.work_topics (6)
+                     :     :     +- Sort (17)
+                     :     :        +- Exchange (16)
+                     :     :           +- Project (15)
+                     :     :              +- Filter (14)
+                     :     :                 +- BatchScan lake.silver.work_institutions (13)
+                     :     +- BroadcastExchange (22)
+                     :        +- Filter (21)
+                     :           +- BatchScan lake.silver.institutions (20)
+                     +- BroadcastExchange (27)
+                        +- Filter (26)
+                           +- BatchScan lake.silver.topics (25)
+
+
+(1) BatchScan lake.silver.works
+Output [3]: [work_id#3142L, publication_year#3144, tier#3159]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, tier IS NOT NULL, publication_year >= 2000, publication_year <= 2025, tier <= 3, work_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [3]: [work_id#3142L, publication_year#3144, tier#3159]
+Condition : (((isnotnull(publication_year#3144) AND (publication_year#3144 >= 2000)) AND (publication_year#3144 <= 2025)) AND isnotnull(work_id#3142L))
+
+(3) Project
+Output [2]: [work_id#3142L, publication_year#3144]
+Input [3]: [work_id#3142L, publication_year#3144, tier#3159]
+
+(4) Exchange
+Input [2]: [work_id#3142L, publication_year#3144]
+Arguments: hashpartitioning(work_id#3142L, 200), ENSURE_REQUIREMENTS, [plan_id=4964]
+
+(5) Sort
+Input [2]: [work_id#3142L, publication_year#3144]
+Arguments: [work_id#3142L ASC NULLS FIRST], false, 0
+
+(6) BatchScan lake.silver.work_topics
+Output [3]: [work_id#3160L, topic_id#3161L, tier#3165]
+lake.silver.work_topics (branch=null) [filters=tier IS NOT NULL, tier <= 3, work_id IS NOT NULL, topic_id IS NOT NULL, groupedBy=]
+
+(7) Filter
+Input [3]: [work_id#3160L, topic_id#3161L, tier#3165]
+Condition : (isnotnull(work_id#3160L) AND isnotnull(topic_id#3161L))
+
+(8) Project
+Output [2]: [work_id#3160L, topic_id#3161L]
+Input [3]: [work_id#3160L, topic_id#3161L, tier#3165]
+
+(9) Exchange
+Input [2]: [work_id#3160L, topic_id#3161L]
+Arguments: hashpartitioning(work_id#3160L, 200), ENSURE_REQUIREMENTS, [plan_id=4965]
+
+(10) Sort
+Input [2]: [work_id#3160L, topic_id#3161L]
+Arguments: [work_id#3160L ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin
+Left keys [1]: [work_id#3142L]
+Right keys [1]: [work_id#3160L]
+Join type: Inner
+Join condition: None
+
+(12) Project
+Output [3]: [work_id#3142L, publication_year#3144, topic_id#3161L]
+Input [4]: [work_id#3142L, publication_year#3144, work_id#3160L, topic_id#3161L]
+
+(13) BatchScan lake.silver.work_institutions
+Output [3]: [work_id#3166L, institution_id#3167L, tier#3168]
+lake.silver.work_institutions (branch=null) [filters=tier IS NOT NULL, tier <= 3, work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=]
+
+(14) Filter
+Input [3]: [work_id#3166L, institution_id#3167L, tier#3168]
+Condition : (isnotnull(work_id#3166L) AND isnotnull(institution_id#3167L))
+
+(15) Project
+Output [2]: [work_id#3166L, institution_id#3167L]
+Input [3]: [work_id#3166L, institution_id#3167L, tier#3168]
+
+(16) Exchange
+Input [2]: [work_id#3166L, institution_id#3167L]
+Arguments: hashpartitioning(work_id#3166L, 200), ENSURE_REQUIREMENTS, [plan_id=4972]
+
+(17) Sort
+Input [2]: [work_id#3166L, institution_id#3167L]
+Arguments: [work_id#3166L ASC NULLS FIRST], false, 0
+
+(18) SortMergeJoin
+Left keys [1]: [work_id#3142L]
+Right keys [1]: [work_id#3166L]
+Join type: Inner
+Join condition: None
+
+(19) Project
+Output [4]: [work_id#3142L, publication_year#3144, topic_id#3161L, institution_id#3167L]
+Input [5]: [work_id#3142L, publication_year#3144, topic_id#3161L, work_id#3166L, institution_id#3167L]
+
+(20) BatchScan lake.silver.institutions
+Output [2]: [institution_id#3169L, country_code#3172]
+lake.silver.institutions (branch=null) [filters=country_code IS NOT NULL, institution_id IS NOT NULL, groupedBy=]
+
+(21) Filter
+Input [2]: [institution_id#3169L, country_code#3172]
+Condition : (isnotnull(country_code#3172) AND isnotnull(institution_id#3169L))
+
+(22) BroadcastExchange
+Input [2]: [institution_id#3169L, country_code#3172]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=4977]
+
+(23) BroadcastHashJoin
+Left keys [1]: [institution_id#3167L]
+Right keys [1]: [institution_id#3169L]
+Join type: Inner
+Join condition: None
+
+(24) Project
+Output [4]: [work_id#3142L, publication_year#3144, topic_id#3161L, country_code#3172]
+Input [6]: [work_id#3142L, publication_year#3144, topic_id#3161L, institution_id#3167L, institution_id#3169L, country_code#3172]
+
+(25) BatchScan lake.silver.topics
+Output [2]: [topic_id#3176L, field_name#3181]
+lake.silver.topics (branch=null) [filters=topic_id IS NOT NULL, groupedBy=]
+
+(26) Filter
+Input [2]: [topic_id#3176L, field_name#3181]
+Condition : isnotnull(topic_id#3176L)
+
+(27) BroadcastExchange
+Input [2]: [topic_id#3176L, field_name#3181]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=4981]
+
+(28) BroadcastHashJoin
+Left keys [1]: [topic_id#3161L]
+Right keys [1]: [topic_id#3176L]
+Join type: Inner
+Join condition: None
+
+(29) Project
+Output [4]: [work_id#3142L, publication_year#3144, country_code#3172, field_name#3181]
+Input [6]: [work_id#3142L, publication_year#3144, topic_id#3161L, country_code#3172, topic_id#3176L, field_name#3181]
+
+(30) HashAggregate
+Input [4]: [work_id#3142L, publication_year#3144, country_code#3172, field_name#3181]
+Keys [4]: [publication_year#3144, field_name#3181, country_code#3172, work_id#3142L]
+Functions: []
+Aggregate Attributes: []
+Results [4]: [publication_year#3144, field_name#3181, country_code#3172, work_id#3142L]
+
+(31) HashAggregate
+Input [4]: [publication_year#3144, field_name#3181, country_code#3172, work_id#3142L]
+Keys [4]: [publication_year#3144, field_name#3181, country_code#3172, work_id#3142L]
+Functions: []
+Aggregate Attributes: []
+Results [4]: [publication_year#3144, field_name#3181, country_code#3172, work_id#3142L]
+
+(32) HashAggregate
+Input [4]: [publication_year#3144, field_name#3181, country_code#3172, work_id#3142L]
+Keys [3]: [publication_year#3144, field_name#3181, country_code#3172]
+Functions [1]: [partial_count(distinct work_id#3142L)]
+Aggregate Attributes [1]: [count(work_id#3142L)#3185L]
+Results [4]: [publication_year#3144, field_name#3181, country_code#3172, count#3240L]
+
+(33) Exchange
+Input [4]: [publication_year#3144, field_name#3181, country_code#3172, count#3240L]
+Arguments: hashpartitioning(publication_year#3144, field_name#3181, country_code#3172, 200), ENSURE_REQUIREMENTS, [plan_id=4988]
+
+(34) HashAggregate
+Input [4]: [publication_year#3144, field_name#3181, country_code#3172, count#3240L]
+Keys [3]: [publication_year#3144, field_name#3181, country_code#3172]
+Functions [1]: [count(distinct work_id#3142L)]
+Aggregate Attributes [1]: [count(work_id#3142L)#3185L]
+Results [4]: [publication_year#3144 AS year#3140, field_name#3181, country_code#3172, count(work_id#3142L)#3185L AS n_works#3141L]
+
+(35) AdaptiveSparkPlan
+Output [4]: [year#3140, field_name#3181, country_code#3172, n_works#3141L]
+Arguments: isFinalPlan=false
+

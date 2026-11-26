@@ -1,0 +1,85 @@
+
+    SELECT e.inst_a, a.display_name AS name_a, a.country_code AS country_a,
+           e.inst_b, b.display_name AS name_b, b.country_code AS country_b, e.n_works
+    FROM lake.gold.inst_collab_edges e
+    JOIN lake.silver.institutions a ON a.institution_id = e.inst_a
+    JOIN lake.silver.institutions b ON b.institution_id = e.inst_b
+    ORDER BY e.n_works DESC LIMIT 5000
+
+== Physical Plan ==
+AdaptiveSparkPlan (14)
++- TakeOrderedAndProject (13)
+   +- Project (12)
+      +- BroadcastHashJoin Inner BuildRight (11)
+         :- Project (7)
+         :  +- BroadcastHashJoin Inner BuildRight (6)
+         :     :- Filter (2)
+         :     :  +- BatchScan lake.gold.inst_collab_edges (1)
+         :     +- BroadcastExchange (5)
+         :        +- Filter (4)
+         :           +- BatchScan lake.silver.institutions (3)
+         +- BroadcastExchange (10)
+            +- Filter (9)
+               +- BatchScan lake.silver.institutions (8)
+
+
+(1) BatchScan lake.gold.inst_collab_edges
+Output [3]: [inst_a#2972L, inst_b#2973L, n_works#2974L]
+lake.gold.inst_collab_edges (branch=null) [filters=inst_a IS NOT NULL, inst_b IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [3]: [inst_a#2972L, inst_b#2973L, n_works#2974L]
+Condition : (isnotnull(inst_a#2972L) AND isnotnull(inst_b#2973L))
+
+(3) BatchScan lake.silver.institutions
+Output [3]: [institution_id#2975L, display_name#2976, country_code#2978]
+lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(4) Filter
+Input [3]: [institution_id#2975L, display_name#2976, country_code#2978]
+Condition : isnotnull(institution_id#2975L)
+
+(5) BroadcastExchange
+Input [3]: [institution_id#2975L, display_name#2976, country_code#2978]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=4674]
+
+(6) BroadcastHashJoin
+Left keys [1]: [inst_a#2972L]
+Right keys [1]: [institution_id#2975L]
+Join type: Inner
+Join condition: None
+
+(7) Project
+Output [5]: [inst_a#2972L, inst_b#2973L, n_works#2974L, display_name#2976, country_code#2978]
+Input [6]: [inst_a#2972L, inst_b#2973L, n_works#2974L, institution_id#2975L, display_name#2976, country_code#2978]
+
+(8) BatchScan lake.silver.institutions
+Output [3]: [institution_id#2982L, display_name#2983, country_code#2985]
+lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(9) Filter
+Input [3]: [institution_id#2982L, display_name#2983, country_code#2985]
+Condition : isnotnull(institution_id#2982L)
+
+(10) BroadcastExchange
+Input [3]: [institution_id#2982L, display_name#2983, country_code#2985]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=4678]
+
+(11) BroadcastHashJoin
+Left keys [1]: [inst_b#2973L]
+Right keys [1]: [institution_id#2982L]
+Join type: Inner
+Join condition: None
+
+(12) Project
+Output [7]: [inst_a#2972L, display_name#2976 AS name_a#2968, country_code#2978 AS country_a#2969, inst_b#2973L, display_name#2983 AS name_b#2970, country_code#2985 AS country_b#2971, n_works#2974L]
+Input [8]: [inst_a#2972L, inst_b#2973L, n_works#2974L, display_name#2976, country_code#2978, institution_id#2982L, display_name#2983, country_code#2985]
+
+(13) TakeOrderedAndProject
+Input [7]: [inst_a#2972L, name_a#2968, country_a#2969, inst_b#2973L, name_b#2970, country_b#2971, n_works#2974L]
+Arguments: 5000, [n_works#2974L DESC NULLS LAST], [inst_a#2972L, name_a#2968, country_a#2969, inst_b#2973L, name_b#2970, country_b#2971, n_works#2974L]
+
+(14) AdaptiveSparkPlan
+Output [7]: [inst_a#2972L, name_a#2968, country_a#2969, inst_b#2973L, name_b#2970, country_b#2971, n_works#2974L]
+Arguments: isFinalPlan=false
+

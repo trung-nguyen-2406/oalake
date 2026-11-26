@@ -1,0 +1,140 @@
+
+    WITH m AS (SELECT work_id, count(*) AS n_countries FROM lake.silver.work_countries GROUP BY work_id)
+    SELECT wc.country_code, w.publication_year AS year, count(*) AS n_works,
+           sum(w.cited_by_count) AS n_citations,
+           sum(CASE WHEN m.n_countries >= 2 THEN 1 ELSE 0 END) AS n_intl_works
+    FROM lake.silver.work_countries wc
+    JOIN lake.silver.works w ON w.work_id = wc.work_id
+    JOIN m ON m.work_id = wc.work_id
+    WHERE w.publication_year BETWEEN 2000 AND 2025
+    GROUP BY wc.country_code, w.publication_year
+
+== Physical Plan ==
+AdaptiveSparkPlan (22)
++- HashAggregate (21)
+   +- Exchange (20)
+      +- HashAggregate (19)
+         +- Project (18)
+            +- SortMergeJoin Inner (17)
+               :- Project (10)
+               :  +- SortMergeJoin Inner (9)
+               :     :- Sort (4)
+               :     :  +- Exchange (3)
+               :     :     +- Filter (2)
+               :     :        +- BatchScan lake.silver.work_countries (1)
+               :     +- Sort (8)
+               :        +- Exchange (7)
+               :           +- Filter (6)
+               :              +- BatchScan lake.silver.works (5)
+               +- Sort (16)
+                  +- HashAggregate (15)
+                     +- Exchange (14)
+                        +- HashAggregate (13)
+                           +- Filter (12)
+                              +- BatchScan lake.silver.work_countries (11)
+
+
+(1) BatchScan lake.silver.work_countries
+Output [2]: [work_id#1060L, country_code#1061]
+lake.silver.work_countries (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [2]: [work_id#1060L, country_code#1061]
+Condition : isnotnull(work_id#1060L)
+
+(3) Exchange
+Input [2]: [work_id#1060L, country_code#1061]
+Arguments: hashpartitioning(work_id#1060L, 200), ENSURE_REQUIREMENTS, [plan_id=1612]
+
+(4) Sort
+Input [2]: [work_id#1060L, country_code#1061]
+Arguments: [work_id#1060L ASC NULLS FIRST], false, 0
+
+(5) BatchScan lake.silver.works
+Output [3]: [work_id#1063L, publication_year#1065, cited_by_count#1069L]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, work_id IS NOT NULL, groupedBy=]
+
+(6) Filter
+Input [3]: [work_id#1063L, publication_year#1065, cited_by_count#1069L]
+Condition : (((isnotnull(publication_year#1065) AND (publication_year#1065 >= 2000)) AND (publication_year#1065 <= 2025)) AND isnotnull(work_id#1063L))
+
+(7) Exchange
+Input [3]: [work_id#1063L, publication_year#1065, cited_by_count#1069L]
+Arguments: hashpartitioning(work_id#1063L, 200), ENSURE_REQUIREMENTS, [plan_id=1613]
+
+(8) Sort
+Input [3]: [work_id#1063L, publication_year#1065, cited_by_count#1069L]
+Arguments: [work_id#1063L ASC NULLS FIRST], false, 0
+
+(9) SortMergeJoin
+Left keys [1]: [work_id#1060L]
+Right keys [1]: [work_id#1063L]
+Join type: Inner
+Join condition: None
+
+(10) Project
+Output [4]: [work_id#1060L, country_code#1061, publication_year#1065, cited_by_count#1069L]
+Input [5]: [work_id#1060L, country_code#1061, work_id#1063L, publication_year#1065, cited_by_count#1069L]
+
+(11) BatchScan lake.silver.work_countries
+Output [1]: [work_id#1057L]
+lake.silver.work_countries (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(12) Filter
+Input [1]: [work_id#1057L]
+Condition : isnotnull(work_id#1057L)
+
+(13) HashAggregate
+Input [1]: [work_id#1057L]
+Keys [1]: [work_id#1057L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1123L]
+Results [2]: [work_id#1057L, count#1124L]
+
+(14) Exchange
+Input [2]: [work_id#1057L, count#1124L]
+Arguments: hashpartitioning(work_id#1057L, 200), ENSURE_REQUIREMENTS, [plan_id=1618]
+
+(15) HashAggregate
+Input [2]: [work_id#1057L, count#1124L]
+Keys [1]: [work_id#1057L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1081L]
+Results [2]: [work_id#1057L, count(1)#1081L AS n_countries#1056L]
+
+(16) Sort
+Input [2]: [work_id#1057L, n_countries#1056L]
+Arguments: [work_id#1057L ASC NULLS FIRST], false, 0
+
+(17) SortMergeJoin
+Left keys [1]: [work_id#1060L]
+Right keys [1]: [work_id#1057L]
+Join type: Inner
+Join condition: None
+
+(18) Project
+Output [4]: [country_code#1061, publication_year#1065, cited_by_count#1069L, n_countries#1056L]
+Input [6]: [work_id#1060L, country_code#1061, publication_year#1065, cited_by_count#1069L, work_id#1057L, n_countries#1056L]
+
+(19) HashAggregate
+Input [4]: [country_code#1061, publication_year#1065, cited_by_count#1069L, n_countries#1056L]
+Keys [2]: [country_code#1061, publication_year#1065]
+Functions [3]: [partial_count(1), partial_sum(cited_by_count#1069L), partial_sum(CASE WHEN (n_countries#1056L >= 2) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#1117L, sum#1118L, sum#1119L]
+Results [5]: [country_code#1061, publication_year#1065, count#1120L, sum#1121L, sum#1122L]
+
+(20) Exchange
+Input [5]: [country_code#1061, publication_year#1065, count#1120L, sum#1121L, sum#1122L]
+Arguments: hashpartitioning(country_code#1061, publication_year#1065, 200), ENSURE_REQUIREMENTS, [plan_id=1627]
+
+(21) HashAggregate
+Input [5]: [country_code#1061, publication_year#1065, count#1120L, sum#1121L, sum#1122L]
+Keys [2]: [country_code#1061, publication_year#1065]
+Functions [3]: [count(1), sum(cited_by_count#1069L), sum(CASE WHEN (n_countries#1056L >= 2) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count(1)#1082L, sum(cited_by_count#1069L)#1104L, sum(CASE WHEN (n_countries#1056L >= 2) THEN 1 ELSE 0 END)#1105L]
+Results [5]: [country_code#1061, publication_year#1065 AS year#1052, count(1)#1082L AS n_works#1053L, sum(cited_by_count#1069L)#1104L AS n_citations#1054L, sum(CASE WHEN (n_countries#1056L >= 2) THEN 1 ELSE 0 END)#1105L AS n_intl_works#1055L]
+
+(22) AdaptiveSparkPlan
+Output [5]: [country_code#1061, year#1052, n_works#1053L, n_citations#1054L, n_intl_works#1055L]
+Arguments: isFinalPlan=false
+

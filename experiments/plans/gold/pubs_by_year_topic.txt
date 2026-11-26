@@ -1,0 +1,124 @@
+
+    SELECT w.publication_year AS year, t.domain_name, t.field_name, t.subfield_name,
+           t.topic_id, t.display_name AS topic_name,
+           count(*) AS n_works, sum(w.cited_by_count) AS n_citations,
+           sum(CAST(w.is_oa AS INT)) AS n_oa
+    FROM lake.silver.works w
+    JOIN lake.silver.work_topics wt ON wt.work_id = w.work_id AND wt.is_primary
+    JOIN lake.silver.topics t ON t.topic_id = wt.topic_id
+    WHERE w.publication_year BETWEEN 2000 AND 2025
+    GROUP BY w.publication_year, t.domain_name, t.field_name, t.subfield_name, t.topic_id, t.display_name
+
+== Physical Plan ==
+AdaptiveSparkPlan (20)
++- HashAggregate (19)
+   +- Exchange (18)
+      +- HashAggregate (17)
+         +- Project (16)
+            +- BroadcastHashJoin Inner BuildRight (15)
+               :- Project (11)
+               :  +- SortMergeJoin Inner (10)
+               :     :- Sort (4)
+               :     :  +- Exchange (3)
+               :     :     +- Filter (2)
+               :     :        +- BatchScan lake.silver.works (1)
+               :     +- Sort (9)
+               :        +- Exchange (8)
+               :           +- Project (7)
+               :              +- Filter (6)
+               :                 +- BatchScan lake.silver.work_topics (5)
+               +- BroadcastExchange (14)
+                  +- Filter (13)
+                     +- BatchScan lake.silver.topics (12)
+
+
+(1) BatchScan lake.silver.works
+Output [4]: [work_id#5L, publication_year#7, cited_by_count#11L, is_oa#12]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, work_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [4]: [work_id#5L, publication_year#7, cited_by_count#11L, is_oa#12]
+Condition : (((isnotnull(publication_year#7) AND (publication_year#7 >= 2000)) AND (publication_year#7 <= 2025)) AND isnotnull(work_id#5L))
+
+(3) Exchange
+Input [4]: [work_id#5L, publication_year#7, cited_by_count#11L, is_oa#12]
+Arguments: hashpartitioning(work_id#5L, 200), ENSURE_REQUIREMENTS, [plan_id=57]
+
+(4) Sort
+Input [4]: [work_id#5L, publication_year#7, cited_by_count#11L, is_oa#12]
+Arguments: [work_id#5L ASC NULLS FIRST], false, 0
+
+(5) BatchScan lake.silver.work_topics
+Output [3]: [work_id#23L, topic_id#24L, is_primary#27]
+lake.silver.work_topics (branch=null) [filters=is_primary IS NOT NULL, is_primary = true, work_id IS NOT NULL, topic_id IS NOT NULL, groupedBy=]
+
+(6) Filter
+Input [3]: [work_id#23L, topic_id#24L, is_primary#27]
+Condition : (((isnotnull(is_primary#27) AND is_primary#27) AND isnotnull(work_id#23L)) AND isnotnull(topic_id#24L))
+
+(7) Project
+Output [2]: [work_id#23L, topic_id#24L]
+Input [3]: [work_id#23L, topic_id#24L, is_primary#27]
+
+(8) Exchange
+Input [2]: [work_id#23L, topic_id#24L]
+Arguments: hashpartitioning(work_id#23L, 200), ENSURE_REQUIREMENTS, [plan_id=58]
+
+(9) Sort
+Input [2]: [work_id#23L, topic_id#24L]
+Arguments: [work_id#23L ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [work_id#5L]
+Right keys [1]: [work_id#23L]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [4]: [publication_year#7, cited_by_count#11L, is_oa#12, topic_id#24L]
+Input [6]: [work_id#5L, publication_year#7, cited_by_count#11L, is_oa#12, work_id#23L, topic_id#24L]
+
+(12) BatchScan lake.silver.topics
+Output [5]: [topic_id#29L, display_name#30, subfield_name#32, field_name#34, domain_name#36]
+lake.silver.topics (branch=null) [filters=topic_id IS NOT NULL, groupedBy=]
+
+(13) Filter
+Input [5]: [topic_id#29L, display_name#30, subfield_name#32, field_name#34, domain_name#36]
+Condition : isnotnull(topic_id#29L)
+
+(14) BroadcastExchange
+Input [5]: [topic_id#29L, display_name#30, subfield_name#32, field_name#34, domain_name#36]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=64]
+
+(15) BroadcastHashJoin
+Left keys [1]: [topic_id#24L]
+Right keys [1]: [topic_id#29L]
+Join type: Inner
+Join condition: None
+
+(16) Project
+Output [8]: [publication_year#7, cited_by_count#11L, is_oa#12, topic_id#29L, display_name#30, subfield_name#32, field_name#34, domain_name#36]
+Input [9]: [publication_year#7, cited_by_count#11L, is_oa#12, topic_id#24L, topic_id#29L, display_name#30, subfield_name#32, field_name#34, domain_name#36]
+
+(17) HashAggregate
+Input [8]: [publication_year#7, cited_by_count#11L, is_oa#12, topic_id#29L, display_name#30, subfield_name#32, field_name#34, domain_name#36]
+Keys [6]: [publication_year#7, domain_name#36, field_name#34, subfield_name#32, topic_id#29L, display_name#30]
+Functions [3]: [partial_count(1), partial_sum(cited_by_count#11L), partial_sum(cast(is_oa#12 as int))]
+Aggregate Attributes [3]: [count#83L, sum#84L, sum#85L]
+Results [9]: [publication_year#7, domain_name#36, field_name#34, subfield_name#32, topic_id#29L, display_name#30, count#86L, sum#87L, sum#88L]
+
+(18) Exchange
+Input [9]: [publication_year#7, domain_name#36, field_name#34, subfield_name#32, topic_id#29L, display_name#30, count#86L, sum#87L, sum#88L]
+Arguments: hashpartitioning(publication_year#7, domain_name#36, field_name#34, subfield_name#32, topic_id#29L, display_name#30, 200), ENSURE_REQUIREMENTS, [plan_id=69]
+
+(19) HashAggregate
+Input [9]: [publication_year#7, domain_name#36, field_name#34, subfield_name#32, topic_id#29L, display_name#30, count#86L, sum#87L, sum#88L]
+Keys [6]: [publication_year#7, domain_name#36, field_name#34, subfield_name#32, topic_id#29L, display_name#30]
+Functions [3]: [count(1), sum(cited_by_count#11L), sum(cast(is_oa#12 as int))]
+Aggregate Attributes [3]: [count(1)#38L, sum(cited_by_count#11L)#39L, sum(cast(is_oa#12 as int))#40L]
+Results [9]: [publication_year#7 AS year#0, domain_name#36, field_name#34, subfield_name#32, topic_id#29L, display_name#30 AS topic_name#1, count(1)#38L AS n_works#2L, sum(cited_by_count#11L)#39L AS n_citations#3L, sum(cast(is_oa#12 as int))#40L AS n_oa#4L]
+
+(20) AdaptiveSparkPlan
+Output [9]: [year#0, domain_name#36, field_name#34, subfield_name#32, topic_id#29L, topic_name#1, n_works#2L, n_citations#3L, n_oa#4L]
+Arguments: isFinalPlan=false
+

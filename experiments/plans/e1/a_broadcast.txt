@@ -1,0 +1,142 @@
+-- e1|a_broadcast|rep1
+-- conf khác mặc định: {"spark.sql.adaptive.enabled": "false"}
+
+    SELECT /*+ BROADCAST(i) */ i.country_code, i.type AS institution_type,
+           count(*) AS n_authorships, count(DISTINCT a.author_id) AS n_authors
+    FROM lake.silver.work_authorships a JOIN lake.silver.institutions i ON a.first_institution_id = i.institution_id
+    GROUP BY i.country_code, i.type
+
+== PLAN TRƯỚC KHI CHẠY (formatted) ==
+== Physical Plan ==
+* HashAggregate (18)
++- Exchange (17)
+   +- * HashAggregate (16)
+      +- * HashAggregate (15)
+         +- Exchange (14)
+            +- * HashAggregate (13)
+               +- * HashAggregate (12)
+                  +- Exchange (11)
+                     +- * HashAggregate (10)
+                        +- * Project (9)
+                           +- * BroadcastHashJoin Inner BuildRight (8)
+                              :- * Filter (3)
+                              :  +- * ColumnarToRow (2)
+                              :     +- BatchScan lake.silver.work_authorships (1)
+                              +- BroadcastExchange (7)
+                                 +- * Filter (6)
+                                    +- * ColumnarToRow (5)
+                                       +- BatchScan lake.silver.institutions (4)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [2]: [author_id#64L, first_institution_id#68L]
+lake.silver.work_authorships (branch=null) [filters=first_institution_id IS NOT NULL, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 2]
+Input [2]: [author_id#64L, first_institution_id#68L]
+
+(3) Filter [codegen id : 2]
+Input [2]: [author_id#64L, first_institution_id#68L]
+Condition : isnotnull(first_institution_id#68L)
+
+(4) BatchScan lake.silver.institutions
+Output [3]: [institution_id#70L, country_code#73, type#74]
+lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(5) ColumnarToRow [codegen id : 1]
+Input [3]: [institution_id#70L, country_code#73, type#74]
+
+(6) Filter [codegen id : 1]
+Input [3]: [institution_id#70L, country_code#73, type#74]
+Condition : isnotnull(institution_id#70L)
+
+(7) BroadcastExchange
+Input [3]: [institution_id#70L, country_code#73, type#74]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=267]
+
+(8) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [first_institution_id#68L]
+Right keys [1]: [institution_id#70L]
+Join type: Inner
+Join condition: None
+
+(9) Project [codegen id : 2]
+Output [3]: [author_id#64L, country_code#73, type#74]
+Input [5]: [author_id#64L, first_institution_id#68L, institution_id#70L, country_code#73, type#74]
+
+(10) HashAggregate [codegen id : 2]
+Input [3]: [author_id#64L, country_code#73, type#74]
+Keys [3]: [country_code#73, type#74, author_id#64L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count(1)#77L]
+Results [4]: [country_code#73, type#74, author_id#64L, count#107L]
+
+(11) Exchange
+Input [4]: [country_code#73, type#74, author_id#64L, count#107L]
+Arguments: hashpartitioning(country_code#73, type#74, author_id#64L, 200), ENSURE_REQUIREMENTS, [plan_id=273]
+
+(12) HashAggregate [codegen id : 3]
+Input [4]: [country_code#73, type#74, author_id#64L, count#107L]
+Keys [3]: [country_code#73, type#74, author_id#64L]
+Functions [1]: [merge_count(1)]
+Aggregate Attributes [1]: [count(1)#77L]
+Results [4]: [country_code#73, type#74, author_id#64L, count#107L]
+
+(13) HashAggregate [codegen id : 3]
+Input [4]: [country_code#73, type#74, author_id#64L, count#107L]
+Keys [2]: [country_code#73, type#74]
+Functions [2]: [merge_count(1), partial_count(distinct author_id#64L)]
+Aggregate Attributes [2]: [count(1)#77L, count(author_id#64L)#78L]
+Results [4]: [country_code#73, type#74, count#107L, count#110L]
+
+(14) Exchange
+Input [4]: [country_code#73, type#74, count#107L, count#110L]
+Arguments: hashpartitioning(country_code#73, type#74, 200), ENSURE_REQUIREMENTS, [plan_id=278]
+
+(15) HashAggregate [codegen id : 4]
+Input [4]: [country_code#73, type#74, count#107L, count#110L]
+Keys [2]: [country_code#73, type#74]
+Functions [2]: [count(1), count(distinct author_id#64L)]
+Aggregate Attributes [2]: [count(1)#77L, count(author_id#64L)#78L]
+Results [4]: [country_code#73, type#74 AS institution_type#57, count(1)#77L AS n_authorships#58L, count(author_id#64L)#78L AS n_authors#59L]
+
+(16) HashAggregate [codegen id : 4]
+Input [4]: [country_code#73, institution_type#57, n_authorships#58L, n_authors#59L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(pmod(xxhash64(country_code#73, institution_type#57, n_authorships#58L, n_authors#59L, 42), 1000000007))]
+Aggregate Attributes [2]: [count#102L, sum#103L]
+Results [2]: [count#104L, sum#105L]
+
+(17) Exchange
+Input [2]: [count#104L, sum#105L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=283]
+
+(18) HashAggregate [codegen id : 5]
+Input [2]: [count#104L, sum#105L]
+Keys: []
+Functions [2]: [count(1), sum(pmod(xxhash64(country_code#73, institution_type#57, n_authorships#58L, n_authors#59L, 42), 1000000007))]
+Aggregate Attributes [2]: [count(1)#79L, sum(pmod(xxhash64(country_code#73, institution_type#57, n_authorships#58L, n_authors#59L, 42), 1000000007))#94L]
+Results [2]: [count(1)#79L AS out_rows#60L, coalesce(sum(pmod(xxhash64(country_code#73, institution_type#57, n_authorships#58L, n_authors#59L, 42), 1000000007))#94L, 0) AS checksum#61L]
+
+
+
+== PLAN THỰC THI CUỐI ==
+*(5) HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(country_code#73, institution_type#57, n_authorships#58L, n_authors#59L, 42), 1000000007))], output=[out_rows#60L, checksum#61L])
++- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=283]
+   +- *(4) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(country_code#73, institution_type#57, n_authorships#58L, n_authors#59L, 42), 1000000007))], output=[count#104L, sum#105L])
+      +- *(4) HashAggregate(keys=[country_code#73, type#74], functions=[count(1), count(distinct author_id#64L)], output=[country_code#73, institution_type#57, n_authorships#58L, n_authors#59L])
+         +- Exchange hashpartitioning(country_code#73, type#74, 200), ENSURE_REQUIREMENTS, [plan_id=278]
+            +- *(3) HashAggregate(keys=[country_code#73, type#74], functions=[merge_count(1), partial_count(distinct author_id#64L)], output=[country_code#73, type#74, count#107L, count#110L])
+               +- *(3) HashAggregate(keys=[country_code#73, type#74, author_id#64L], functions=[merge_count(1)], output=[country_code#73, type#74, author_id#64L, count#107L])
+                  +- Exchange hashpartitioning(country_code#73, type#74, author_id#64L, 200), ENSURE_REQUIREMENTS, [plan_id=273]
+                     +- *(2) HashAggregate(keys=[country_code#73, type#74, author_id#64L], functions=[partial_count(1)], output=[country_code#73, type#74, author_id#64L, count#107L])
+                        +- *(2) Project [author_id#64L, country_code#73, type#74]
+                           +- *(2) BroadcastHashJoin [first_institution_id#68L], [institution_id#70L], Inner, BuildRight, false
+                              :- *(2) Filter isnotnull(first_institution_id#68L)
+                              :  +- *(2) ColumnarToRow
+                              :     +- BatchScan lake.silver.work_authorships[author_id#64L, first_institution_id#68L] lake.silver.work_authorships (branch=null) [filters=first_institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=267]
+                                 +- *(1) Filter isnotnull(institution_id#70L)
+                                    +- *(1) ColumnarToRow
+                                       +- BatchScan lake.silver.institutions[institution_id#70L, country_code#73, type#74] lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+

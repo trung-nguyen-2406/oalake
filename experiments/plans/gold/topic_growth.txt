@@ -1,0 +1,116 @@
+
+    WITH base AS (SELECT topic_id, topic_name, field_name, domain_name, year, n_works
+                  FROM lake.gold.pubs_by_year_topic WHERE year BETWEEN 2017 AND 2024),
+    tot AS (SELECT year, sum(n_works) AS tot FROM base GROUP BY year),
+    sh AS (SELECT b.*, b.n_works / t.tot AS share FROM base b JOIN tot t ON t.year = b.year),
+    agg AS (
+      SELECT topic_id, topic_name, field_name, domain_name,
+             sum(CASE WHEN year BETWEEN 2017 AND 2020 THEN n_works ELSE 0 END) AS n_prev,
+             sum(CASE WHEN year BETWEEN 2021 AND 2024 THEN n_works ELSE 0 END) AS n_recent,
+             avg(CASE WHEN year BETWEEN 2017 AND 2020 THEN share END) AS share_prev,
+             avg(CASE WHEN year BETWEEN 2021 AND 2024 THEN share END) AS share_recent,
+             regr_slope(share, year) AS share_slope_per_year
+      FROM sh GROUP BY topic_id, topic_name, field_name, domain_name)
+    SELECT *, share_recent / share_prev AS growth_ratio,
+           pow(n_recent / n_prev, 0.25) - 1 AS cagr,
+           (n_recent >= 200 AND share_prev > 0 AND share_recent / share_prev >= 1.5
+            AND share_slope_per_year > 0) AS is_emerging
+    FROM agg WHERE n_prev > 0
+
+== Physical Plan ==
+AdaptiveSparkPlan (16)
++- Project (15)
+   +- Filter (14)
+      +- HashAggregate (13)
+         +- Exchange (12)
+            +- HashAggregate (11)
+               +- Project (10)
+                  +- BroadcastHashJoin Inner BuildRight (9)
+                     :- Filter (2)
+                     :  +- BatchScan lake.gold.pubs_by_year_topic (1)
+                     +- BroadcastExchange (8)
+                        +- HashAggregate (7)
+                           +- Exchange (6)
+                              +- HashAggregate (5)
+                                 +- Filter (4)
+                                    +- BatchScan lake.gold.pubs_by_year_topic (3)
+
+
+(1) BatchScan lake.gold.pubs_by_year_topic
+Output [6]: [year#1742, domain_name#1743, field_name#1744, topic_id#1746L, topic_name#1747, n_works#1748L]
+lake.gold.pubs_by_year_topic (branch=null) [filters=year IS NOT NULL, year >= 2017, year <= 2024, groupedBy=]
+
+(2) Filter
+Input [6]: [year#1742, domain_name#1743, field_name#1744, topic_id#1746L, topic_name#1747, n_works#1748L]
+Condition : ((isnotnull(year#1742) AND (year#1742 >= 2017)) AND (year#1742 <= 2024))
+
+(3) BatchScan lake.gold.pubs_by_year_topic
+Output [2]: [year#1629, n_works#1635L]
+lake.gold.pubs_by_year_topic (branch=null) [filters=year IS NOT NULL, year >= 2017, year <= 2024, groupedBy=]
+
+(4) Filter
+Input [2]: [year#1629, n_works#1635L]
+Condition : ((isnotnull(year#1629) AND (year#1629 >= 2017)) AND (year#1629 <= 2024))
+
+(5) HashAggregate
+Input [2]: [year#1629, n_works#1635L]
+Keys [1]: [year#1629]
+Functions [1]: [partial_sum(n_works#1635L)]
+Aggregate Attributes [1]: [sum#1803L]
+Results [2]: [year#1629, sum#1804L]
+
+(6) Exchange
+Input [2]: [year#1629, sum#1804L]
+Arguments: hashpartitioning(year#1629, 200), ENSURE_REQUIREMENTS, [plan_id=2919]
+
+(7) HashAggregate
+Input [2]: [year#1629, sum#1804L]
+Keys [1]: [year#1629]
+Functions [1]: [sum(n_works#1635L)]
+Aggregate Attributes [1]: [sum(n_works#1635L)#1651L]
+Results [2]: [year#1629, sum(n_works#1635L)#1651L AS tot#1622L]
+
+(8) BroadcastExchange
+Input [2]: [year#1629, tot#1622L]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=2922]
+
+(9) BroadcastHashJoin
+Left keys [1]: [year#1742]
+Right keys [1]: [year#1629]
+Join type: Inner
+Join condition: None
+
+(10) Project
+Output [7]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, year#1742, n_works#1748L, (cast(n_works#1748L as double) / cast(tot#1622L as double)) AS share#1623]
+Input [8]: [year#1742, domain_name#1743, field_name#1744, topic_id#1746L, topic_name#1747, n_works#1748L, year#1629, tot#1622L]
+
+(11) HashAggregate
+Input [7]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, year#1742, n_works#1748L, share#1623]
+Keys [4]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743]
+Functions [5]: [partial_sum(CASE WHEN ((year#1742 >= 2017) AND (year#1742 <= 2020)) THEN n_works#1748L ELSE 0 END), partial_sum(CASE WHEN ((year#1742 >= 2021) AND (year#1742 <= 2024)) THEN n_works#1748L ELSE 0 END), partial_avg(CASE WHEN ((year#1742 >= 2017) AND (year#1742 <= 2020)) THEN share#1623 END), partial_avg(CASE WHEN ((year#1742 >= 2021) AND (year#1742 <= 2024)) THEN share#1623 END), partial_regr_slope(share#1623, cast(year#1742 as double))]
+Aggregate Attributes [13]: [sum#1791L, sum#1792L, sum#1793, count#1794L, sum#1795, count#1796L, n#1751, xAvg#1752, yAvg#1753, ck#1754, n#1759, avg#1760, m2#1761]
+Results [17]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, sum#1797L, sum#1798L, sum#1799, count#1800L, sum#1801, count#1802L, n#1755, xAvg#1756, yAvg#1757, ck#1758, n#1764, avg#1765, m2#1766]
+
+(12) Exchange
+Input [17]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, sum#1797L, sum#1798L, sum#1799, count#1800L, sum#1801, count#1802L, n#1755, xAvg#1756, yAvg#1757, ck#1758, n#1764, avg#1765, m2#1766]
+Arguments: hashpartitioning(topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, 200), ENSURE_REQUIREMENTS, [plan_id=2927]
+
+(13) HashAggregate
+Input [17]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, sum#1797L, sum#1798L, sum#1799, count#1800L, sum#1801, count#1802L, n#1755, xAvg#1756, yAvg#1757, ck#1758, n#1764, avg#1765, m2#1766]
+Keys [4]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743]
+Functions [5]: [sum(CASE WHEN ((year#1742 >= 2017) AND (year#1742 <= 2020)) THEN n_works#1748L ELSE 0 END), sum(CASE WHEN ((year#1742 >= 2021) AND (year#1742 <= 2024)) THEN n_works#1748L ELSE 0 END), avg(CASE WHEN ((year#1742 >= 2017) AND (year#1742 <= 2020)) THEN share#1623 END), avg(CASE WHEN ((year#1742 >= 2021) AND (year#1742 <= 2024)) THEN share#1623 END), regr_slope(share#1623, cast(year#1742 as double))]
+Aggregate Attributes [5]: [sum(CASE WHEN ((year#1742 >= 2017) AND (year#1742 <= 2020)) THEN n_works#1748L ELSE 0 END)#1687L, sum(CASE WHEN ((year#1742 >= 2021) AND (year#1742 <= 2024)) THEN n_works#1748L ELSE 0 END)#1688L, avg(CASE WHEN ((year#1742 >= 2017) AND (year#1742 <= 2020)) THEN share#1623 END)#1652, avg(CASE WHEN ((year#1742 >= 2021) AND (year#1742 <= 2024)) THEN share#1623 END)#1653, regr_slope(share#1623, cast(year#1742 as double))#1670]
+Results [9]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, sum(CASE WHEN ((year#1742 >= 2017) AND (year#1742 <= 2020)) THEN n_works#1748L ELSE 0 END)#1687L AS n_prev#1624L, sum(CASE WHEN ((year#1742 >= 2021) AND (year#1742 <= 2024)) THEN n_works#1748L ELSE 0 END)#1688L AS n_recent#1625L, avg(CASE WHEN ((year#1742 >= 2017) AND (year#1742 <= 2020)) THEN share#1623 END)#1652 AS share_prev#1626, avg(CASE WHEN ((year#1742 >= 2021) AND (year#1742 <= 2024)) THEN share#1623 END)#1653 AS share_recent#1627, regr_slope(share#1623, cast(year#1742 as double))#1670 AS share_slope_per_year#1628]
+
+(14) Filter
+Input [9]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, n_prev#1624L, n_recent#1625L, share_prev#1626, share_recent#1627, share_slope_per_year#1628]
+Condition : (isnotnull(n_prev#1624L) AND (n_prev#1624L > 0))
+
+(15) Project
+Output [12]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, n_prev#1624L, n_recent#1625L, share_prev#1626, share_recent#1627, share_slope_per_year#1628, (share_recent#1627 / share_prev#1626) AS growth_ratio#1619, (pow((cast(n_recent#1625L as double) / cast(n_prev#1624L as double)), 0.25) - 1.0) AS cagr#1620, (((n_recent#1625L >= 200) AND (share_prev#1626 > 0.0)) AND (((share_recent#1627 / share_prev#1626) >= 1.5) AND (share_slope_per_year#1628 > 0.0))) AS is_emerging#1621]
+Input [9]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, n_prev#1624L, n_recent#1625L, share_prev#1626, share_recent#1627, share_slope_per_year#1628]
+
+(16) AdaptiveSparkPlan
+Output [12]: [topic_id#1746L, topic_name#1747, field_name#1744, domain_name#1743, n_prev#1624L, n_recent#1625L, share_prev#1626, share_recent#1627, share_slope_per_year#1628, growth_ratio#1619, cagr#1620, is_emerging#1621]
+Arguments: isFinalPlan=false
+

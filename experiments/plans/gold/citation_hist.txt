@@ -1,0 +1,63 @@
+
+    SELECT concat(CAST(floor(publication_year / 5) * 5 AS INT), '-', CAST(floor(publication_year / 5) * 5 + 4 AS INT)) AS period,
+           CASE WHEN cited_by_count = 0 THEN '0'
+                WHEN cited_by_count = 1 THEN '1'
+                WHEN cited_by_count < 5 THEN '2-4'
+                WHEN cited_by_count < 10 THEN '5-9'
+                WHEN cited_by_count < 20 THEN '10-19'
+                WHEN cited_by_count < 50 THEN '20-49'
+                WHEN cited_by_count < 100 THEN '50-99'
+                WHEN cited_by_count < 500 THEN '100-499'
+                ELSE '500+' END AS citation_bucket,
+           CASE WHEN cited_by_count = 0 THEN 0 WHEN cited_by_count = 1 THEN 1 WHEN cited_by_count < 5 THEN 2
+                WHEN cited_by_count < 10 THEN 3 WHEN cited_by_count < 20 THEN 4 WHEN cited_by_count < 50 THEN 5
+                WHEN cited_by_count < 100 THEN 6 WHEN cited_by_count < 500 THEN 7 ELSE 8 END AS bucket_order,
+           count(*) AS n_works
+    FROM lake.silver.works
+    WHERE publication_year BETWEEN 2000 AND 2025 AND cited_by_count IS NOT NULL
+    GROUP BY 1, 2, 3
+
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- BatchScan lake.silver.works (1)
+
+
+(1) BatchScan lake.silver.works
+Output [2]: [publication_year#712, cited_by_count#716L]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, cited_by_count IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [2]: [publication_year#712, cited_by_count#716L]
+Condition : (((isnotnull(publication_year#712) AND (publication_year#712 >= 2000)) AND (publication_year#712 <= 2025)) AND isnotnull(cited_by_count#716L))
+
+(3) Project
+Output [3]: [concat(cast(cast((FLOOR((cast(publication_year#712 as double) / 5.0)) * 5) as int) as string), -, cast(cast(((FLOOR((cast(publication_year#712 as double) / 5.0)) * 5) + 4) as int) as string)) AS _groupingexpression#740, CASE WHEN (cited_by_count#716L = 0) THEN 0 WHEN (cited_by_count#716L = 1) THEN 1 WHEN (cited_by_count#716L < 5) THEN 2-4 WHEN (cited_by_count#716L < 10) THEN 5-9 WHEN (cited_by_count#716L < 20) THEN 10-19 WHEN (cited_by_count#716L < 50) THEN 20-49 WHEN (cited_by_count#716L < 100) THEN 50-99 WHEN (cited_by_count#716L < 500) THEN 100-499 ELSE 500+ END AS _groupingexpression#741, CASE WHEN (cited_by_count#716L = 0) THEN 0 WHEN (cited_by_count#716L = 1) THEN 1 WHEN (cited_by_count#716L < 5) THEN 2 WHEN (cited_by_count#716L < 10) THEN 3 WHEN (cited_by_count#716L < 20) THEN 4 WHEN (cited_by_count#716L < 50) THEN 5 WHEN (cited_by_count#716L < 100) THEN 6 WHEN (cited_by_count#716L < 500) THEN 7 ELSE 8 END AS _groupingexpression#742]
+Input [2]: [publication_year#712, cited_by_count#716L]
+
+(4) HashAggregate
+Input [3]: [_groupingexpression#740, _groupingexpression#741, _groupingexpression#742]
+Keys [3]: [_groupingexpression#740, _groupingexpression#741, _groupingexpression#742]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#745L]
+Results [4]: [_groupingexpression#740, _groupingexpression#741, _groupingexpression#742, count#746L]
+
+(5) Exchange
+Input [4]: [_groupingexpression#740, _groupingexpression#741, _groupingexpression#742, count#746L]
+Arguments: hashpartitioning(_groupingexpression#740, _groupingexpression#741, _groupingexpression#742, 200), ENSURE_REQUIREMENTS, [plan_id=1011]
+
+(6) HashAggregate
+Input [4]: [_groupingexpression#740, _groupingexpression#741, _groupingexpression#742, count#746L]
+Keys [3]: [_groupingexpression#740, _groupingexpression#741, _groupingexpression#742]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#728L]
+Results [4]: [_groupingexpression#740 AS period#706, _groupingexpression#741 AS citation_bucket#707, _groupingexpression#742 AS bucket_order#708, count(1)#728L AS n_works#709L]
+
+(7) AdaptiveSparkPlan
+Output [4]: [period#706, citation_bucket#707, bucket_order#708, n_works#709L]
+Arguments: isFinalPlan=false
+

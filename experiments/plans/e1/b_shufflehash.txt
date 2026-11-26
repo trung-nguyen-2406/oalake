@@ -1,0 +1,123 @@
+-- e1|b_shufflehash|rep1
+-- conf khác mặc định: {"spark.sql.adaptive.enabled": "false", "spark.sql.autoBroadcastJoinThreshold": "-1", "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"}
+
+    SELECT /*+ SHUFFLE_HASH(wi) */ wt.topic_id, wi.institution_id, count(*) AS n_works
+    FROM lake.layouts.wt_flat wt JOIN lake.layouts.wi_flat wi ON wt.work_id = wi.work_id
+    GROUP BY wt.topic_id, wi.institution_id
+
+== PLAN TRƯỚC KHI CHẠY (formatted) ==
+== Physical Plan ==
+* HashAggregate (16)
++- Exchange (15)
+   +- * HashAggregate (14)
+      +- * HashAggregate (13)
+         +- Exchange (12)
+            +- * HashAggregate (11)
+               +- * Project (10)
+                  +- * ShuffledHashJoin Inner BuildRight (9)
+                     :- Exchange (4)
+                     :  +- * Filter (3)
+                     :     +- * ColumnarToRow (2)
+                     :        +- BatchScan lake.layouts.wt_flat (1)
+                     +- Exchange (8)
+                        +- * Filter (7)
+                           +- * ColumnarToRow (6)
+                              +- BatchScan lake.layouts.wi_flat (5)
+
+
+(1) BatchScan lake.layouts.wt_flat
+Output [2]: [work_id#904L, topic_id#905L]
+lake.layouts.wt_flat (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [work_id#904L, topic_id#905L]
+
+(3) Filter [codegen id : 1]
+Input [2]: [work_id#904L, topic_id#905L]
+Condition : isnotnull(work_id#904L)
+
+(4) Exchange
+Input [2]: [work_id#904L, topic_id#905L]
+Arguments: hashpartitioning(work_id#904L, 200), ENSURE_REQUIREMENTS, [plan_id=1209]
+
+(5) BatchScan lake.layouts.wi_flat
+Output [2]: [work_id#906L, institution_id#907L]
+lake.layouts.wi_flat (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(6) ColumnarToRow [codegen id : 2]
+Input [2]: [work_id#906L, institution_id#907L]
+
+(7) Filter [codegen id : 2]
+Input [2]: [work_id#906L, institution_id#907L]
+Condition : isnotnull(work_id#906L)
+
+(8) Exchange
+Input [2]: [work_id#906L, institution_id#907L]
+Arguments: hashpartitioning(work_id#906L, 200), ENSURE_REQUIREMENTS, [plan_id=1215]
+
+(9) ShuffledHashJoin [codegen id : 3]
+Left keys [1]: [work_id#904L]
+Right keys [1]: [work_id#906L]
+Join type: Inner
+Join condition: None
+
+(10) Project [codegen id : 3]
+Output [2]: [topic_id#905L, institution_id#907L]
+Input [4]: [work_id#904L, topic_id#905L, work_id#906L, institution_id#907L]
+
+(11) HashAggregate [codegen id : 3]
+Input [2]: [topic_id#905L, institution_id#907L]
+Keys [2]: [topic_id#905L, institution_id#907L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#935L]
+Results [3]: [topic_id#905L, institution_id#907L, count#936L]
+
+(12) Exchange
+Input [3]: [topic_id#905L, institution_id#907L, count#936L]
+Arguments: hashpartitioning(topic_id#905L, institution_id#907L, 200), ENSURE_REQUIREMENTS, [plan_id=1221]
+
+(13) HashAggregate [codegen id : 4]
+Input [3]: [topic_id#905L, institution_id#907L, count#936L]
+Keys [2]: [topic_id#905L, institution_id#907L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#908L]
+Results [3]: [topic_id#905L, institution_id#907L, count(1)#908L AS n_works#901L]
+
+(14) HashAggregate [codegen id : 4]
+Input [3]: [topic_id#905L, institution_id#907L, n_works#901L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(pmod(xxhash64(topic_id#905L, institution_id#907L, n_works#901L, 42), 1000000007))]
+Aggregate Attributes [2]: [count#931L, sum#932L]
+Results [2]: [count#933L, sum#934L]
+
+(15) Exchange
+Input [2]: [count#933L, sum#934L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1226]
+
+(16) HashAggregate [codegen id : 5]
+Input [2]: [count#933L, sum#934L]
+Keys: []
+Functions [2]: [count(1), sum(pmod(xxhash64(topic_id#905L, institution_id#907L, n_works#901L, 42), 1000000007))]
+Aggregate Attributes [2]: [count(1)#909L, sum(pmod(xxhash64(topic_id#905L, institution_id#907L, n_works#901L, 42), 1000000007))#924L]
+Results [2]: [count(1)#909L AS out_rows#902L, coalesce(sum(pmod(xxhash64(topic_id#905L, institution_id#907L, n_works#901L, 42), 1000000007))#924L, 0) AS checksum#903L]
+
+
+
+== PLAN THỰC THI CUỐI ==
+*(5) HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(topic_id#905L, institution_id#907L, n_works#901L, 42), 1000000007))], output=[out_rows#902L, checksum#903L])
++- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1226]
+   +- *(4) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(topic_id#905L, institution_id#907L, n_works#901L, 42), 1000000007))], output=[count#933L, sum#934L])
+      +- *(4) HashAggregate(keys=[topic_id#905L, institution_id#907L], functions=[count(1)], output=[topic_id#905L, institution_id#907L, n_works#901L])
+         +- Exchange hashpartitioning(topic_id#905L, institution_id#907L, 200), ENSURE_REQUIREMENTS, [plan_id=1221]
+            +- *(3) HashAggregate(keys=[topic_id#905L, institution_id#907L], functions=[partial_count(1)], output=[topic_id#905L, institution_id#907L, count#936L])
+               +- *(3) Project [topic_id#905L, institution_id#907L]
+                  +- *(3) ShuffledHashJoin [work_id#904L], [work_id#906L], Inner, BuildRight
+                     :- Exchange hashpartitioning(work_id#904L, 200), ENSURE_REQUIREMENTS, [plan_id=1209]
+                     :  +- *(1) Filter isnotnull(work_id#904L)
+                     :     +- *(1) ColumnarToRow
+                     :        +- BatchScan lake.layouts.wt_flat[work_id#904L, topic_id#905L] lake.layouts.wt_flat (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                     +- Exchange hashpartitioning(work_id#906L, 200), ENSURE_REQUIREMENTS, [plan_id=1215]
+                        +- *(2) Filter isnotnull(work_id#906L)
+                           +- *(2) ColumnarToRow
+                              +- BatchScan lake.layouts.wi_flat[work_id#906L, institution_id#907L] lake.layouts.wi_flat (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+

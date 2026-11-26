@@ -1,0 +1,3023 @@
+{
+ "created_utc": "2026-11-23T19:03:08Z",
+ "seed": "oalake-2026",
+ "rule": "rank works files by md5(seed+url); take in rank order until cumulative compressed bytes reach each tier bound",
+ "tiers_gb": [
+  10.0,
+  20.0,
+  30.0
+ ],
+ "source": {
+  "bucket": "s3://openalex",
+  "prefix": "data/jsonl",
+  "release_date": "2026-10-14",
+  "works_total_files": 1898,
+  "works_total_bytes": 675298563638,
+  "works_total_records": 464765485
+ },
+ "works": [
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-24/part_0010.gz",
+   "bytes": 678915201,
+   "records": 400000,
+   "tier": 1,
+   "rank": 0,
+   "dest": "raw/openalex/works/tier=1/upd=2026-09-24/part_0010.gz",
+   "status": "skipped",
+   "gcs_md5": "mDXcsFjCYWB/dnzV0Y9mUA==",
+   "gcs_crc32c": "bgRRjA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-22/part_0043.gz",
+   "bytes": 529049082,
+   "records": 290628,
+   "tier": 1,
+   "rank": 1,
+   "dest": "raw/openalex/works/tier=1/upd=2026-09-22/part_0043.gz",
+   "status": "skipped",
+   "gcs_md5": "XQXGGJUcNW43LnueZTgiWw==",
+   "gcs_crc32c": "7ODImg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-22/part_0034.gz",
+   "bytes": 525746008,
+   "records": 291217,
+   "tier": 1,
+   "rank": 2,
+   "dest": "raw/openalex/works/tier=1/upd=2026-09-22/part_0034.gz",
+   "status": "copied",
+   "s3_etag": "65625c43d63b37f185acf63201da4858-8",
+   "gcs_md5": "DIV1aZSH1X01dxanXyg/1A==",
+   "gcs_crc32c": "CZCLlA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-07-24/part_0000.gz",
+   "bytes": 276649,
+   "records": 204,
+   "tier": 1,
+   "rank": 3,
+   "dest": "raw/openalex/works/tier=1/upd=2025-07-24/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "ef5ee6e9f29cfc26167f56d8e9f791a1",
+   "gcs_md5": "717m6fKc/CYWf1bY6feRoQ==",
+   "gcs_crc32c": "6Nzy3Q=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-02/part_0005.gz",
+   "bytes": 200793168,
+   "records": 262458,
+   "tier": 1,
+   "rank": 4,
+   "dest": "raw/openalex/works/tier=1/upd=2026-09-02/part_0005.gz",
+   "status": "copied",
+   "s3_etag": "747af786f6b7bf572abeae5d64778ee4-3",
+   "gcs_md5": "Y4KdZBbxznUFRrSECRfP9Q==",
+   "gcs_crc32c": "vFrieA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-01/part_0084.gz",
+   "bytes": 178358562,
+   "records": 400000,
+   "tier": 1,
+   "rank": 5,
+   "dest": "raw/openalex/works/tier=1/upd=2026-07-01/part_0084.gz",
+   "status": "copied",
+   "s3_etag": "4ba105c9773d62027663958d3a1acc7c-3",
+   "gcs_md5": "DGSar/Ka77P8gT5FasDVUQ==",
+   "gcs_crc32c": "2iRfkg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-11-06/part_0055.gz",
+   "bytes": 105530702,
+   "records": 117358,
+   "tier": 1,
+   "rank": 6,
+   "dest": "raw/openalex/works/tier=1/upd=2025-11-06/part_0055.gz",
+   "status": "copied",
+   "s3_etag": "f9cd5e1e482c2564b666d27913165092-2",
+   "gcs_md5": "GOgTKknONoyvUM8xgidJFw==",
+   "gcs_crc32c": "TVyaZg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-12/part_0127.gz",
+   "bytes": 504746034,
+   "records": 305302,
+   "tier": 1,
+   "rank": 7,
+   "dest": "raw/openalex/works/tier=1/upd=2026-10-12/part_0127.gz",
+   "status": "copied",
+   "s3_etag": "7a520df101b279ee1e3a3d02da5e52e7-8",
+   "gcs_md5": "ztq+wKkvWMrvcRTJKBGmww==",
+   "gcs_crc32c": "cHCQDg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0109.gz",
+   "bytes": 662082301,
+   "records": 316637,
+   "tier": 1,
+   "rank": 8,
+   "dest": "raw/openalex/works/tier=1/upd=2026-10-14/part_0109.gz",
+   "status": "copied",
+   "s3_etag": "f44903d94f29beacfc983e7005539297-10",
+   "gcs_md5": "z2i1hxgOdppRjsKb/xLOaA==",
+   "gcs_crc32c": "jscorA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0122.gz",
+   "bytes": 852889727,
+   "records": 400000,
+   "tier": 1,
+   "rank": 9,
+   "dest": "raw/openalex/works/tier=1/upd=2026-10-14/part_0122.gz",
+   "status": "copied",
+   "s3_etag": "1ff250a0fd43e9ca2a5096ffd7ef82b6-13",
+   "gcs_md5": "p8+Bj1aKiwwKLuYuMOLkJQ==",
+   "gcs_crc32c": "j0M8Zg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-29/part_0048.gz",
+   "bytes": 693796418,
+   "records": 358215,
+   "tier": 1,
+   "rank": 10,
+   "dest": "raw/openalex/works/tier=1/upd=2026-09-29/part_0048.gz",
+   "status": "copied",
+   "s3_etag": "203cf75884013eb9b123aeb7f50a2825-11",
+   "gcs_md5": "sqk7xTXWbPCO5JB6hIiUVA==",
+   "gcs_crc32c": "JnMirg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-01/part_0044.gz",
+   "bytes": 165294269,
+   "records": 400000,
+   "tier": 1,
+   "rank": 11,
+   "dest": "raw/openalex/works/tier=1/upd=2026-07-01/part_0044.gz",
+   "status": "copied",
+   "s3_etag": "e5090aa8d7ff708f0fbc713ab75d77ab-3",
+   "gcs_md5": "sDh2rETSD5MlZb9K1Ru9WA==",
+   "gcs_crc32c": "taYzbA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0019.gz",
+   "bytes": 662654537,
+   "records": 315885,
+   "tier": 1,
+   "rank": 12,
+   "dest": "raw/openalex/works/tier=1/upd=2026-10-14/part_0019.gz",
+   "status": "copied",
+   "s3_etag": "e19f79d5d8529ce879816a7cf22bf58d-10",
+   "gcs_md5": "cX0nfubKfq4Nhs24kndGhg==",
+   "gcs_crc32c": "DoYaNA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-12/part_0059.gz",
+   "bytes": 708393456,
+   "records": 400000,
+   "tier": 1,
+   "rank": 13,
+   "dest": "raw/openalex/works/tier=1/upd=2026-10-12/part_0059.gz",
+   "status": "copied",
+   "s3_etag": "6b4e2e50cc3e2524febcbea411d8658f-11",
+   "gcs_md5": "ETAk9lkCQNs2gZ99F9qm5A==",
+   "gcs_crc32c": "q2GrRw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-21/part_0029.gz",
+   "bytes": 30138613,
+   "records": 18748,
+   "tier": 1,
+   "rank": 14,
+   "dest": "raw/openalex/works/tier=1/upd=2026-08-21/part_0029.gz",
+   "status": "copied",
+   "s3_etag": "31cae0a514d7afe7430fc2dfbd817486",
+   "gcs_md5": "McrgpRTXr+dDD8LfvYF0hg==",
+   "gcs_crc32c": "e3u5+w=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-01/part_0025.gz",
+   "bytes": 73382113,
+   "records": 188929,
+   "tier": 1,
+   "rank": 15,
+   "dest": "raw/openalex/works/tier=1/upd=2026-07-01/part_0025.gz",
+   "status": "copied",
+   "s3_etag": "28c09a0d7209d56940ddae643cd626e8-2",
+   "gcs_md5": "arQaLEEQRRH6yeki71PaMQ==",
+   "gcs_crc32c": "Bv/sLg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-08/part_0010.gz",
+   "bytes": 925103363,
+   "records": 337911,
+   "tier": 1,
+   "rank": 16,
+   "dest": "raw/openalex/works/tier=1/upd=2026-10-08/part_0010.gz",
+   "status": "copied",
+   "s3_etag": "11d4169ad2ebc71e562f550c7e9f3439-14",
+   "gcs_md5": "MmGU3U+/XN1JnXkOfD2gxQ==",
+   "gcs_crc32c": "XSeeFg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-11-18/part_0000.gz",
+   "bytes": 987553,
+   "records": 1082,
+   "tier": 1,
+   "rank": 17,
+   "dest": "raw/openalex/works/tier=1/upd=2025-11-18/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "6cc435e19f11f1e2cfbb9cbe8ae806c0",
+   "gcs_md5": "bMQ14Z8R8eLPu5y+iugGwA==",
+   "gcs_crc32c": "kXU50Q=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-02-09/part_0000.gz",
+   "bytes": 252019945,
+   "records": 258966,
+   "tier": 1,
+   "rank": 18,
+   "dest": "raw/openalex/works/tier=1/upd=2026-02-09/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "fa83de0d73108cc23bffbbec66b5b220-4",
+   "gcs_md5": "VBgHtqpV1andC04SGZMjHg==",
+   "gcs_crc32c": "qV1f9A=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-28/part_0005.gz",
+   "bytes": 295602202,
+   "records": 205190,
+   "tier": 1,
+   "rank": 19,
+   "dest": "raw/openalex/works/tier=1/upd=2026-08-28/part_0005.gz",
+   "status": "copied",
+   "s3_etag": "89bcf768fa9fd25c8aa302e50bd3c7e7-5",
+   "gcs_md5": "zgisH8g4ECllXlWmm6Di/A==",
+   "gcs_crc32c": "8em8Zw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-08/part_0002.gz",
+   "bytes": 640628019,
+   "records": 400000,
+   "tier": 1,
+   "rank": 20,
+   "dest": "raw/openalex/works/tier=1/upd=2026-08-08/part_0002.gz",
+   "status": "copied",
+   "s3_etag": "684fc04b8a2ab6edfed5f400c1c0e31a-10",
+   "gcs_md5": "2rO/OzmgwK3cQgZvEdPVjQ==",
+   "gcs_crc32c": "1PPmXg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-03-25/part_0000.gz",
+   "bytes": 148568495,
+   "records": 153084,
+   "tier": 1,
+   "rank": 21,
+   "dest": "raw/openalex/works/tier=1/upd=2026-03-25/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "6c24cdbf45f8d6e3fa49e91ec61821c4-3",
+   "gcs_md5": "FjAc0rsJDHhkoUmIBSWgjg==",
+   "gcs_crc32c": "gdIE2A=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-10-10/part_0001.gz",
+   "bytes": 363957880,
+   "records": 367574,
+   "tier": 1,
+   "rank": 22,
+   "dest": "raw/openalex/works/tier=1/upd=2025-10-10/part_0001.gz",
+   "status": "copied",
+   "s3_etag": "3c8b187fb4de337fe2d33d01277b4ded-6",
+   "gcs_md5": "27bFd1LhckJqZJyNj5OJ4w==",
+   "gcs_crc32c": "SiRx/Q=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2017-02-24/part_0000.gz",
+   "bytes": 1512,
+   "records": 1,
+   "tier": 1,
+   "rank": 23,
+   "dest": "raw/openalex/works/tier=1/upd=2017-02-24/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "5bd26ffc4d946bf995d01f8b3e826b58",
+   "gcs_md5": "W9Jv/E2Ua/mV0B+LPoJrWA==",
+   "gcs_crc32c": "g7s8RA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2021-12-23/part_0000.gz",
+   "bytes": 4553,
+   "records": 2,
+   "tier": 1,
+   "rank": 24,
+   "dest": "raw/openalex/works/tier=1/upd=2021-12-23/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "f8cb3917ae63ee306caae69bf044a3f7",
+   "gcs_md5": "+Ms5F65j7jBsquab8ESj9w==",
+   "gcs_crc32c": "FWjkVw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-13/part_0090.gz",
+   "bytes": 236932916,
+   "records": 400000,
+   "tier": 1,
+   "rank": 25,
+   "dest": "raw/openalex/works/tier=1/upd=2026-08-13/part_0090.gz",
+   "status": "copied",
+   "s3_etag": "8506154e3c5903c5836bcf2734c2aff2-4",
+   "gcs_md5": "B2CbtSpiLdu2jmm9YrR9Gg==",
+   "gcs_crc32c": "rcHluQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-02/part_0008.gz",
+   "bytes": 474641918,
+   "records": 221242,
+   "tier": 1,
+   "rank": 26,
+   "dest": "raw/openalex/works/tier=1/upd=2026-10-02/part_0008.gz",
+   "status": "copied",
+   "s3_etag": "986cb385f7b29342f65cc64da2ed15fe-8",
+   "gcs_md5": "WDh1y8roYya5f9PxpvPFeA==",
+   "gcs_crc32c": "uW2+jg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-01/part_0090.gz",
+   "bytes": 167395192,
+   "records": 400000,
+   "tier": 1,
+   "rank": 27,
+   "dest": "raw/openalex/works/tier=1/upd=2026-07-01/part_0090.gz",
+   "status": "copied",
+   "s3_etag": "66d4ee7c64422f35833905e38b69c0ae-3",
+   "gcs_md5": "U+4S/ke+D/53zdA8yRlArw==",
+   "gcs_crc32c": "88Kr/g=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-19/part_0001.gz",
+   "bytes": 5544160,
+   "records": 3630,
+   "tier": 2,
+   "rank": 28,
+   "dest": "raw/openalex/works/tier=2/upd=2026-08-19/part_0001.gz",
+   "status": "copied",
+   "s3_etag": "33f69a04d855a3c0d9fcae34bc6d3a23",
+   "gcs_md5": "M/aaBNhVo8DZ/K40vG06Iw==",
+   "gcs_crc32c": "AhBUWg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-22/part_0019.gz",
+   "bytes": 529439592,
+   "records": 289815,
+   "tier": 2,
+   "rank": 29,
+   "dest": "raw/openalex/works/tier=2/upd=2026-09-22/part_0019.gz",
+   "status": "copied",
+   "s3_etag": "245a9e13e48f0146a63ffef118c7a345-8",
+   "gcs_md5": "0nz71SPds1tZ+pn4coMBHw==",
+   "gcs_crc32c": "hFFAUQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-12/part_0033.gz",
+   "bytes": 503760918,
+   "records": 304569,
+   "tier": 2,
+   "rank": 30,
+   "dest": "raw/openalex/works/tier=2/upd=2026-10-12/part_0033.gz",
+   "status": "copied",
+   "s3_etag": "03b4ec87c26c89346a5fbbe44a36f61e-8",
+   "gcs_md5": "pM1y6OogJ2+z+oF0ytCRAw==",
+   "gcs_crc32c": "03NFfg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-10-21/part_0000.gz",
+   "bytes": 1869,
+   "records": 1,
+   "tier": 2,
+   "rank": 31,
+   "dest": "raw/openalex/works/tier=2/upd=2025-10-21/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "34711e0a4218a0786c5e25ea1d2443b6",
+   "gcs_md5": "NHEeCkIYoHhsXiXqHSRDtg==",
+   "gcs_crc32c": "YpZegw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-06-21/part_0000.gz",
+   "bytes": 11699418,
+   "records": 8654,
+   "tier": 2,
+   "rank": 32,
+   "dest": "raw/openalex/works/tier=2/upd=2026-06-21/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "b94698dac4ec9c00215dfb908e94377e",
+   "gcs_md5": "uUaY2sTsnAAhXfuQjpQ3fg==",
+   "gcs_crc32c": "tS42Yg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-29/part_0039.gz",
+   "bytes": 693758112,
+   "records": 358573,
+   "tier": 2,
+   "rank": 33,
+   "dest": "raw/openalex/works/tier=2/upd=2026-09-29/part_0039.gz",
+   "status": "copied",
+   "s3_etag": "f6291002d4a50b3a9ba1c7b1395f73c1-11",
+   "gcs_md5": "1rSdVFDUH7ijwi6IbVUbeg==",
+   "gcs_crc32c": "p5oE3A=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-21/part_0055.gz",
+   "bytes": 28165808,
+   "records": 18698,
+   "tier": 2,
+   "rank": 34,
+   "dest": "raw/openalex/works/tier=2/upd=2026-08-21/part_0055.gz",
+   "status": "copied",
+   "s3_etag": "64142f9ecba98b1814104b4b5aa04da4",
+   "gcs_md5": "ZBQvnsupixgUEEtLWqBNpA==",
+   "gcs_crc32c": "L9hE5g=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-11-06/part_0046.gz",
+   "bytes": 360590833,
+   "records": 400000,
+   "tier": 2,
+   "rank": 35,
+   "dest": "raw/openalex/works/tier=2/upd=2025-11-06/part_0046.gz",
+   "status": "copied",
+   "s3_etag": "06198641192455f34d7a077615b94e46-6",
+   "gcs_md5": "LvhhABG0Kn5R/modzp1YNQ==",
+   "gcs_crc32c": "OEFHXg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0015.gz",
+   "bytes": 492712339,
+   "records": 230495,
+   "tier": 2,
+   "rank": 36,
+   "dest": "raw/openalex/works/tier=2/upd=2026-10-14/part_0015.gz",
+   "status": "copied",
+   "s3_etag": "914ea6087b277ea7fcc346b59e15c4a0-8",
+   "gcs_md5": "a4iBF3I165XSZe3v8hZUYQ==",
+   "gcs_crc32c": "xE/GRw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-21/part_0034.gz",
+   "bytes": 552136855,
+   "records": 400000,
+   "tier": 2,
+   "rank": 37,
+   "dest": "raw/openalex/works/tier=2/upd=2026-08-21/part_0034.gz",
+   "status": "copied",
+   "s3_etag": "2e4cc986d2d3fa3941abbfc9c4cff9e4-9",
+   "gcs_md5": "V7mjll1R267M76uAA6+gjA==",
+   "gcs_crc32c": "B+WFKw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-08/part_0022.gz",
+   "bytes": 922619069,
+   "records": 337947,
+   "tier": 2,
+   "rank": 38,
+   "dest": "raw/openalex/works/tier=2/upd=2026-10-08/part_0022.gz",
+   "status": "copied",
+   "s3_etag": "89e17d8f6a92fe7b9dfd562154bc8421-14",
+   "gcs_md5": "crEn/K9jhX1xo6zbdaS+rw==",
+   "gcs_crc32c": "tJaNjg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-02/part_0004.gz",
+   "bytes": 203557286,
+   "records": 262401,
+   "tier": 2,
+   "rank": 39,
+   "dest": "raw/openalex/works/tier=2/upd=2026-09-02/part_0004.gz",
+   "status": "copied",
+   "s3_etag": "e590fc288477c5d42290064d2eb2ac20-4",
+   "gcs_md5": "CJhVlzmP8qA+FdvYdn3b6A==",
+   "gcs_crc32c": "7JTFgg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-11/part_0004.gz",
+   "bytes": 830156065,
+   "records": 400000,
+   "tier": 2,
+   "rank": 40,
+   "dest": "raw/openalex/works/tier=2/upd=2026-10-11/part_0004.gz",
+   "status": "copied",
+   "s3_etag": "34ac6b7c2a9dbe7cf9677da054a6a4dc-13",
+   "gcs_md5": "LWAV0vL4wGB8EgrJqOhM5A==",
+   "gcs_crc32c": "bWRENQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-08/part_0005.gz",
+   "bytes": 936450501,
+   "records": 339835,
+   "tier": 2,
+   "rank": 41,
+   "dest": "raw/openalex/works/tier=2/upd=2026-10-08/part_0005.gz",
+   "status": "copied",
+   "s3_etag": "613723915805462362707ac7d314e893-14",
+   "gcs_md5": "DjeWNmMHQJmf01o3EnKn3Q==",
+   "gcs_crc32c": "XH7ZWQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-10-10/part_0009.gz",
+   "bytes": 369476436,
+   "records": 367115,
+   "tier": 2,
+   "rank": 42,
+   "dest": "raw/openalex/works/tier=2/upd=2025-10-10/part_0009.gz",
+   "status": "copied",
+   "s3_etag": "11cb903bcacc848fb6545320018ebfbf-6",
+   "gcs_md5": "VfkzZIYvmqO3AgP4lwSBUQ==",
+   "gcs_crc32c": "A+q+zw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-21/part_0062.gz",
+   "bytes": 542061957,
+   "records": 400000,
+   "tier": 2,
+   "rank": 43,
+   "dest": "raw/openalex/works/tier=2/upd=2026-08-21/part_0062.gz",
+   "status": "copied",
+   "s3_etag": "f5127201732d3a95727d54af0e4200a8-9",
+   "gcs_md5": "6bJzj8B5U1eHn2FKlvcXLg==",
+   "gcs_crc32c": "Kw46gQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-22/part_0039.gz",
+   "bytes": 524238930,
+   "records": 290641,
+   "tier": 2,
+   "rank": 44,
+   "dest": "raw/openalex/works/tier=2/upd=2026-09-22/part_0039.gz",
+   "status": "copied",
+   "s3_etag": "02a5d0b5cd4af0c4cbf664e134b33d08-8",
+   "gcs_md5": "f4IA1puk8+EBg+MaEcqRLQ==",
+   "gcs_crc32c": "hUzaug=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-10/part_0009.gz",
+   "bytes": 92279312,
+   "records": 80469,
+   "tier": 2,
+   "rank": 45,
+   "dest": "raw/openalex/works/tier=2/upd=2026-10-10/part_0009.gz",
+   "status": "copied",
+   "s3_etag": "daea934d9db0bd249149214ad784b651-2",
+   "gcs_md5": "aRadzc1FZcbHCgLn/R3oLA==",
+   "gcs_crc32c": "6Gnb1g=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-27/part_0009.gz",
+   "bytes": 405714446,
+   "records": 386340,
+   "tier": 2,
+   "rank": 46,
+   "dest": "raw/openalex/works/tier=2/upd=2026-08-27/part_0009.gz",
+   "status": "copied",
+   "s3_etag": "e4db3a3ba74f35b32296a8068dfd56d9-7",
+   "gcs_md5": "GlZp9Lgk1sjePMqIL4ToSg==",
+   "gcs_crc32c": "R7vCfw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-02-24/part_0000.gz",
+   "bytes": 1982179,
+   "records": 3712,
+   "tier": 2,
+   "rank": 47,
+   "dest": "raw/openalex/works/tier=2/upd=2026-02-24/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "2f7dc3dd7f0592a19780c378d0e668ca",
+   "gcs_md5": "L33D3X8FkqGXgMN40OZoyg==",
+   "gcs_crc32c": "HuJAzQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0017.gz",
+   "bytes": 682663730,
+   "records": 315301,
+   "tier": 2,
+   "rank": 48,
+   "dest": "raw/openalex/works/tier=2/upd=2026-10-14/part_0017.gz",
+   "status": "copied",
+   "s3_etag": "f0d2250c0b3635bed5b130cf32af9923-11",
+   "gcs_md5": "uUp5+m2ewvYQ3d5jMO1vWg==",
+   "gcs_crc32c": "26Oq/g=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-21/part_0067.gz",
+   "bytes": 24441493,
+   "records": 18922,
+   "tier": 2,
+   "rank": 49,
+   "dest": "raw/openalex/works/tier=2/upd=2026-08-21/part_0067.gz",
+   "status": "copied",
+   "s3_etag": "d19ca1f857dfd3eb4f92d57a49641b0e",
+   "gcs_md5": "0Zyh+Fff0+tPktV6SWQbDg==",
+   "gcs_crc32c": "yutmDg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-28/part_0014.gz",
+   "bytes": 31845098,
+   "records": 28962,
+   "tier": 2,
+   "rank": 50,
+   "dest": "raw/openalex/works/tier=2/upd=2026-07-28/part_0014.gz",
+   "status": "copied",
+   "s3_etag": "992694d1cd4c3a23adade55194979c3f",
+   "gcs_md5": "mSaU0c1MOiOtreVRlJecPw==",
+   "gcs_crc32c": "whbvHw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-22/part_0016.gz",
+   "bytes": 529227210,
+   "records": 290459,
+   "tier": 2,
+   "rank": 51,
+   "dest": "raw/openalex/works/tier=2/upd=2026-09-22/part_0016.gz",
+   "status": "copied",
+   "s3_etag": "8f0a2b2253ea2ce0ec43f818a079b85d-8",
+   "gcs_md5": "T0xQH104JBSUL6Nsz4PoKg==",
+   "gcs_crc32c": "yh/qOA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-02/part_0008.gz",
+   "bytes": 234069521,
+   "records": 215961,
+   "tier": 2,
+   "rank": 52,
+   "dest": "raw/openalex/works/tier=2/upd=2026-07-02/part_0008.gz",
+   "status": "copied",
+   "s3_etag": "b3f09b5657ccda69c66a43292482e5a5-4",
+   "gcs_md5": "gpzXSf7eVNcHJfWL4gBKjg==",
+   "gcs_crc32c": "cpNKEA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-21/part_0001.gz",
+   "bytes": 31912409,
+   "records": 20159,
+   "tier": 2,
+   "rank": 53,
+   "dest": "raw/openalex/works/tier=2/upd=2026-08-21/part_0001.gz",
+   "status": "copied",
+   "s3_etag": "ed39cfc76ebb0cffa7119b8cb90fba57",
+   "gcs_md5": "7TnPx267DP+nEZuMuQ+6Vw==",
+   "gcs_crc32c": "QStlpQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0029.gz",
+   "bytes": 662880297,
+   "records": 315602,
+   "tier": 2,
+   "rank": 54,
+   "dest": "raw/openalex/works/tier=2/upd=2026-10-14/part_0029.gz",
+   "status": "copied",
+   "s3_etag": "c957ced42ca45973889edd4467ec3d99-10",
+   "gcs_md5": "WVRbIJksTm6xm74He1OFmQ==",
+   "gcs_crc32c": "bVnIFA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-23/part_0000.gz",
+   "bytes": 459967519,
+   "records": 400000,
+   "tier": 3,
+   "rank": 55,
+   "dest": "raw/openalex/works/tier=3/upd=2026-07-23/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "7d23f7b3e444852f10ed4043fce28d4d-7",
+   "gcs_md5": "l9DhCdOtpBCtoVDB8x7a5Q==",
+   "gcs_crc32c": "yWEYKw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-22/part_0018.gz",
+   "bytes": 523547595,
+   "records": 290105,
+   "tier": 3,
+   "rank": 56,
+   "dest": "raw/openalex/works/tier=3/upd=2026-09-22/part_0018.gz",
+   "status": "copied",
+   "s3_etag": "b3a4a6550ee2f31c795ff250aedca241-8",
+   "gcs_md5": "BnOvJUBivVRtAzHDgJ8v1w==",
+   "gcs_crc32c": "gUY3mg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-06-29/part_0000.gz",
+   "bytes": 2133993,
+   "records": 1523,
+   "tier": 3,
+   "rank": 57,
+   "dest": "raw/openalex/works/tier=3/upd=2026-06-29/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "b0459ec5873d5d25b6c3183728176754",
+   "gcs_md5": "sEWexYc9XSW2wxg3KBdnVA==",
+   "gcs_crc32c": "ssO+mA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-11/part_0016.gz",
+   "bytes": 317136191,
+   "records": 225750,
+   "tier": 3,
+   "rank": 58,
+   "dest": "raw/openalex/works/tier=3/upd=2026-09-11/part_0016.gz",
+   "status": "copied",
+   "s3_etag": "60c1f1b06bf3d851d5b3d5314a5af1fb-5",
+   "gcs_md5": "Fh0/YeXFNchVlpNAvutoSg==",
+   "gcs_crc32c": "OEMhOQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-21/part_0042.gz",
+   "bytes": 539494344,
+   "records": 400000,
+   "tier": 3,
+   "rank": 59,
+   "dest": "raw/openalex/works/tier=3/upd=2026-08-21/part_0042.gz",
+   "status": "copied",
+   "s3_etag": "974fcbcfa814e2645883ed462f05b97d-9",
+   "gcs_md5": "Qpe+NBGctfbhdEPCEftT/w==",
+   "gcs_crc32c": "RbX8oQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-11-06/part_0019.gz",
+   "bytes": 109801125,
+   "records": 115879,
+   "tier": 3,
+   "rank": 60,
+   "dest": "raw/openalex/works/tier=3/upd=2025-11-06/part_0019.gz",
+   "status": "copied",
+   "s3_etag": "2fc8f20b56d605e8d5a5f362e2516746-2",
+   "gcs_md5": "zCmJQxDx/9tG2y8s7sAeGw==",
+   "gcs_crc32c": "jerxUg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-22/part_0012.gz",
+   "bytes": 524323236,
+   "records": 291473,
+   "tier": 3,
+   "rank": 61,
+   "dest": "raw/openalex/works/tier=3/upd=2026-09-22/part_0012.gz",
+   "status": "copied",
+   "s3_etag": "d72d171133bff083cbd3cc3c9797d784-8",
+   "gcs_md5": "61E5dhJH9rualOcqZbUh4Q==",
+   "gcs_crc32c": "F8N/cg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-11-06/part_0003.gz",
+   "bytes": 107418924,
+   "records": 117369,
+   "tier": 3,
+   "rank": 62,
+   "dest": "raw/openalex/works/tier=3/upd=2025-11-06/part_0003.gz",
+   "status": "copied",
+   "s3_etag": "8cda8038cbf72c308b027fe7e3bae181-2",
+   "gcs_md5": "jiMbPoOBGeCTwK+WwKHgCA==",
+   "gcs_crc32c": "NHt8Dg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-05/part_0018.gz",
+   "bytes": 701913448,
+   "records": 400000,
+   "tier": 3,
+   "rank": 63,
+   "dest": "raw/openalex/works/tier=3/upd=2026-10-05/part_0018.gz",
+   "status": "copied",
+   "s3_etag": "78a23d69804aae21da03807f2c329b88-11",
+   "gcs_md5": "76JLw7wo5QYdZE997HNGoQ==",
+   "gcs_crc32c": "fvZOOQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-11/part_0000.gz",
+   "bytes": 819818838,
+   "records": 400000,
+   "tier": 3,
+   "rank": 64,
+   "dest": "raw/openalex/works/tier=3/upd=2026-10-11/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "fe28a67ae03857a48e49d0b6bbbd5003-13",
+   "gcs_md5": "kxXKp8Bhn7Woo8Y1X+7qXg==",
+   "gcs_crc32c": "RprLgQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2019-11-22/part_0000.gz",
+   "bytes": 1747,
+   "records": 1,
+   "tier": 3,
+   "rank": 65,
+   "dest": "raw/openalex/works/tier=3/upd=2019-11-22/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "661fb838140b654bfb18550a63f307aa",
+   "gcs_md5": "Zh+4OBQLZUv7GFUKY/MHqg==",
+   "gcs_crc32c": "WMqp+w=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-01-20/part_0000.gz",
+   "bytes": 4973485,
+   "records": 4313,
+   "tier": 3,
+   "rank": 66,
+   "dest": "raw/openalex/works/tier=3/upd=2026-01-20/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "f318c8dabf496ae367f1f3c72ffb1017",
+   "gcs_md5": "8xjI2r9JauNn8fPHL/sQFw==",
+   "gcs_crc32c": "k5djMQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-04-17/part_0000.gz",
+   "bytes": 2954456,
+   "records": 4492,
+   "tier": 3,
+   "rank": 67,
+   "dest": "raw/openalex/works/tier=3/upd=2026-04-17/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "78c957ee5694e4aab16b16a668806931",
+   "gcs_md5": "eMlX7laU5KqxaxamaIBpMQ==",
+   "gcs_crc32c": "snwDcQ=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-09/part_0015.gz",
+   "bytes": 139719808,
+   "records": 93104,
+   "tier": 3,
+   "rank": 68,
+   "dest": "raw/openalex/works/tier=3/upd=2026-09-09/part_0015.gz",
+   "status": "copied",
+   "s3_etag": "80885d69440a9690da97afacfa23aaae-3",
+   "gcs_md5": "uQ0mtNXPhyLrNYLJTorZUg==",
+   "gcs_crc32c": "TtXT1A=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-29/part_0032.gz",
+   "bytes": 695070468,
+   "records": 359073,
+   "tier": 3,
+   "rank": 69,
+   "dest": "raw/openalex/works/tier=3/upd=2026-09-29/part_0032.gz",
+   "status": "copied",
+   "s3_etag": "063561fad2ee0f37fbbae0e02dccbb06-11",
+   "gcs_md5": "5gGVbsJPPk/7IutIqzkA0Q==",
+   "gcs_crc32c": "mKvGtA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-29/part_0001.gz",
+   "bytes": 436340251,
+   "records": 269295,
+   "tier": 3,
+   "rank": 70,
+   "dest": "raw/openalex/works/tier=3/upd=2026-08-29/part_0001.gz",
+   "status": "copied",
+   "s3_etag": "48667c61d3cf344375d7886ee6394213-7",
+   "gcs_md5": "Ex9gUb1emjvZ2TV7AHqe9g==",
+   "gcs_crc32c": "HA5KbA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-09/part_0011.gz",
+   "bytes": 147401772,
+   "records": 94339,
+   "tier": 3,
+   "rank": 71,
+   "dest": "raw/openalex/works/tier=3/upd=2026-09-09/part_0011.gz",
+   "status": "copied",
+   "s3_etag": "74b678a5213410c70a59b853a94659fa-3",
+   "gcs_md5": "Ku2bpSEIpaOkM4pIBlci+w==",
+   "gcs_crc32c": "qrbseA=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2025-11-06/part_0006.gz",
+   "bytes": 356374092,
+   "records": 400000,
+   "tier": 3,
+   "rank": 72,
+   "dest": "raw/openalex/works/tier=3/upd=2025-11-06/part_0006.gz",
+   "status": "copied",
+   "s3_etag": "7088ed996f8919193748d20f66256d9f-6",
+   "gcs_md5": "AcJlqqP/yJ8pK7MxPXrZHw==",
+   "gcs_crc32c": "HAnZew=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-27/part_0019.gz",
+   "bytes": 573886916,
+   "records": 265208,
+   "tier": 3,
+   "rank": 73,
+   "dest": "raw/openalex/works/tier=3/upd=2026-09-27/part_0019.gz",
+   "status": "copied",
+   "s3_etag": "64c25de7684348cf3fc4ff8ea1bdcf93-9",
+   "gcs_md5": "4U+RmZSYLch2U7GiBAspfQ==",
+   "gcs_crc32c": "bGso7A=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0090.gz",
+   "bytes": 677960494,
+   "records": 315251,
+   "tier": 3,
+   "rank": 74,
+   "dest": "raw/openalex/works/tier=3/upd=2026-10-14/part_0090.gz",
+   "status": "copied",
+   "s3_etag": "3771fc8f7961535c453204964a9971aa-11",
+   "gcs_md5": "BzTu/hayL+PzNe6V/BQm6w==",
+   "gcs_crc32c": "wsNorg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-31/part_0000.gz",
+   "bytes": 599742810,
+   "records": 400000,
+   "tier": 3,
+   "rank": 75,
+   "dest": "raw/openalex/works/tier=3/upd=2026-07-31/part_0000.gz",
+   "status": "copied",
+   "s3_etag": "7fd6790182953468cbbc79d7e193fa2d-9",
+   "gcs_md5": "90DuGPBkAeUT5ioaJXwUVw==",
+   "gcs_crc32c": "TVX5Jw=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-07-28/part_0013.gz",
+   "bytes": 415264712,
+   "records": 400000,
+   "tier": 3,
+   "rank": 76,
+   "dest": "raw/openalex/works/tier=3/upd=2026-07-28/part_0013.gz",
+   "status": "copied",
+   "s3_etag": "f570867239f61f657e8c6947a129bf12-7",
+   "gcs_md5": "iJCNK63R3ExePdGWuous6g==",
+   "gcs_crc32c": "wb3v5w=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0057.gz",
+   "bytes": 661264991,
+   "records": 316167,
+   "tier": 3,
+   "rank": 77,
+   "dest": "raw/openalex/works/tier=3/upd=2026-10-14/part_0057.gz",
+   "status": "copied",
+   "s3_etag": "492cdb33a5131d6d843fe13b1bc4e92d-10",
+   "gcs_md5": "juD6jLGOyKobaN/kOIhL7g==",
+   "gcs_crc32c": "PHkckg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-27/part_0013.gz",
+   "bytes": 575182442,
+   "records": 265664,
+   "tier": 3,
+   "rank": 78,
+   "dest": "raw/openalex/works/tier=3/upd=2026-09-27/part_0013.gz",
+   "status": "copied",
+   "s3_etag": "59ef0bb1d41064e6635f8bf219a1e5ac-9",
+   "gcs_md5": "ME61h/Nat2arePamC55V6w==",
+   "gcs_crc32c": "6t6wcg=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-13/part_0060.gz",
+   "bytes": 226926590,
+   "records": 400000,
+   "tier": 3,
+   "rank": 79,
+   "dest": "raw/openalex/works/tier=3/upd=2026-08-13/part_0060.gz",
+   "status": "copied",
+   "s3_etag": "15a66f04a69bd4699549715bb9fefa87-4",
+   "gcs_md5": "hEKPQeZ3T6FEUUVpj15Yxg==",
+   "gcs_crc32c": "/CTY8g=="
+  },
+  {
+   "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-13/part_0068.gz",
+   "bytes": 221738807,
+   "records": 400000,
+   "tier": 3,
+   "rank": 80,
+   "dest": "raw/openalex/works/tier=3/upd=2026-08-13/part_0068.gz",
+   "status": "copied",
+   "s3_etag": "4ab5358cf9504c8f69501dc34f166eb7-4",
+   "gcs_md5": "Yn1vKiDK2Pxdka6ZkBfhpg==",
+   "gcs_crc32c": "EaE8+w=="
+  }
+ ],
+ "dims": {
+  "institutions": [
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-02-06/part_0000.gz",
+    "bytes": 600057,
+    "records": 4124,
+    "dest": "raw/openalex/institutions/upd=2026-02-06/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "kcKblciNDlnm9VbKsCkIeg==",
+    "gcs_crc32c": "boakNQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-02-09/part_0000.gz",
+    "bytes": 593,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-02-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "VDcLMSQFV7dYQW40fobalg==",
+    "gcs_crc32c": "cISk9g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-02-22/part_0000.gz",
+    "bytes": 606,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-02-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "H7Wqdqob6tnGXNVPtBP/3Q==",
+    "gcs_crc32c": "jOj54w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-02-26/part_0000.gz",
+    "bytes": 4825,
+    "records": 26,
+    "dest": "raw/openalex/institutions/upd=2026-02-26/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "PLt/7vBfM6EThvCKjkRsIA==",
+    "gcs_crc32c": "d+Fdkg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-03-08/part_0000.gz",
+    "bytes": 1888,
+    "records": 10,
+    "dest": "raw/openalex/institutions/upd=2026-03-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Eso2FupnLyhX+r4hbbgUjw==",
+    "gcs_crc32c": "bK2tcg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-03-14/part_0000.gz",
+    "bytes": 3517,
+    "records": 18,
+    "dest": "raw/openalex/institutions/upd=2026-03-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "FLSYjhfF3hURm7pU4bnpWw==",
+    "gcs_crc32c": "Uq7B9g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-03-18/part_0000.gz",
+    "bytes": 583,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-03-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "WRXcQSBsfN1a20XTngHEhw==",
+    "gcs_crc32c": "ESd/5Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-03-19/part_0000.gz",
+    "bytes": 622,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-03-19/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "hM4J3H4L47o0TyUZKMa6xA==",
+    "gcs_crc32c": "6PVFLg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-03-28/part_0000.gz",
+    "bytes": 601,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-03-28/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "S7PSKH8tZ0wo52Aiu6dTNQ==",
+    "gcs_crc32c": "1Kb4tw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-04-02/part_0000.gz",
+    "bytes": 15959,
+    "records": 136,
+    "dest": "raw/openalex/institutions/upd=2026-04-02/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "9TNttnDWB8v+A295RsIfeA==",
+    "gcs_crc32c": "REAs9A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-04-14/part_0000.gz",
+    "bytes": 607,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-04-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ZjUMp78mdTZ66WKKo9FhHA==",
+    "gcs_crc32c": "/z45Kg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-04-16/part_0000.gz",
+    "bytes": 20026,
+    "records": 183,
+    "dest": "raw/openalex/institutions/upd=2026-04-16/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "iRtwM7bAkkNpYkX95OHLWg==",
+    "gcs_crc32c": "N70vcQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-05-05/part_0000.gz",
+    "bytes": 590,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-05-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "hxbm+yg1oe+cszJ/pFLDlA==",
+    "gcs_crc32c": "XW/cFg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-05-14/part_0000.gz",
+    "bytes": 20448,
+    "records": 157,
+    "dest": "raw/openalex/institutions/upd=2026-05-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "0mlGzHRLxxbAuig8VYblTw==",
+    "gcs_crc32c": "Qd2bGg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-06-04/part_0000.gz",
+    "bytes": 8216,
+    "records": 55,
+    "dest": "raw/openalex/institutions/upd=2026-06-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "rYpib6RAtLyXm3xKzN6XqA==",
+    "gcs_crc32c": "Lm8eGg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-06-17/part_0000.gz",
+    "bytes": 608,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-06-17/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "CWqxb7zREStpQOsr2z8nSQ==",
+    "gcs_crc32c": "2A+vdg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-06-25/part_0000.gz",
+    "bytes": 61282,
+    "records": 451,
+    "dest": "raw/openalex/institutions/upd=2026-06-25/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "YQ9teYNChd6WYJH5pr5eRQ==",
+    "gcs_crc32c": "bfwNxw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-07-10/part_0000.gz",
+    "bytes": 2299,
+    "records": 10,
+    "dest": "raw/openalex/institutions/upd=2026-07-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "XYgb7YZFtmurwFgicAh3VA==",
+    "gcs_crc32c": "u/A+WA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-07-16/part_0000.gz",
+    "bytes": 18768,
+    "records": 135,
+    "dest": "raw/openalex/institutions/upd=2026-07-16/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "qr1V0uw4XOCMOsQuSgzUJg==",
+    "gcs_crc32c": "pJtpsA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-07-18/part_0000.gz",
+    "bytes": 867,
+    "records": 2,
+    "dest": "raw/openalex/institutions/upd=2026-07-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "PDDIQiFRKFhDvaSdx77E/g==",
+    "gcs_crc32c": "E+Nd+w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-07-20/part_0000.gz",
+    "bytes": 626,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-07-20/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "c2zj/di12La7i3pO/ga7vA==",
+    "gcs_crc32c": "kdPoxQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-07-22/part_0000.gz",
+    "bytes": 105332,
+    "records": 776,
+    "dest": "raw/openalex/institutions/upd=2026-07-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "NlKTQIqIEeNYyTiIHnHBeQ==",
+    "gcs_crc32c": "6KSCTg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-07-30/part_0000.gz",
+    "bytes": 2686,
+    "records": 13,
+    "dest": "raw/openalex/institutions/upd=2026-07-30/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "dIQu9OUn9hi7YFiz+Vx92w==",
+    "gcs_crc32c": "0YRlMg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-07-31/part_0000.gz",
+    "bytes": 1810,
+    "records": 9,
+    "dest": "raw/openalex/institutions/upd=2026-07-31/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Lb1X3jqtftpucVkWiJq7KA==",
+    "gcs_crc32c": "I8WI6g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-01/part_0000.gz",
+    "bytes": 592,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-08-01/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ZA63XgEADnXWrTRBhXdMvA==",
+    "gcs_crc32c": "sf2DHg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-02/part_0000.gz",
+    "bytes": 797,
+    "records": 2,
+    "dest": "raw/openalex/institutions/upd=2026-08-02/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "nCQSzcBQ/KPkHgDjZA+s1A==",
+    "gcs_crc32c": "lozXWg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-03/part_0000.gz",
+    "bytes": 630,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-08-03/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "JfyB/5fZKPlGb3hhvsyIOQ==",
+    "gcs_crc32c": "bXS4cg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-04/part_0000.gz",
+    "bytes": 627,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-08-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "e406PkneveIElHH99xHJTw==",
+    "gcs_crc32c": "aKaDWQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-05/part_0000.gz",
+    "bytes": 19960,
+    "records": 162,
+    "dest": "raw/openalex/institutions/upd=2026-08-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "TFAVVKuLfgv1C5+vIIQmDA==",
+    "gcs_crc32c": "16GdqA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-06/part_0000.gz",
+    "bytes": 791,
+    "records": 2,
+    "dest": "raw/openalex/institutions/upd=2026-08-06/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "GG4UbnyoZP+vnhPww717Rw==",
+    "gcs_crc32c": "dSWFrA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-07/part_0000.gz",
+    "bytes": 786,
+    "records": 2,
+    "dest": "raw/openalex/institutions/upd=2026-08-07/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "S0nc8hUKUxX/c6x93K7UvQ==",
+    "gcs_crc32c": "Mg7Q0w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-08/part_0000.gz",
+    "bytes": 811,
+    "records": 2,
+    "dest": "raw/openalex/institutions/upd=2026-08-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "GGz49sPIVR8otbTmijUzlw==",
+    "gcs_crc32c": "gB3QXA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-09/part_0000.gz",
+    "bytes": 1019,
+    "records": 3,
+    "dest": "raw/openalex/institutions/upd=2026-08-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Xj01MRAI00hpRNKgs08HFQ==",
+    "gcs_crc32c": "0JLOzA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-12/part_0000.gz",
+    "bytes": 629,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-08-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "r3SLbjkgOWpitOFR3xC3UQ==",
+    "gcs_crc32c": "Re1pMQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-13/part_0000.gz",
+    "bytes": 1194,
+    "records": 2,
+    "dest": "raw/openalex/institutions/upd=2026-08-13/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "8b7XZOzVAQPjrsWaJLzwhQ==",
+    "gcs_crc32c": "OfgKiQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-14/part_0000.gz",
+    "bytes": 2932,
+    "records": 15,
+    "dest": "raw/openalex/institutions/upd=2026-08-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "BS4LdYJKrLr/1KmLBQO0mw==",
+    "gcs_crc32c": "sk7D3Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-15/part_0000.gz",
+    "bytes": 630,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-08-15/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "0MwMP0AqYWyMpe9eYVHAUA==",
+    "gcs_crc32c": "QGSpCA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-18/part_0000.gz",
+    "bytes": 1217,
+    "records": 5,
+    "dest": "raw/openalex/institutions/upd=2026-08-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "t+mNchpVov6hBYdt6U8o8Q==",
+    "gcs_crc32c": "k3EpBQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-19/part_0000.gz",
+    "bytes": 1726,
+    "records": 6,
+    "dest": "raw/openalex/institutions/upd=2026-08-19/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "WNOViwvs0h/V3i/4fAOVeg==",
+    "gcs_crc32c": "qeHOgg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-20/part_0000.gz",
+    "bytes": 2516,
+    "records": 13,
+    "dest": "raw/openalex/institutions/upd=2026-08-20/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "gKxkIMuFSXQzU7wk+V1Rng==",
+    "gcs_crc32c": "ubagCw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-22/part_0000.gz",
+    "bytes": 3152,
+    "records": 17,
+    "dest": "raw/openalex/institutions/upd=2026-08-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "FqGGFWbpQqkhgiqqXmFjpg==",
+    "gcs_crc32c": "73oGPg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-23/part_0000.gz",
+    "bytes": 896,
+    "records": 3,
+    "dest": "raw/openalex/institutions/upd=2026-08-23/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "hza0btio3euwp/lHcIwoJg==",
+    "gcs_crc32c": "F7A2Ow=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-24/part_0000.gz",
+    "bytes": 2475,
+    "records": 12,
+    "dest": "raw/openalex/institutions/upd=2026-08-24/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "4eDwabXN/zOTu/coeZLiaA==",
+    "gcs_crc32c": "jaMGgQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-25/part_0000.gz",
+    "bytes": 1043,
+    "records": 4,
+    "dest": "raw/openalex/institutions/upd=2026-08-25/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "qTGEYNiTKSDleTQobrBNHg==",
+    "gcs_crc32c": "bO700A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-26/part_0000.gz",
+    "bytes": 2191,
+    "records": 11,
+    "dest": "raw/openalex/institutions/upd=2026-08-26/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "i2lHpWdYfFESqe6YtkL9wQ==",
+    "gcs_crc32c": "QTa61w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-28/part_0000.gz",
+    "bytes": 18578,
+    "records": 159,
+    "dest": "raw/openalex/institutions/upd=2026-08-28/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "sfDOw5B2onIa/W/FmleEeg==",
+    "gcs_crc32c": "E9mh6g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-08-31/part_0000.gz",
+    "bytes": 4849,
+    "records": 30,
+    "dest": "raw/openalex/institutions/upd=2026-08-31/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "4e7LY2LLwPNu2Yy5Nzm3HQ==",
+    "gcs_crc32c": "E30rXw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-01/part_0000.gz",
+    "bytes": 1761,
+    "records": 8,
+    "dest": "raw/openalex/institutions/upd=2026-09-01/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "sQ8qTI1fjbQQvzMG45XXBA==",
+    "gcs_crc32c": "pF/JqA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-04/part_0000.gz",
+    "bytes": 1743,
+    "records": 8,
+    "dest": "raw/openalex/institutions/upd=2026-09-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "OxZpRZ6nfqoaGB/8NhzSxQ==",
+    "gcs_crc32c": "Al6kNw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-07/part_0000.gz",
+    "bytes": 2550,
+    "records": 13,
+    "dest": "raw/openalex/institutions/upd=2026-09-07/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "taCy/hEZ1gmKyGWBbHjQWw==",
+    "gcs_crc32c": "wk0DOg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-08/part_0000.gz",
+    "bytes": 2096,
+    "records": 10,
+    "dest": "raw/openalex/institutions/upd=2026-09-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "CTndjBrhAE6cmD7kPuscfA==",
+    "gcs_crc32c": "H4CeDA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-09/part_0000.gz",
+    "bytes": 1440,
+    "records": 5,
+    "dest": "raw/openalex/institutions/upd=2026-09-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "sOZ6taKlh/HJARznwm6jrg==",
+    "gcs_crc32c": "cfYLWA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-10/part_0000.gz",
+    "bytes": 589,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-09-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "lDemyfFGg0WVdC4QZyUqhA==",
+    "gcs_crc32c": "YSjfiA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-11/part_0000.gz",
+    "bytes": 1470,
+    "records": 7,
+    "dest": "raw/openalex/institutions/upd=2026-09-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "M56Grdlit0Opfikx3g1Ceg==",
+    "gcs_crc32c": "/cospw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-13/part_0000.gz",
+    "bytes": 2428,
+    "records": 13,
+    "dest": "raw/openalex/institutions/upd=2026-09-13/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "oWMl3TtHaTTeW1XTz7+NrA==",
+    "gcs_crc32c": "mbY7uQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-14/part_0000.gz",
+    "bytes": 610,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-09-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "O1QYEHCsXtPZTSdHf2CgTA==",
+    "gcs_crc32c": "XRkS0A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-17/part_0000.gz",
+    "bytes": 1004,
+    "records": 3,
+    "dest": "raw/openalex/institutions/upd=2026-09-17/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ZsXU8QqBDsB1cFXgJRL75A==",
+    "gcs_crc32c": "zU72zw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-18/part_0000.gz",
+    "bytes": 1352,
+    "records": 5,
+    "dest": "raw/openalex/institutions/upd=2026-09-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "05aNSGAhcP3BHWAaJ/FV3Q==",
+    "gcs_crc32c": "q0N67w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-20/part_0000.gz",
+    "bytes": 19044,
+    "records": 94,
+    "dest": "raw/openalex/institutions/upd=2026-09-20/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "dYQxBNM66QCSMPdm5Ob4EQ==",
+    "gcs_crc32c": "07KbPA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-21/part_0000.gz",
+    "bytes": 632,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-09-21/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "AOg60hcUQ6v/xkWmA6kwxg==",
+    "gcs_crc32c": "R9l67A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-22/part_0000.gz",
+    "bytes": 2088,
+    "records": 9,
+    "dest": "raw/openalex/institutions/upd=2026-09-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ADWJO14VdDwQTvpCni69PQ==",
+    "gcs_crc32c": "y5b/iw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-23/part_0000.gz",
+    "bytes": 258014,
+    "records": 1913,
+    "dest": "raw/openalex/institutions/upd=2026-09-23/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "KXgx3gmbKwfGAdOXJyJVug==",
+    "gcs_crc32c": "dcZ+tA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-24/part_0000.gz",
+    "bytes": 91352,
+    "records": 662,
+    "dest": "raw/openalex/institutions/upd=2026-09-24/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "h6DzWuU18OIsqbcBWfg9dw==",
+    "gcs_crc32c": "vS4rfQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-25/part_0000.gz",
+    "bytes": 645,
+    "records": 1,
+    "dest": "raw/openalex/institutions/upd=2026-09-25/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "KT3qi+hEydm9ceTLqwL9TA==",
+    "gcs_crc32c": "xjT2dw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-26/part_0000.gz",
+    "bytes": 2199,
+    "records": 10,
+    "dest": "raw/openalex/institutions/upd=2026-09-26/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "SatajPel8zgQyAW8lvfErw==",
+    "gcs_crc32c": "VQGdiQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-27/part_0000.gz",
+    "bytes": 852,
+    "records": 2,
+    "dest": "raw/openalex/institutions/upd=2026-09-27/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "fkmb56XHxz5t3Jm2f3YD7g==",
+    "gcs_crc32c": "2bOwdA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-28/part_0000.gz",
+    "bytes": 862717,
+    "records": 6033,
+    "dest": "raw/openalex/institutions/upd=2026-09-28/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "VlMYjkgOofHMtOQEh5Upwg==",
+    "gcs_crc32c": "MR4kOw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-29/part_0000.gz",
+    "bytes": 1614,
+    "records": 7,
+    "dest": "raw/openalex/institutions/upd=2026-09-29/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "JbSx4P6kzyz5LDsyMwha0A==",
+    "gcs_crc32c": "QEG7+w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-09-30/part_0000.gz",
+    "bytes": 1253,
+    "records": 5,
+    "dest": "raw/openalex/institutions/upd=2026-09-30/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Os5spHUZHWOGDoQ11uvHRA==",
+    "gcs_crc32c": "3/uRuw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-01/part_0000.gz",
+    "bytes": 3750,
+    "records": 21,
+    "dest": "raw/openalex/institutions/upd=2026-10-01/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "eW+gv6N/xvr2218gGxJ7fQ==",
+    "gcs_crc32c": "/ECV8w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-02/part_0000.gz",
+    "bytes": 8918,
+    "records": 47,
+    "dest": "raw/openalex/institutions/upd=2026-10-02/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "LydHMmyVE1on74s6TvjMgQ==",
+    "gcs_crc32c": "1xUWsQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-03/part_0000.gz",
+    "bytes": 2427,
+    "records": 11,
+    "dest": "raw/openalex/institutions/upd=2026-10-03/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "S8IxzykyWPnYqkZ6V8wR9Q==",
+    "gcs_crc32c": "VA5kNA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-04/part_0000.gz",
+    "bytes": 3124,
+    "records": 17,
+    "dest": "raw/openalex/institutions/upd=2026-10-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "W6YrSG87u8LYc6xyYixepQ==",
+    "gcs_crc32c": "h1jIyw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-05/part_0000.gz",
+    "bytes": 2333,
+    "records": 11,
+    "dest": "raw/openalex/institutions/upd=2026-10-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "UNsh47gWD3Hjv7V8usNc5A==",
+    "gcs_crc32c": "RTNuqQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-06/part_0000.gz",
+    "bytes": 13995968,
+    "records": 19153,
+    "dest": "raw/openalex/institutions/upd=2026-10-06/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "0IHtlR0i3qRcnHDS+g9TqA==",
+    "gcs_crc32c": "oyALfg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-07/part_0000.gz",
+    "bytes": 919791,
+    "records": 831,
+    "dest": "raw/openalex/institutions/upd=2026-10-07/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ZDAL6TG6f9zqa9IsEZvjrA==",
+    "gcs_crc32c": "PjKXNg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-08/part_0000.gz",
+    "bytes": 2420272,
+    "records": 3131,
+    "dest": "raw/openalex/institutions/upd=2026-10-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "o84Oz2L1AdBDijBePF0vOQ==",
+    "gcs_crc32c": "+mFoPg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-09/part_0000.gz",
+    "bytes": 8879276,
+    "records": 7753,
+    "dest": "raw/openalex/institutions/upd=2026-10-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "S/kuNzhOIPdxHVUYBT2pyA==",
+    "gcs_crc32c": "n9gLig=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-10/part_0000.gz",
+    "bytes": 3021975,
+    "records": 2598,
+    "dest": "raw/openalex/institutions/upd=2026-10-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "l2VKxRoA7Yrog0wk36sBWw==",
+    "gcs_crc32c": "T7Uvmg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-11/part_0000.gz",
+    "bytes": 1991911,
+    "records": 1459,
+    "dest": "raw/openalex/institutions/upd=2026-10-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "oXQjIMHHcZmLgzF7linQew==",
+    "gcs_crc32c": "w2yyJg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-12/part_0000.gz",
+    "bytes": 1242055,
+    "records": 910,
+    "dest": "raw/openalex/institutions/upd=2026-10-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "JqfyKgtMAdViWCWkmMKX+Q==",
+    "gcs_crc32c": "mbZYMQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-13/part_0000.gz",
+    "bytes": 61727637,
+    "records": 38529,
+    "dest": "raw/openalex/institutions/upd=2026-10-13/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "jpG7RGUpKbuw+niMjWBvpQ==",
+    "gcs_crc32c": "4UdGyg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/institutions/updated_date=2026-10-14/part_0000.gz",
+    "bytes": 104021633,
+    "records": 53604,
+    "dest": "raw/openalex/institutions/upd=2026-10-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "58Ru1xxm0Zy+e2v3cNgK+g==",
+    "gcs_crc32c": "OguGeQ=="
+   }
+  ],
+  "topics": [
+   {
+    "url": "s3://openalex/data/jsonl/topics/updated_date=2026-10-05/part_0000.gz",
+    "bytes": 132335,
+    "records": 103,
+    "dest": "raw/openalex/topics/upd=2026-10-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "hIPBcbaTQCRilUNwvh7G9w==",
+    "gcs_crc32c": "dR0+ig=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/topics/updated_date=2026-10-08/part_0000.gz",
+    "bytes": 6816,
+    "records": 2,
+    "dest": "raw/openalex/topics/upd=2026-10-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "5jmLtjJB4goGawjqcPcz4Q==",
+    "gcs_crc32c": "ROvyjQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/topics/updated_date=2026-10-09/part_0000.gz",
+    "bytes": 8656,
+    "records": 5,
+    "dest": "raw/openalex/topics/upd=2026-10-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "+WeSUYE8QEudISGwmNfJwA==",
+    "gcs_crc32c": "/Ewqcg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/topics/updated_date=2026-10-10/part_0000.gz",
+    "bytes": 702,
+    "records": 1,
+    "dest": "raw/openalex/topics/upd=2026-10-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "okalCty6JE+zCh6a3IaE5A==",
+    "gcs_crc32c": "OeqI2Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/topics/updated_date=2026-10-13/part_0000.gz",
+    "bytes": 36083,
+    "records": 30,
+    "dest": "raw/openalex/topics/upd=2026-10-13/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "3ckJuyaAmqAlAlzPDQrGXA==",
+    "gcs_crc32c": "vlHduQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/topics/updated_date=2026-10-14/part_0000.gz",
+    "bytes": 6946133,
+    "records": 4375,
+    "dest": "raw/openalex/topics/upd=2026-10-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "bOWaHT2WxXemr3PM32TuYQ==",
+    "gcs_crc32c": "V2aAFg=="
+   }
+  ],
+  "sources": [
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-02-09/part_0000.gz",
+    "bytes": 498021,
+    "records": 8223,
+    "dest": "raw/openalex/sources/upd=2026-02-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "77HH2u/7qq9Q2A+f+H/1AA==",
+    "gcs_crc32c": "CxzlyA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-02-10/part_0000.gz",
+    "bytes": 19094,
+    "records": 279,
+    "dest": "raw/openalex/sources/upd=2026-02-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "v22QC2FpfdtNb9cRdKIXfA==",
+    "gcs_crc32c": "D9hW4Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-02-14/part_0000.gz",
+    "bytes": 565,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-02-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "MA6KoOZk8nk3miGXe2/suQ==",
+    "gcs_crc32c": "TWwV5Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-02-18/part_0000.gz",
+    "bytes": 490,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-02-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "yTfxMcNNv9SxIvuD5udd6w==",
+    "gcs_crc32c": "qVUlLQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-02-26/part_0000.gz",
+    "bytes": 124055,
+    "records": 1504,
+    "dest": "raw/openalex/sources/upd=2026-02-26/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "7A3+xs3bgsGqpyR6Z59GSw==",
+    "gcs_crc32c": "YWE+zg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-02-28/part_0000.gz",
+    "bytes": 669,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-02-28/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "LprjLmGD3GGEhArJna1pmA==",
+    "gcs_crc32c": "4g91/w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-02/part_0000.gz",
+    "bytes": 4249,
+    "records": 29,
+    "dest": "raw/openalex/sources/upd=2026-03-02/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "91lOYA3tY5dIX34jttuDaw==",
+    "gcs_crc32c": "vtbpdg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-08/part_0000.gz",
+    "bytes": 491,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-03-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "tI3jzh5ouffPIWktBxavrA==",
+    "gcs_crc32c": "iBqJNQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-11/part_0000.gz",
+    "bytes": 1443,
+    "records": 9,
+    "dest": "raw/openalex/sources/upd=2026-03-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "lau1w/Ir2o4y+D8kWnBa/g==",
+    "gcs_crc32c": "NwFF+A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-12/part_0000.gz",
+    "bytes": 727,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-03-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "EkMHPvqWanVOGYR2L7VPew==",
+    "gcs_crc32c": "RFzB8Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-14/part_0000.gz",
+    "bytes": 529,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-03-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "4lnJQuhCkxQUgWuH7Ic5pA==",
+    "gcs_crc32c": "UchifA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-15/part_0000.gz",
+    "bytes": 796,
+    "records": 4,
+    "dest": "raw/openalex/sources/upd=2026-03-15/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "qew1BM9sO0zBiYT8ZGik8A==",
+    "gcs_crc32c": "MOpHgA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-17/part_0000.gz",
+    "bytes": 879,
+    "records": 5,
+    "dest": "raw/openalex/sources/upd=2026-03-17/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "SWbqdAkqGLsCjvUw6g/gIQ==",
+    "gcs_crc32c": "l4Yc4Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-18/part_0000.gz",
+    "bytes": 815,
+    "records": 4,
+    "dest": "raw/openalex/sources/upd=2026-03-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "oTDi5nJIuCwtlbv2+fC43g==",
+    "gcs_crc32c": "O8yuew=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-21/part_0000.gz",
+    "bytes": 4929,
+    "records": 57,
+    "dest": "raw/openalex/sources/upd=2026-03-21/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "BiRUjGrHmvbOA87gtrW9vw==",
+    "gcs_crc32c": "vPjVPQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-22/part_0000.gz",
+    "bytes": 496,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-03-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Rlv8ywFdTXiB8xErnS09FA==",
+    "gcs_crc32c": "NBzWWA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-28/part_0000.gz",
+    "bytes": 729,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-03-28/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ACt1vpD+T8/0/iD93MkYIA==",
+    "gcs_crc32c": "6YZegg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-03-29/part_0000.gz",
+    "bytes": 543,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-03-29/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "PIQDpKn9PSpxcLbffDCVrA==",
+    "gcs_crc32c": "liwOdQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-04-03/part_0000.gz",
+    "bytes": 647,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-04-03/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Nj48dtU0ijm6GKCeO1QI+A==",
+    "gcs_crc32c": "0MMnSA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-04-04/part_0000.gz",
+    "bytes": 3580,
+    "records": 24,
+    "dest": "raw/openalex/sources/upd=2026-04-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "JByfNQ7q0pHHAnKg02Dobw==",
+    "gcs_crc32c": "mSGahQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-04-05/part_0000.gz",
+    "bytes": 2423,
+    "records": 22,
+    "dest": "raw/openalex/sources/upd=2026-04-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "f5yR4TXNOWdBrkXAtJ5X0Q==",
+    "gcs_crc32c": "mYtlAg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-04-11/part_0000.gz",
+    "bytes": 814,
+    "records": 5,
+    "dest": "raw/openalex/sources/upd=2026-04-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "c4oYwZbgWtyym/HTkVzcZw==",
+    "gcs_crc32c": "HfUPJQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-04-18/part_0000.gz",
+    "bytes": 591,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-04-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "+nUl/8cKSEwp3hZyjhLjlQ==",
+    "gcs_crc32c": "3bt/+w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-04-21/part_0000.gz",
+    "bytes": 547,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-04-21/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "N8HzKK/xtGlmffJtVS8siw==",
+    "gcs_crc32c": "G4CLFw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-04-22/part_0000.gz",
+    "bytes": 692,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-04-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ruY7e6cknQ+Rv1oPq+8HkQ==",
+    "gcs_crc32c": "knT1TA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-04-23/part_0000.gz",
+    "bytes": 531,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-04-23/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "c1D5RHDsPcsTatAuH1yOZw==",
+    "gcs_crc32c": "P0g9OQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-01/part_0000.gz",
+    "bytes": 503,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-05-01/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "5EH4oglK6qYJlXfwqaM+0Q==",
+    "gcs_crc32c": "LfrQUw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-02/part_0000.gz",
+    "bytes": 645,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-05-02/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "zIeEettFNLvHRyD+21mWPA==",
+    "gcs_crc32c": "s25+3Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-05/part_0000.gz",
+    "bytes": 488,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-05-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "bw8lxpXHNtPCihyLWcu28g==",
+    "gcs_crc32c": "hpRpYw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-07/part_0000.gz",
+    "bytes": 530,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-05-07/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "c2rr8pITJqiVQ2z/fKlk5A==",
+    "gcs_crc32c": "zKFyLg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-09/part_0000.gz",
+    "bytes": 495,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-05-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "NNWbXj/VjkeurBnMScIZ5g==",
+    "gcs_crc32c": "BjcPFg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-12/part_0000.gz",
+    "bytes": 540,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-05-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "HvT416m8swzhXxQgEkwZ4g==",
+    "gcs_crc32c": "QRzSEA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-13/part_0000.gz",
+    "bytes": 518,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-05-13/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "kdH8lAdAf3hOQN4byNegTA==",
+    "gcs_crc32c": "XGoSMQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-15/part_0000.gz",
+    "bytes": 551,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-05-15/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "zDtb7m9sZpPRjXkvFtJsiA==",
+    "gcs_crc32c": "h5EpHQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-17/part_0000.gz",
+    "bytes": 497,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-05-17/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "9AnXDQga99f/nwPThw6D5w==",
+    "gcs_crc32c": "xspZsg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-05-31/part_0000.gz",
+    "bytes": 648,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-05-31/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "TjrKdVpBZ7xG52VYjqA+MA==",
+    "gcs_crc32c": "LZzB2Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-03/part_0000.gz",
+    "bytes": 640,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-06-03/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "2lu/n0h6CgFxNt9n+IkMZA==",
+    "gcs_crc32c": "szKHRg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-04/part_0000.gz",
+    "bytes": 647,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-06-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "SsKyRRxKCtLG5aHiD8/7Lg==",
+    "gcs_crc32c": "kgF/+A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-06/part_0000.gz",
+    "bytes": 730,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-06-06/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "9sxltc8ggUsn0IsOeUCUVA==",
+    "gcs_crc32c": "sj9l6w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-07/part_0000.gz",
+    "bytes": 491,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-06-07/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "kS2D+r6CzQLLGOrkbHr7ug==",
+    "gcs_crc32c": "X2yk7g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-11/part_0000.gz",
+    "bytes": 584,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-06-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "S9cAVX12qxLu+UOIvrdxnA==",
+    "gcs_crc32c": "v2EE/w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-12/part_0000.gz",
+    "bytes": 857,
+    "records": 4,
+    "dest": "raw/openalex/sources/upd=2026-06-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Yv4Yu/PVjuJn8cDYm8u2/A==",
+    "gcs_crc32c": "kc9C1A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-14/part_0000.gz",
+    "bytes": 611,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-06-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "jsS0Bk348Zkq8KwixVmudg==",
+    "gcs_crc32c": "TXaS9Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-15/part_0000.gz",
+    "bytes": 836,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-06-15/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "VdD9Jr6H9NxOIDqH9y6iEQ==",
+    "gcs_crc32c": "J/hqww=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-20/part_0000.gz",
+    "bytes": 1264,
+    "records": 9,
+    "dest": "raw/openalex/sources/upd=2026-06-20/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Xam/kTf+UXdJHqWbNnHJhQ==",
+    "gcs_crc32c": "yBZL9Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-21/part_0000.gz",
+    "bytes": 531,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-06-21/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "nvzuP3qHUy2jCNu+nl0YQw==",
+    "gcs_crc32c": "huc2XQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-22/part_0000.gz",
+    "bytes": 715,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-06-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "+V5f2oIfEIEop6qkgNE18w==",
+    "gcs_crc32c": "5ZL6rA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-23/part_0000.gz",
+    "bytes": 525,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-06-23/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Ksm4jYbTQR7WWCgyDfHmOg==",
+    "gcs_crc32c": "RQH4ug=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-24/part_0000.gz",
+    "bytes": 804,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-06-24/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "1woEzOqd6gB2/t/jTiEFvA==",
+    "gcs_crc32c": "waxA8w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-25/part_0000.gz",
+    "bytes": 534,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-06-25/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "fSmwQ8zQNB2L5iyaLpICiQ==",
+    "gcs_crc32c": "/jbZNg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-26/part_0000.gz",
+    "bytes": 690,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-06-26/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "KNauGJmGV81f+sO7luMrJQ==",
+    "gcs_crc32c": "dK/VOw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-06-30/part_0000.gz",
+    "bytes": 1027,
+    "records": 7,
+    "dest": "raw/openalex/sources/upd=2026-06-30/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "pF1+rjK3L8ZM7vqG0YGmaQ==",
+    "gcs_crc32c": "g521Ig=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-02/part_0000.gz",
+    "bytes": 1329,
+    "records": 10,
+    "dest": "raw/openalex/sources/upd=2026-07-02/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "aDbAGKvEEo0vhPxtwT/2YQ==",
+    "gcs_crc32c": "ZOAqYQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-03/part_0000.gz",
+    "bytes": 495,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-07-03/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "I+YSHegqAWdOBFYlA11xKg==",
+    "gcs_crc32c": "hrQn6g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-05/part_0000.gz",
+    "bytes": 502,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-07-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "9cFG7OXgBdw2PehBlqgLhA==",
+    "gcs_crc32c": "ZI9qHw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-06/part_0000.gz",
+    "bytes": 488,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-07-06/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "+rydIeubREmb9DS6RUhi4g==",
+    "gcs_crc32c": "1Eco7g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-07/part_0000.gz",
+    "bytes": 11117,
+    "records": 170,
+    "dest": "raw/openalex/sources/upd=2026-07-07/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "p5kPqf9iiqoaouqVQfZGNw==",
+    "gcs_crc32c": "CSBdvg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-08/part_0000.gz",
+    "bytes": 1073,
+    "records": 10,
+    "dest": "raw/openalex/sources/upd=2026-07-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ksELtRJpyIfqDa5zpixW7w==",
+    "gcs_crc32c": "cuSUnA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-09/part_0000.gz",
+    "bytes": 574,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-07-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Ng/3wR28hXM0ISvQjvMsuw==",
+    "gcs_crc32c": "V/jfkg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-10/part_0000.gz",
+    "bytes": 530,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-07-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "IQNf+P0Wtdt++LzIGmMeHA==",
+    "gcs_crc32c": "3tsmGA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-11/part_0000.gz",
+    "bytes": 514,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-07-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Esb4GATFIEtwlLTV+70qGA==",
+    "gcs_crc32c": "Uzh3tQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-12/part_0000.gz",
+    "bytes": 8414,
+    "records": 57,
+    "dest": "raw/openalex/sources/upd=2026-07-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "IvWixcDWmoh3QbYRgalNbA==",
+    "gcs_crc32c": "LjEovA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-14/part_0000.gz",
+    "bytes": 787,
+    "records": 4,
+    "dest": "raw/openalex/sources/upd=2026-07-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "DAIJip5iH+J7j8tWdPn4xQ==",
+    "gcs_crc32c": "ad69ww=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-17/part_0000.gz",
+    "bytes": 554,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-07-17/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ZRaRGjPup+MBlUEWClxhjQ==",
+    "gcs_crc32c": "JG4mkg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-18/part_0000.gz",
+    "bytes": 634,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-07-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "idIRwHxG1fuCDkMmdMmfFg==",
+    "gcs_crc32c": "BAJBag=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-20/part_0000.gz",
+    "bytes": 612,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-07-20/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "XsVadr+bUr6SYrqF84WbNA==",
+    "gcs_crc32c": "e6TFAA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-21/part_0000.gz",
+    "bytes": 692,
+    "records": 4,
+    "dest": "raw/openalex/sources/upd=2026-07-21/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "fS/yx7hVHBOztycrtSe1Dw==",
+    "gcs_crc32c": "bPtUgQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-23/part_0000.gz",
+    "bytes": 1565,
+    "records": 10,
+    "dest": "raw/openalex/sources/upd=2026-07-23/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "4BKlt+N6EGn8DbZVlwKqbw==",
+    "gcs_crc32c": "bH4pxg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-24/part_0000.gz",
+    "bytes": 983,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-07-24/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "tq7J0VlePd1FEmCguxXKew==",
+    "gcs_crc32c": "mMUZRA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-26/part_0000.gz",
+    "bytes": 1891,
+    "records": 18,
+    "dest": "raw/openalex/sources/upd=2026-07-26/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "lC9+tfnbCfjv2lfCgHEIgg==",
+    "gcs_crc32c": "jx5MJQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-27/part_0000.gz",
+    "bytes": 10582,
+    "records": 116,
+    "dest": "raw/openalex/sources/upd=2026-07-27/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "3NGE+s7U6iXPDRW2A9yyMQ==",
+    "gcs_crc32c": "K0y1Kw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-29/part_0000.gz",
+    "bytes": 914,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-07-29/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Ux8EjIDSaK8Z6Hoap/+PLw==",
+    "gcs_crc32c": "OXKjvQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-07-31/part_0000.gz",
+    "bytes": 675,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-07-31/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "8TWDJigUQ43vb0lZexQQ0w==",
+    "gcs_crc32c": "enTq1g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-03/part_0000.gz",
+    "bytes": 829,
+    "records": 5,
+    "dest": "raw/openalex/sources/upd=2026-08-03/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "9lnCjctg+mu0zTvE75wQdA==",
+    "gcs_crc32c": "KN0nPQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-04/part_0000.gz",
+    "bytes": 1067,
+    "records": 4,
+    "dest": "raw/openalex/sources/upd=2026-08-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Rn8L5Yy3XmeEg/m89UM5IA==",
+    "gcs_crc32c": "G+kQfQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-05/part_0000.gz",
+    "bytes": 505,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-08-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "mpVKdgwAME7ESXixruEeCw==",
+    "gcs_crc32c": "W2jb9g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-06/part_0000.gz",
+    "bytes": 824,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-08-06/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "GvbB2a2kDmVaLYtGcn2FTA==",
+    "gcs_crc32c": "aJNDVg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-08/part_0000.gz",
+    "bytes": 81421,
+    "records": 1095,
+    "dest": "raw/openalex/sources/upd=2026-08-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "QCLVvLE9jRfOdnqIbOogfA==",
+    "gcs_crc32c": "cYNWCQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-09/part_0000.gz",
+    "bytes": 523,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-08-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "J4Bt4fMjIkHMwUCH+RZyeg==",
+    "gcs_crc32c": "ELxQdw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-10/part_0000.gz",
+    "bytes": 644,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-08-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "7BC2pjQBBZrsr/Xvg/Qpzg==",
+    "gcs_crc32c": "2uyfww=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-11/part_0000.gz",
+    "bytes": 4314,
+    "records": 47,
+    "dest": "raw/openalex/sources/upd=2026-08-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "NGlbMfWt76Sap6eGnO7TuQ==",
+    "gcs_crc32c": "P7uEYw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-12/part_0000.gz",
+    "bytes": 572,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-08-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "CizF4MVnWP9tIE4/7f5Q4Q==",
+    "gcs_crc32c": "DxrboA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-13/part_0000.gz",
+    "bytes": 18432,
+    "records": 215,
+    "dest": "raw/openalex/sources/upd=2026-08-13/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ZNg8bnQih2apUZeqwNCeGw==",
+    "gcs_crc32c": "XZnsyA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-14/part_0000.gz",
+    "bytes": 863,
+    "records": 4,
+    "dest": "raw/openalex/sources/upd=2026-08-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "soSfHMc01tGRfKC3qcoDYw==",
+    "gcs_crc32c": "RyVsmg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-15/part_0000.gz",
+    "bytes": 5520,
+    "records": 50,
+    "dest": "raw/openalex/sources/upd=2026-08-15/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "UE7dlP/3xl0r4UmNp8Zriw==",
+    "gcs_crc32c": "pdcaEg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-17/part_0000.gz",
+    "bytes": 1415,
+    "records": 9,
+    "dest": "raw/openalex/sources/upd=2026-08-17/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "6bN+uFjCPN7ziE+DGPTJWQ==",
+    "gcs_crc32c": "frdLBw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-18/part_0000.gz",
+    "bytes": 2227,
+    "records": 15,
+    "dest": "raw/openalex/sources/upd=2026-08-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "jSkMbyzFk2ZwY1cYOjd/Zw==",
+    "gcs_crc32c": "GkvKjA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-19/part_0000.gz",
+    "bytes": 4593,
+    "records": 60,
+    "dest": "raw/openalex/sources/upd=2026-08-19/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "DaIZtPfVBe/QvvFkFYdbaw==",
+    "gcs_crc32c": "kkPs7Q=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-20/part_0000.gz",
+    "bytes": 2765,
+    "records": 26,
+    "dest": "raw/openalex/sources/upd=2026-08-20/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "jWZgM3xwJyqufdhzpaolyg==",
+    "gcs_crc32c": "7QvQGQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-21/part_0000.gz",
+    "bytes": 2222,
+    "records": 9,
+    "dest": "raw/openalex/sources/upd=2026-08-21/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "iIuHBWAnuUKb9GGJdfxtjQ==",
+    "gcs_crc32c": "PITHng=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-22/part_0000.gz",
+    "bytes": 725,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-08-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "4wvmMwQMwAuMU+PXJFc3jg==",
+    "gcs_crc32c": "3pY6nQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-25/part_0000.gz",
+    "bytes": 505,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-08-25/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "dTSfKOL4XWk0+xDF13TAAw==",
+    "gcs_crc32c": "ySpDfw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-27/part_0000.gz",
+    "bytes": 562,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-08-27/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "eXn1yH3qC4l8O3DP3f0gSw==",
+    "gcs_crc32c": "bNqleg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-28/part_0000.gz",
+    "bytes": 1708,
+    "records": 14,
+    "dest": "raw/openalex/sources/upd=2026-08-28/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "FlNAWBNNLUl4EEtnbH0AUg==",
+    "gcs_crc32c": "nUnZ3w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-29/part_0000.gz",
+    "bytes": 4660,
+    "records": 58,
+    "dest": "raw/openalex/sources/upd=2026-08-29/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "BC5Qmd9v1p2IpC906lYz+w==",
+    "gcs_crc32c": "BOUiNg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-30/part_0000.gz",
+    "bytes": 746,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-08-30/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ZrQBI1sQ3OZbuF8K16chqw==",
+    "gcs_crc32c": "eFDnUg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-08-31/part_0000.gz",
+    "bytes": 1865,
+    "records": 11,
+    "dest": "raw/openalex/sources/upd=2026-08-31/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "e4IDrn/2z+yMe46kR2wIcw==",
+    "gcs_crc32c": "3B9SdA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-01/part_0000.gz",
+    "bytes": 1226,
+    "records": 6,
+    "dest": "raw/openalex/sources/upd=2026-09-01/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Jf2VNIVhppq9hDbrCTvI7w==",
+    "gcs_crc32c": "xqMa/g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-02/part_0000.gz",
+    "bytes": 2737,
+    "records": 31,
+    "dest": "raw/openalex/sources/upd=2026-09-02/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "YORjnatrmz+MZ8Om+IQQRg==",
+    "gcs_crc32c": "fBBDZw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-03/part_0000.gz",
+    "bytes": 2584,
+    "records": 28,
+    "dest": "raw/openalex/sources/upd=2026-09-03/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "PNWDdueN/HAFtg9cfqfwvw==",
+    "gcs_crc32c": "rXxEpQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-04/part_0000.gz",
+    "bytes": 528,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-09-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "1N9r7knaQsA/HPrWF1EkDw==",
+    "gcs_crc32c": "3myYXw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-05/part_0000.gz",
+    "bytes": 4178,
+    "records": 45,
+    "dest": "raw/openalex/sources/upd=2026-09-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "GkNqmHRPdggul8RSxSnkNQ==",
+    "gcs_crc32c": "9XraUw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-06/part_0000.gz",
+    "bytes": 1322,
+    "records": 5,
+    "dest": "raw/openalex/sources/upd=2026-09-06/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "cpC4fp6rePctRhWOY8qmSw==",
+    "gcs_crc32c": "cwIdEA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-07/part_0000.gz",
+    "bytes": 667,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-09-07/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "TLPOTDDK3Wcux7VFC1xpxg==",
+    "gcs_crc32c": "ps3aMA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-08/part_0000.gz",
+    "bytes": 1501,
+    "records": 15,
+    "dest": "raw/openalex/sources/upd=2026-09-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "kclrNP6nBzPkU2+czYXgOw==",
+    "gcs_crc32c": "2gtvQQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-09/part_0000.gz",
+    "bytes": 1517,
+    "records": 13,
+    "dest": "raw/openalex/sources/upd=2026-09-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "HnCAAkQXL1hMiOp9A1boLA==",
+    "gcs_crc32c": "AneWJA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-10/part_0000.gz",
+    "bytes": 728,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-09-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "7+m4wIoDVJV3Lw9JGxK6eA==",
+    "gcs_crc32c": "hWlaBA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-11/part_0000.gz",
+    "bytes": 695,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-09-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "HLEz7wRIYz74pRqWTySNAQ==",
+    "gcs_crc32c": "HhY9RA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-12/part_0000.gz",
+    "bytes": 6312,
+    "records": 80,
+    "dest": "raw/openalex/sources/upd=2026-09-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Fm/Wax0q8DyLY8UTtOU2pQ==",
+    "gcs_crc32c": "17EK+g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-15/part_0000.gz",
+    "bytes": 1024,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-09-15/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "afDl6Uidhd6864YqZpDdfQ==",
+    "gcs_crc32c": "pGhJog=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-17/part_0000.gz",
+    "bytes": 54077,
+    "records": 702,
+    "dest": "raw/openalex/sources/upd=2026-09-17/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "vKHvDzx3pJNG23ZQTqyJ2w==",
+    "gcs_crc32c": "iIRbfA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-18/part_0000.gz",
+    "bytes": 615,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-09-18/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "PED72V7ExG2niLz8za6X7Q==",
+    "gcs_crc32c": "8G/d0A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-19/part_0000.gz",
+    "bytes": 19344,
+    "records": 231,
+    "dest": "raw/openalex/sources/upd=2026-09-19/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "O2HHjHAQt16fc3X/tXCx1g==",
+    "gcs_crc32c": "k/08Og=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-20/part_0000.gz",
+    "bytes": 654,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-09-20/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Sbka6Oyb35X7rMKT4R3FWA==",
+    "gcs_crc32c": "m1or1g=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-21/part_0000.gz",
+    "bytes": 610,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-09-21/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "e9AIgVDTkPLNwePczeC0lQ==",
+    "gcs_crc32c": "2t9QkA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-22/part_0000.gz",
+    "bytes": 2622,
+    "records": 25,
+    "dest": "raw/openalex/sources/upd=2026-09-22/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "ETSBvCMHqy2GxK0i1Duvug==",
+    "gcs_crc32c": "SFlSOQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-23/part_0000.gz",
+    "bytes": 687,
+    "records": 2,
+    "dest": "raw/openalex/sources/upd=2026-09-23/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "5eBwsPz+nAhaRndzeEwgTA==",
+    "gcs_crc32c": "KwjHAw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-25/part_0000.gz",
+    "bytes": 12248,
+    "records": 153,
+    "dest": "raw/openalex/sources/upd=2026-09-25/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "F8mzIfs4Ib9xrGlEoV2SYQ==",
+    "gcs_crc32c": "0xGpRw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-26/part_0000.gz",
+    "bytes": 847,
+    "records": 4,
+    "dest": "raw/openalex/sources/upd=2026-09-26/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "xWQ+EK6etDhy1UALHInqIQ==",
+    "gcs_crc32c": "QelKVw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-27/part_0000.gz",
+    "bytes": 512,
+    "records": 1,
+    "dest": "raw/openalex/sources/upd=2026-09-27/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "nvz5NE0S3Nb6/Ra3A4qUGg==",
+    "gcs_crc32c": "U6qkaw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-28/part_0000.gz",
+    "bytes": 7752,
+    "records": 91,
+    "dest": "raw/openalex/sources/upd=2026-09-28/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "On6i4scpGLcwEJ29pwQ7EA==",
+    "gcs_crc32c": "yc81HQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-29/part_0000.gz",
+    "bytes": 1259,
+    "records": 9,
+    "dest": "raw/openalex/sources/upd=2026-09-29/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "PflvsLUV9M1ylTuw9ZECyg==",
+    "gcs_crc32c": "gGWHkg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-09-30/part_0000.gz",
+    "bytes": 9399,
+    "records": 96,
+    "dest": "raw/openalex/sources/upd=2026-09-30/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "1e7wkDKJdaL8R1rA5+IdvA==",
+    "gcs_crc32c": "nTtElg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-01/part_0000.gz",
+    "bytes": 1192,
+    "records": 8,
+    "dest": "raw/openalex/sources/upd=2026-10-01/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "9Gw1toVGCa9uu3UE2wuVFw==",
+    "gcs_crc32c": "U8q0Xw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-02/part_0000.gz",
+    "bytes": 791,
+    "records": 3,
+    "dest": "raw/openalex/sources/upd=2026-10-02/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Yp9GJ8xTNKUJKlf4/vLUMA==",
+    "gcs_crc32c": "SA8JtQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-04/part_0000.gz",
+    "bytes": 7772,
+    "records": 92,
+    "dest": "raw/openalex/sources/upd=2026-10-04/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "vsNWHf9sY0clLcJplkQ3yQ==",
+    "gcs_crc32c": "D5dXJA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-05/part_0000.gz",
+    "bytes": 124014531,
+    "records": 104189,
+    "dest": "raw/openalex/sources/upd=2026-10-05/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "3m1wnITu8nKgxgOET9EUaQ==",
+    "gcs_crc32c": "oaQRtw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-06/part_0000.gz",
+    "bytes": 15281211,
+    "records": 11979,
+    "dest": "raw/openalex/sources/upd=2026-10-06/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "3yhkje8rF9f2QH1H9c2RsQ==",
+    "gcs_crc32c": "W8R2iQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-07/part_0000.gz",
+    "bytes": 7229660,
+    "records": 5316,
+    "dest": "raw/openalex/sources/upd=2026-10-07/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "CceVHjqx/NloEClij2vlMg==",
+    "gcs_crc32c": "r324lw=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-08/part_0000.gz",
+    "bytes": 12969589,
+    "records": 8699,
+    "dest": "raw/openalex/sources/upd=2026-10-08/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "K+IK7X7GQfh3FJ/6aK+e2A==",
+    "gcs_crc32c": "RfR4+A=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-09/part_0000.gz",
+    "bytes": 13359047,
+    "records": 9594,
+    "dest": "raw/openalex/sources/upd=2026-10-09/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "8vI640qDRTFmOKyrwG3zCQ==",
+    "gcs_crc32c": "EiTELA=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-10/part_0000.gz",
+    "bytes": 5286341,
+    "records": 3621,
+    "dest": "raw/openalex/sources/upd=2026-10-10/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "SvzL+/n5AMt6bvq4I7cfUQ==",
+    "gcs_crc32c": "dMhUeg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-11/part_0000.gz",
+    "bytes": 2930330,
+    "records": 1984,
+    "dest": "raw/openalex/sources/upd=2026-10-11/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "efJDTUXGpheSTHbaT3hMwQ==",
+    "gcs_crc32c": "i2mHwg=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-12/part_0000.gz",
+    "bytes": 99710033,
+    "records": 62924,
+    "dest": "raw/openalex/sources/upd=2026-10-12/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Qm+2pmjo66w61pn+A+GKAQ==",
+    "gcs_crc32c": "RPWjgQ=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-13/part_0000.gz",
+    "bytes": 82523437,
+    "records": 46357,
+    "dest": "raw/openalex/sources/upd=2026-10-13/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Nv/Z1KM2c8FYfrcxSFezsQ==",
+    "gcs_crc32c": "RIa89w=="
+   },
+   {
+    "url": "s3://openalex/data/jsonl/sources/updated_date=2026-10-14/part_0000.gz",
+    "bytes": 4641,
+    "records": 12,
+    "dest": "raw/openalex/sources/upd=2026-10-14/part_0000.gz",
+    "status": "skipped",
+    "gcs_md5": "Ro3tFLr9KbThEG/YomuGmA==",
+    "gcs_crc32c": "Dg5emA=="
+   }
+  ]
+ }
+}

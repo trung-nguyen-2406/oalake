@@ -1,0 +1,106 @@
+
+    WITH m AS (SELECT work_id, count(*) AS n_countries FROM lake.silver.work_countries GROUP BY work_id)
+    SELECT w.publication_year AS year, count(*) AS n_works_with_country,
+           sum(CASE WHEN m.n_countries >= 2 THEN 1 ELSE 0 END) AS n_intl_works,
+           avg(CASE WHEN m.n_countries >= 2 THEN 1.0 ELSE 0.0 END) AS share_intl
+    FROM m JOIN lake.silver.works w ON w.work_id = m.work_id
+    WHERE w.publication_year BETWEEN 2000 AND 2025
+    GROUP BY w.publication_year
+
+== Physical Plan ==
+AdaptiveSparkPlan (16)
++- HashAggregate (15)
+   +- Exchange (14)
+      +- HashAggregate (13)
+         +- Project (12)
+            +- SortMergeJoin Inner (11)
+               :- Sort (6)
+               :  +- HashAggregate (5)
+               :     +- Exchange (4)
+               :        +- HashAggregate (3)
+               :           +- Filter (2)
+               :              +- BatchScan lake.silver.work_countries (1)
+               +- Sort (10)
+                  +- Exchange (9)
+                     +- Filter (8)
+                        +- BatchScan lake.silver.works (7)
+
+
+(1) BatchScan lake.silver.work_countries
+Output [1]: [work_id#1263L]
+lake.silver.work_countries (branch=null) [filters=work_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [1]: [work_id#1263L]
+Condition : isnotnull(work_id#1263L)
+
+(3) HashAggregate
+Input [1]: [work_id#1263L]
+Keys [1]: [work_id#1263L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1317L]
+Results [2]: [work_id#1263L, count#1318L]
+
+(4) Exchange
+Input [2]: [work_id#1263L, count#1318L]
+Arguments: hashpartitioning(work_id#1263L, 200), ENSURE_REQUIREMENTS, [plan_id=2098]
+
+(5) HashAggregate
+Input [2]: [work_id#1263L, count#1318L]
+Keys [1]: [work_id#1263L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1284L]
+Results [2]: [work_id#1263L, count(1)#1284L AS n_countries#1262L]
+
+(6) Sort
+Input [2]: [work_id#1263L, n_countries#1262L]
+Arguments: [work_id#1263L ASC NULLS FIRST], false, 0
+
+(7) BatchScan lake.silver.works
+Output [2]: [work_id#1266L, publication_year#1268]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, work_id IS NOT NULL, groupedBy=]
+
+(8) Filter
+Input [2]: [work_id#1266L, publication_year#1268]
+Condition : (((isnotnull(publication_year#1268) AND (publication_year#1268 >= 2000)) AND (publication_year#1268 <= 2025)) AND isnotnull(work_id#1266L))
+
+(9) Exchange
+Input [2]: [work_id#1266L, publication_year#1268]
+Arguments: hashpartitioning(work_id#1266L, 200), ENSURE_REQUIREMENTS, [plan_id=2102]
+
+(10) Sort
+Input [2]: [work_id#1266L, publication_year#1268]
+Arguments: [work_id#1266L ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin
+Left keys [1]: [work_id#1263L]
+Right keys [1]: [work_id#1266L]
+Join type: Inner
+Join condition: None
+
+(12) Project
+Output [2]: [n_countries#1262L, publication_year#1268]
+Input [4]: [work_id#1263L, n_countries#1262L, work_id#1266L, publication_year#1268]
+
+(13) HashAggregate
+Input [2]: [n_countries#1262L, publication_year#1268]
+Keys [1]: [publication_year#1268]
+Functions [3]: [partial_count(1), partial_sum(CASE WHEN (n_countries#1262L >= 2) THEN 1 ELSE 0 END), partial_avg(UnscaledValue(CASE WHEN (n_countries#1262L >= 2) THEN 1.0 ELSE 0.0 END))]
+Aggregate Attributes [4]: [count#1309L, sum#1310L, sum#1311, count#1312L]
+Results [5]: [publication_year#1268, count#1313L, sum#1314L, sum#1315, count#1316L]
+
+(14) Exchange
+Input [5]: [publication_year#1268, count#1313L, sum#1314L, sum#1315, count#1316L]
+Arguments: hashpartitioning(publication_year#1268, 200), ENSURE_REQUIREMENTS, [plan_id=2109]
+
+(15) HashAggregate
+Input [5]: [publication_year#1268, count#1313L, sum#1314L, sum#1315, count#1316L]
+Keys [1]: [publication_year#1268]
+Functions [3]: [count(1), sum(CASE WHEN (n_countries#1262L >= 2) THEN 1 ELSE 0 END), avg(UnscaledValue(CASE WHEN (n_countries#1262L >= 2) THEN 1.0 ELSE 0.0 END))]
+Aggregate Attributes [3]: [count(1)#1285L, sum(CASE WHEN (n_countries#1262L >= 2) THEN 1 ELSE 0 END)#1300L, avg(UnscaledValue(CASE WHEN (n_countries#1262L >= 2) THEN 1.0 ELSE 0.0 END))#1301]
+Results [4]: [publication_year#1268 AS year#1258, count(1)#1285L AS n_works_with_country#1259L, sum(CASE WHEN (n_countries#1262L >= 2) THEN 1 ELSE 0 END)#1300L AS n_intl_works#1260L, cast((avg(UnscaledValue(CASE WHEN (n_countries#1262L >= 2) THEN 1.0 ELSE 0.0 END))#1301 / 10.0) as decimal(6,5)) AS share_intl#1261]
+
+(16) AdaptiveSparkPlan
+Output [4]: [year#1258, n_works_with_country#1259L, n_intl_works#1260L, share_intl#1261]
+Arguments: isFinalPlan=false
+

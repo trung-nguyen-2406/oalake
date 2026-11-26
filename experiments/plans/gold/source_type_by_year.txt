@@ -1,0 +1,74 @@
+
+    SELECT w.publication_year AS year, coalesce(s.type, '(no source)') AS source_type,
+           coalesce(s.is_in_doaj, false) AS is_in_doaj,
+           count(*) AS n_works, sum(CAST(coalesce(w.is_oa, false) AS INT)) AS n_oa
+    FROM lake.silver.works w LEFT JOIN lake.silver.sources s ON s.source_id = w.source_id
+    WHERE w.publication_year BETWEEN 2000 AND 2025
+    GROUP BY w.publication_year, coalesce(s.type, '(no source)'), coalesce(s.is_in_doaj, false)
+
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- HashAggregate (10)
+   +- Exchange (9)
+      +- HashAggregate (8)
+         +- Project (7)
+            +- BroadcastHashJoin LeftOuter BuildRight (6)
+               :- Filter (2)
+               :  +- BatchScan lake.silver.works (1)
+               +- BroadcastExchange (5)
+                  +- Filter (4)
+                     +- BatchScan lake.silver.sources (3)
+
+
+(1) BatchScan lake.silver.works
+Output [3]: [publication_year#2316, is_oa#2321, source_id#2323L]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, groupedBy=]
+
+(2) Filter
+Input [3]: [publication_year#2316, is_oa#2321, source_id#2323L]
+Condition : ((isnotnull(publication_year#2316) AND (publication_year#2316 >= 2000)) AND (publication_year#2316 <= 2025))
+
+(3) BatchScan lake.silver.sources
+Output [3]: [source_id#2332L, type#2334, is_in_doaj#2336]
+lake.silver.sources (branch=null) [filters=source_id IS NOT NULL, groupedBy=]
+
+(4) Filter
+Input [3]: [source_id#2332L, type#2334, is_in_doaj#2336]
+Condition : isnotnull(source_id#2332L)
+
+(5) BroadcastExchange
+Input [3]: [source_id#2332L, type#2334, is_in_doaj#2336]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=3400]
+
+(6) BroadcastHashJoin
+Left keys [1]: [source_id#2323L]
+Right keys [1]: [source_id#2332L]
+Join type: LeftOuter
+Join condition: None
+
+(7) Project
+Output [4]: [publication_year#2316, is_oa#2321, coalesce(type#2334, (no source)) AS _groupingexpression#2361, coalesce(is_in_doaj#2336, false) AS _groupingexpression#2362]
+Input [6]: [publication_year#2316, is_oa#2321, source_id#2323L, source_id#2332L, type#2334, is_in_doaj#2336]
+
+(8) HashAggregate
+Input [4]: [publication_year#2316, is_oa#2321, _groupingexpression#2361, _groupingexpression#2362]
+Keys [3]: [publication_year#2316, _groupingexpression#2361, _groupingexpression#2362]
+Functions [2]: [partial_count(1), partial_sum(cast(coalesce(is_oa#2321, false) as int))]
+Aggregate Attributes [2]: [count#2369L, sum#2370L]
+Results [5]: [publication_year#2316, _groupingexpression#2361, _groupingexpression#2362, count#2371L, sum#2372L]
+
+(9) Exchange
+Input [5]: [publication_year#2316, _groupingexpression#2361, _groupingexpression#2362, count#2371L, sum#2372L]
+Arguments: hashpartitioning(publication_year#2316, _groupingexpression#2361, _groupingexpression#2362, 200), ENSURE_REQUIREMENTS, [plan_id=3405]
+
+(10) HashAggregate
+Input [5]: [publication_year#2316, _groupingexpression#2361, _groupingexpression#2362, count#2371L, sum#2372L]
+Keys [3]: [publication_year#2316, _groupingexpression#2361, _groupingexpression#2362]
+Functions [2]: [count(1), sum(cast(coalesce(is_oa#2321, false) as int))]
+Aggregate Attributes [2]: [count(1)#2340L, sum(cast(coalesce(is_oa#2321, false) as int))#2355L]
+Results [5]: [publication_year#2316 AS year#2309, _groupingexpression#2361 AS source_type#2310, _groupingexpression#2362 AS is_in_doaj#2311, count(1)#2340L AS n_works#2312L, sum(cast(coalesce(is_oa#2321, false) as int))#2355L AS n_oa#2313L]
+
+(11) AdaptiveSparkPlan
+Output [5]: [year#2309, source_type#2310, is_in_doaj#2311, n_works#2312L, n_oa#2313L]
+Arguments: isFinalPlan=false
+

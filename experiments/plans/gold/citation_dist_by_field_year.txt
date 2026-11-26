@@ -1,0 +1,125 @@
+
+    SELECT w.publication_year AS year, t.field_name, count(*) AS n_works,
+           avg(w.cited_by_count) AS mean_citations,
+           percentile_approx(w.cited_by_count, 0.5, 10000) AS p50,
+           percentile_approx(w.cited_by_count, 0.9, 10000) AS p90,
+           percentile_approx(w.cited_by_count, 0.99, 10000) AS p99
+    FROM lake.silver.works w
+    JOIN lake.silver.work_topics wt ON wt.work_id = w.work_id AND wt.is_primary
+    JOIN lake.silver.topics t ON t.topic_id = wt.topic_id
+    WHERE w.publication_year BETWEEN 2000 AND 2025 AND w.cited_by_count IS NOT NULL
+    GROUP BY w.publication_year, t.field_name
+
+== Physical Plan ==
+AdaptiveSparkPlan (20)
++- ObjectHashAggregate (19)
+   +- Exchange (18)
+      +- ObjectHashAggregate (17)
+         +- Project (16)
+            +- BroadcastHashJoin Inner BuildRight (15)
+               :- Project (11)
+               :  +- SortMergeJoin Inner (10)
+               :     :- Sort (4)
+               :     :  +- Exchange (3)
+               :     :     +- Filter (2)
+               :     :        +- BatchScan lake.silver.works (1)
+               :     +- Sort (9)
+               :        +- Exchange (8)
+               :           +- Project (7)
+               :              +- Filter (6)
+               :                 +- BatchScan lake.silver.work_topics (5)
+               +- BroadcastExchange (14)
+                  +- Filter (13)
+                     +- BatchScan lake.silver.topics (12)
+
+
+(1) BatchScan lake.silver.works
+Output [3]: [work_id#457L, publication_year#459, cited_by_count#463L]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, cited_by_count IS NOT NULL, work_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [3]: [work_id#457L, publication_year#459, cited_by_count#463L]
+Condition : ((((isnotnull(publication_year#459) AND (publication_year#459 >= 2000)) AND (publication_year#459 <= 2025)) AND isnotnull(cited_by_count#463L)) AND isnotnull(work_id#457L))
+
+(3) Exchange
+Input [3]: [work_id#457L, publication_year#459, cited_by_count#463L]
+Arguments: hashpartitioning(work_id#457L, 200), ENSURE_REQUIREMENTS, [plan_id=611]
+
+(4) Sort
+Input [3]: [work_id#457L, publication_year#459, cited_by_count#463L]
+Arguments: [work_id#457L ASC NULLS FIRST], false, 0
+
+(5) BatchScan lake.silver.work_topics
+Output [3]: [work_id#475L, topic_id#476L, is_primary#479]
+lake.silver.work_topics (branch=null) [filters=is_primary IS NOT NULL, is_primary = true, work_id IS NOT NULL, topic_id IS NOT NULL, groupedBy=]
+
+(6) Filter
+Input [3]: [work_id#475L, topic_id#476L, is_primary#479]
+Condition : (((isnotnull(is_primary#479) AND is_primary#479) AND isnotnull(work_id#475L)) AND isnotnull(topic_id#476L))
+
+(7) Project
+Output [2]: [work_id#475L, topic_id#476L]
+Input [3]: [work_id#475L, topic_id#476L, is_primary#479]
+
+(8) Exchange
+Input [2]: [work_id#475L, topic_id#476L]
+Arguments: hashpartitioning(work_id#475L, 200), ENSURE_REQUIREMENTS, [plan_id=612]
+
+(9) Sort
+Input [2]: [work_id#475L, topic_id#476L]
+Arguments: [work_id#475L ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [work_id#457L]
+Right keys [1]: [work_id#475L]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [3]: [publication_year#459, cited_by_count#463L, topic_id#476L]
+Input [5]: [work_id#457L, publication_year#459, cited_by_count#463L, work_id#475L, topic_id#476L]
+
+(12) BatchScan lake.silver.topics
+Output [2]: [topic_id#481L, field_name#486]
+lake.silver.topics (branch=null) [filters=topic_id IS NOT NULL, groupedBy=]
+
+(13) Filter
+Input [2]: [topic_id#481L, field_name#486]
+Condition : isnotnull(topic_id#481L)
+
+(14) BroadcastExchange
+Input [2]: [topic_id#481L, field_name#486]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=618]
+
+(15) BroadcastHashJoin
+Left keys [1]: [topic_id#476L]
+Right keys [1]: [topic_id#481L]
+Join type: Inner
+Join condition: None
+
+(16) Project
+Output [3]: [publication_year#459, cited_by_count#463L, field_name#486]
+Input [5]: [publication_year#459, cited_by_count#463L, topic_id#476L, topic_id#481L, field_name#486]
+
+(17) ObjectHashAggregate
+Input [3]: [publication_year#459, cited_by_count#463L, field_name#486]
+Keys [2]: [publication_year#459, field_name#486]
+Functions [5]: [partial_count(1), partial_avg(cited_by_count#463L), partial_percentile_approx(cited_by_count#463L, 0.5, 10000, 0, 0), partial_percentile_approx(cited_by_count#463L, 0.9, 10000, 0, 0), partial_percentile_approx(cited_by_count#463L, 0.99, 10000, 0, 0)]
+Aggregate Attributes [6]: [count#531L, sum#532, count#533L, buf#534, buf#535, buf#536]
+Results [8]: [publication_year#459, field_name#486, count#537L, sum#538, count#539L, buf#540, buf#541, buf#542]
+
+(18) Exchange
+Input [8]: [publication_year#459, field_name#486, count#537L, sum#538, count#539L, buf#540, buf#541, buf#542]
+Arguments: hashpartitioning(publication_year#459, field_name#486, 200), ENSURE_REQUIREMENTS, [plan_id=623]
+
+(19) ObjectHashAggregate
+Input [8]: [publication_year#459, field_name#486, count#537L, sum#538, count#539L, buf#540, buf#541, buf#542]
+Keys [2]: [publication_year#459, field_name#486]
+Functions [5]: [count(1), avg(cited_by_count#463L), percentile_approx(cited_by_count#463L, 0.5, 10000, 0, 0), percentile_approx(cited_by_count#463L, 0.9, 10000, 0, 0), percentile_approx(cited_by_count#463L, 0.99, 10000, 0, 0)]
+Aggregate Attributes [5]: [count(1)#490L, avg(cited_by_count#463L)#491, percentile_approx(cited_by_count#463L, 0.5, 10000, 0, 0)#492L, percentile_approx(cited_by_count#463L, 0.9, 10000, 0, 0)#493L, percentile_approx(cited_by_count#463L, 0.99, 10000, 0, 0)#494L]
+Results [7]: [publication_year#459 AS year#451, field_name#486, count(1)#490L AS n_works#452L, avg(cited_by_count#463L)#491 AS mean_citations#453, percentile_approx(cited_by_count#463L, 0.5, 10000, 0, 0)#492L AS p50#454L, percentile_approx(cited_by_count#463L, 0.9, 10000, 0, 0)#493L AS p90#455L, percentile_approx(cited_by_count#463L, 0.99, 10000, 0, 0)#494L AS p99#456L]
+
+(20) AdaptiveSparkPlan
+Output [7]: [year#451, field_name#486, n_works#452L, mean_citations#453, p50#454L, p90#455L, p99#456L]
+Arguments: isFinalPlan=false
+

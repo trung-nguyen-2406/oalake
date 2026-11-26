@@ -1,0 +1,126 @@
+
+    WITH e AS (SELECT inst_a AS inst, inst_b AS partner, n_works FROM lake.gold.inst_collab_edges
+               UNION ALL SELECT inst_b, inst_a, n_works FROM lake.gold.inst_collab_edges)
+    SELECT i.institution_id, i.display_name AS institution_name, i.country_code, i.type AS institution_type,
+           count(*) AS degree, sum(e.n_works) AS strength,
+           avg(CASE WHEN p.country_code <> i.country_code THEN 1.0 ELSE 0.0 END) AS share_foreign_partners
+    FROM e JOIN lake.silver.institutions i ON i.institution_id = e.inst
+           JOIN lake.silver.institutions p ON p.institution_id = e.partner
+    GROUP BY i.institution_id, i.display_name, i.country_code, i.type
+
+== Physical Plan ==
+AdaptiveSparkPlan (21)
++- HashAggregate (20)
+   +- Exchange (19)
+      +- HashAggregate (18)
+         +- Project (17)
+            +- BroadcastHashJoin Inner BuildRight (16)
+               :- Project (12)
+               :  +- BroadcastHashJoin Inner BuildRight (11)
+               :     :- Union (7)
+               :     :  :- Project (3)
+               :     :  :  +- Filter (2)
+               :     :  :     +- BatchScan lake.gold.inst_collab_edges (1)
+               :     :  +- Project (6)
+               :     :     +- Filter (5)
+               :     :        +- BatchScan lake.gold.inst_collab_edges (4)
+               :     +- BroadcastExchange (10)
+               :        +- Filter (9)
+               :           +- BatchScan lake.silver.institutions (8)
+               +- BroadcastExchange (15)
+                  +- Filter (14)
+                     +- BatchScan lake.silver.institutions (13)
+
+
+(1) BatchScan lake.gold.inst_collab_edges
+Output [3]: [inst_a#2740L, inst_b#2741L, n_works#2742L]
+lake.gold.inst_collab_edges (branch=null) [filters=inst_a IS NOT NULL, inst_b IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [3]: [inst_a#2740L, inst_b#2741L, n_works#2742L]
+Condition : (isnotnull(inst_a#2740L) AND isnotnull(inst_b#2741L))
+
+(3) Project
+Output [3]: [inst_a#2740L AS inst#2738L, inst_b#2741L AS partner#2739L, n_works#2742L]
+Input [3]: [inst_a#2740L, inst_b#2741L, n_works#2742L]
+
+(4) BatchScan lake.gold.inst_collab_edges
+Output [3]: [inst_a#2743L, inst_b#2744L, n_works#2745L]
+lake.gold.inst_collab_edges (branch=null) [filters=inst_b IS NOT NULL, inst_a IS NOT NULL, groupedBy=]
+
+(5) Filter
+Input [3]: [inst_a#2743L, inst_b#2744L, n_works#2745L]
+Condition : (isnotnull(inst_b#2744L) AND isnotnull(inst_a#2743L))
+
+(6) Project
+Output [3]: [inst_b#2744L, inst_a#2743L, n_works#2745L]
+Input [3]: [inst_a#2743L, inst_b#2744L, n_works#2745L]
+
+(7) Union
+
+(8) BatchScan lake.silver.institutions
+Output [4]: [institution_id#2746L, display_name#2747, country_code#2749, type#2750]
+lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(9) Filter
+Input [4]: [institution_id#2746L, display_name#2747, country_code#2749, type#2750]
+Condition : isnotnull(institution_id#2746L)
+
+(10) BroadcastExchange
+Input [4]: [institution_id#2746L, display_name#2747, country_code#2749, type#2750]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=4279]
+
+(11) BroadcastHashJoin
+Left keys [1]: [inst#2738L]
+Right keys [1]: [institution_id#2746L]
+Join type: Inner
+Join condition: None
+
+(12) Project
+Output [6]: [partner#2739L, n_works#2742L, institution_id#2746L, display_name#2747, country_code#2749, type#2750]
+Input [7]: [inst#2738L, partner#2739L, n_works#2742L, institution_id#2746L, display_name#2747, country_code#2749, type#2750]
+
+(13) BatchScan lake.silver.institutions
+Output [2]: [institution_id#2753L, country_code#2756]
+lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(14) Filter
+Input [2]: [institution_id#2753L, country_code#2756]
+Condition : isnotnull(institution_id#2753L)
+
+(15) BroadcastExchange
+Input [2]: [institution_id#2753L, country_code#2756]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=4283]
+
+(16) BroadcastHashJoin
+Left keys [1]: [partner#2739L]
+Right keys [1]: [institution_id#2753L]
+Join type: Inner
+Join condition: None
+
+(17) Project
+Output [6]: [n_works#2742L, institution_id#2746L, display_name#2747, country_code#2749, type#2750, country_code#2756]
+Input [8]: [partner#2739L, n_works#2742L, institution_id#2746L, display_name#2747, country_code#2749, type#2750, institution_id#2753L, country_code#2756]
+
+(18) HashAggregate
+Input [6]: [n_works#2742L, institution_id#2746L, display_name#2747, country_code#2749, type#2750, country_code#2756]
+Keys [4]: [institution_id#2746L, display_name#2747, country_code#2749, type#2750]
+Functions [3]: [partial_count(1), partial_sum(n_works#2742L), partial_avg(UnscaledValue(CASE WHEN NOT (country_code#2756 = country_code#2749) THEN 1.0 ELSE 0.0 END))]
+Aggregate Attributes [4]: [count#2810L, sum#2811L, sum#2812, count#2813L]
+Results [8]: [institution_id#2746L, display_name#2747, country_code#2749, type#2750, count#2814L, sum#2815L, sum#2816, count#2817L]
+
+(19) Exchange
+Input [8]: [institution_id#2746L, display_name#2747, country_code#2749, type#2750, count#2814L, sum#2815L, sum#2816, count#2817L]
+Arguments: hashpartitioning(institution_id#2746L, display_name#2747, country_code#2749, type#2750, 200), ENSURE_REQUIREMENTS, [plan_id=4288]
+
+(20) HashAggregate
+Input [8]: [institution_id#2746L, display_name#2747, country_code#2749, type#2750, count#2814L, sum#2815L, sum#2816, count#2817L]
+Keys [4]: [institution_id#2746L, display_name#2747, country_code#2749, type#2750]
+Functions [3]: [count(1), sum(n_works#2742L), avg(UnscaledValue(CASE WHEN NOT (country_code#2756 = country_code#2749) THEN 1.0 ELSE 0.0 END))]
+Aggregate Attributes [3]: [count(1)#2760L, sum(n_works#2742L)#2775L, avg(UnscaledValue(CASE WHEN NOT (country_code#2756 = country_code#2749) THEN 1.0 ELSE 0.0 END))#2790]
+Results [7]: [institution_id#2746L, display_name#2747 AS institution_name#2733, country_code#2749, type#2750 AS institution_type#2734, count(1)#2760L AS degree#2735L, sum(n_works#2742L)#2775L AS strength#2736L, cast((avg(UnscaledValue(CASE WHEN NOT (country_code#2756 = country_code#2749) THEN 1.0 ELSE 0.0 END))#2790 / 10.0) as decimal(6,5)) AS share_foreign_partners#2737]
+
+(21) AdaptiveSparkPlan
+Output [7]: [institution_id#2746L, institution_name#2733, country_code#2749, institution_type#2734, degree#2735L, strength#2736L, share_foreign_partners#2737]
+Arguments: isFinalPlan=false
+

@@ -1,0 +1,50 @@
+
+    SELECT publication_year AS year, count(*) AS n_works, avg(cited_by_count) AS mean_citations,
+           percentile_approx(cited_by_count, 0.5, 10000) AS p50,
+           percentile_approx(cited_by_count, 0.9, 10000) AS p90,
+           percentile_approx(cited_by_count, 0.99, 10000) AS p99,
+           max(cited_by_count) AS max_citations,
+           avg(CASE WHEN cited_by_count = 0 THEN 1.0 ELSE 0.0 END) AS share_uncited
+    FROM lake.silver.works
+    WHERE publication_year BETWEEN 2000 AND 2025 AND cited_by_count IS NOT NULL
+    GROUP BY publication_year
+
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- ObjectHashAggregate (5)
+   +- Exchange (4)
+      +- ObjectHashAggregate (3)
+         +- Filter (2)
+            +- BatchScan lake.silver.works (1)
+
+
+(1) BatchScan lake.silver.works
+Output [2]: [publication_year#252, cited_by_count#256L]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, cited_by_count IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [2]: [publication_year#252, cited_by_count#256L]
+Condition : (((isnotnull(publication_year#252) AND (publication_year#252 >= 2000)) AND (publication_year#252 <= 2025)) AND isnotnull(cited_by_count#256L))
+
+(3) ObjectHashAggregate
+Input [2]: [publication_year#252, cited_by_count#256L]
+Keys [1]: [publication_year#252]
+Functions [7]: [partial_count(1), partial_avg(cited_by_count#256L), partial_percentile_approx(cited_by_count#256L, 0.5, 10000, 0, 0), partial_percentile_approx(cited_by_count#256L, 0.9, 10000, 0, 0), partial_percentile_approx(cited_by_count#256L, 0.99, 10000, 0, 0), partial_max(cited_by_count#256L), partial_avg(UnscaledValue(CASE WHEN (cited_by_count#256L = 0) THEN 1.0 ELSE 0.0 END))]
+Aggregate Attributes [9]: [count#292L, sum#293, count#294L, buf#295, buf#296, buf#297, max#298L, sum#299, count#300L]
+Results [10]: [publication_year#252, count#301L, sum#302, count#303L, buf#304, buf#305, buf#306, max#307L, sum#308, count#309L]
+
+(4) Exchange
+Input [10]: [publication_year#252, count#301L, sum#302, count#303L, buf#304, buf#305, buf#306, max#307L, sum#308, count#309L]
+Arguments: hashpartitioning(publication_year#252, 200), ENSURE_REQUIREMENTS, [plan_id=462]
+
+(5) ObjectHashAggregate
+Input [10]: [publication_year#252, count#301L, sum#302, count#303L, buf#304, buf#305, buf#306, max#307L, sum#308, count#309L]
+Keys [1]: [publication_year#252]
+Functions [7]: [count(1), avg(cited_by_count#256L), percentile_approx(cited_by_count#256L, 0.5, 10000, 0, 0), percentile_approx(cited_by_count#256L, 0.9, 10000, 0, 0), percentile_approx(cited_by_count#256L, 0.99, 10000, 0, 0), max(cited_by_count#256L), avg(UnscaledValue(CASE WHEN (cited_by_count#256L = 0) THEN 1.0 ELSE 0.0 END))]
+Aggregate Attributes [7]: [count(1)#268L, avg(cited_by_count#256L)#269, percentile_approx(cited_by_count#256L, 0.5, 10000, 0, 0)#270L, percentile_approx(cited_by_count#256L, 0.9, 10000, 0, 0)#271L, percentile_approx(cited_by_count#256L, 0.99, 10000, 0, 0)#272L, max(cited_by_count#256L)#273L, avg(UnscaledValue(CASE WHEN (cited_by_count#256L = 0) THEN 1.0 ELSE 0.0 END))#281]
+Results [8]: [publication_year#252 AS year#242, count(1)#268L AS n_works#243L, avg(cited_by_count#256L)#269 AS mean_citations#244, percentile_approx(cited_by_count#256L, 0.5, 10000, 0, 0)#270L AS p50#245L, percentile_approx(cited_by_count#256L, 0.9, 10000, 0, 0)#271L AS p90#246L, percentile_approx(cited_by_count#256L, 0.99, 10000, 0, 0)#272L AS p99#247L, max(cited_by_count#256L)#273L AS max_citations#248L, cast((avg(UnscaledValue(CASE WHEN (cited_by_count#256L = 0) THEN 1.0 ELSE 0.0 END))#281 / 10.0) as decimal(6,5)) AS share_uncited#249]
+
+(6) AdaptiveSparkPlan
+Output [8]: [year#242, n_works#243L, mean_citations#244, p50#245L, p90#246L, p99#247L, max_citations#248L, share_uncited#249]
+Arguments: isFinalPlan=false
+

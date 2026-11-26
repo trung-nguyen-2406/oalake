@@ -1,0 +1,50 @@
+
+    SELECT publication_year AS year, coalesce(oa_status, 'unknown') AS oa_status,
+           count(*) AS n_works, sum(CAST(coalesce(is_oa, false) AS INT)) AS n_oa
+    FROM lake.silver.works WHERE publication_year BETWEEN 2000 AND 2025
+    GROUP BY publication_year, coalesce(oa_status, 'unknown')
+
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- BatchScan lake.silver.works (1)
+
+
+(1) BatchScan lake.silver.works
+Output [3]: [publication_year#2174, is_oa#2179, oa_status#2180]
+lake.silver.works (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2000, publication_year <= 2025, groupedBy=]
+
+(2) Filter
+Input [3]: [publication_year#2174, is_oa#2179, oa_status#2180]
+Condition : ((isnotnull(publication_year#2174) AND (publication_year#2174 >= 2000)) AND (publication_year#2174 <= 2025))
+
+(3) Project
+Output [3]: [publication_year#2174, is_oa#2179, coalesce(oa_status#2180, unknown) AS _groupingexpression#2203]
+Input [3]: [publication_year#2174, is_oa#2179, oa_status#2180]
+
+(4) HashAggregate
+Input [3]: [publication_year#2174, is_oa#2179, _groupingexpression#2203]
+Keys [2]: [publication_year#2174, _groupingexpression#2203]
+Functions [2]: [partial_count(1), partial_sum(cast(coalesce(is_oa#2179, false) as int))]
+Aggregate Attributes [2]: [count#2207L, sum#2208L]
+Results [4]: [publication_year#2174, _groupingexpression#2203, count#2209L, sum#2210L]
+
+(5) Exchange
+Input [4]: [publication_year#2174, _groupingexpression#2203, count#2209L, sum#2210L]
+Arguments: hashpartitioning(publication_year#2174, _groupingexpression#2203, 200), ENSURE_REQUIREMENTS, [plan_id=3263]
+
+(6) HashAggregate
+Input [4]: [publication_year#2174, _groupingexpression#2203, count#2209L, sum#2210L]
+Keys [2]: [publication_year#2174, _groupingexpression#2203]
+Functions [2]: [count(1), sum(cast(coalesce(is_oa#2179, false) as int))]
+Aggregate Attributes [2]: [count(1)#2190L, sum(cast(coalesce(is_oa#2179, false) as int))#2198L]
+Results [4]: [publication_year#2174 AS year#2168, _groupingexpression#2203 AS oa_status#2169, count(1)#2190L AS n_works#2170L, sum(cast(coalesce(is_oa#2179, false) as int))#2198L AS n_oa#2171L]
+
+(7) AdaptiveSparkPlan
+Output [4]: [year#2168, oa_status#2169, n_works#2170L, n_oa#2171L]
+Arguments: isFinalPlan=false
+
