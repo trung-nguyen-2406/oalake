@@ -1,0 +1,85 @@
+-- e5|p1c_full_scan__works_flat|rep1
+-- conf khác mặc định: {}
+SELECT type, count(*) AS n, sum(cited_by_count) AS c FROM lake.layouts.works_flat  GROUP BY type
+
+== PLAN TRƯỚC KHI CHẠY (formatted) ==
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- HashAggregate (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- HashAggregate (4)
+            +- Exchange (3)
+               +- HashAggregate (2)
+                  +- BatchScan lake.layouts.works_flat (1)
+
+
+(1) BatchScan lake.layouts.works_flat
+Output [2]: [type#398, cited_by_count#400L]
+lake.layouts.works_flat (branch=null) [filters=, groupedBy=]
+
+(2) HashAggregate
+Input [2]: [type#398, cited_by_count#400L]
+Keys [1]: [type#398]
+Functions [2]: [partial_count(1), partial_sum(cited_by_count#400L)]
+Aggregate Attributes [2]: [count#431L, sum#432L]
+Results [3]: [type#398, count#433L, sum#434L]
+
+(3) Exchange
+Input [3]: [type#398, count#433L, sum#434L]
+Arguments: hashpartitioning(type#398, 200), ENSURE_REQUIREMENTS, [plan_id=612]
+
+(4) HashAggregate
+Input [3]: [type#398, count#433L, sum#434L]
+Keys [1]: [type#398]
+Functions [2]: [count(1), sum(cited_by_count#400L)]
+Aggregate Attributes [2]: [count(1)#412L, sum(cited_by_count#400L)#413L]
+Results [3]: [type#398, count(1)#412L AS n#390L, sum(cited_by_count#400L)#413L AS c#391L]
+
+(5) HashAggregate
+Input [3]: [type#398, n#390L, c#391L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(pmod(xxhash64(type#398, n#390L, c#391L, 42), 1000000007))]
+Aggregate Attributes [2]: [count#427L, sum#428L]
+Results [2]: [count#429L, sum#430L]
+
+(6) Exchange
+Input [2]: [count#429L, sum#430L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=616]
+
+(7) HashAggregate
+Input [2]: [count#429L, sum#430L]
+Keys: []
+Functions [2]: [count(1), sum(pmod(xxhash64(type#398, n#390L, c#391L, 42), 1000000007))]
+Aggregate Attributes [2]: [count(1)#414L, sum(pmod(xxhash64(type#398, n#390L, c#391L, 42), 1000000007))#422L]
+Results [2]: [count(1)#414L AS out_rows#392L, coalesce(sum(pmod(xxhash64(type#398, n#390L, c#391L, 42), 1000000007))#422L, 0) AS checksum#393L]
+
+(8) AdaptiveSparkPlan
+Output [2]: [out_rows#392L, checksum#393L]
+Arguments: isFinalPlan=false
+
+
+
+== PLAN THỰC THI CUỐI ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(type#398, n#390L, c#391L, 42), 1000000007))], output=[out_rows#392L, checksum#393L])
+   +- ShuffleQueryStage 1
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=667]
+         +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(type#398, n#390L, c#391L, 42), 1000000007))], output=[count#429L, sum#430L])
+            +- *(2) HashAggregate(keys=[type#398], functions=[count(1), sum(cited_by_count#400L)], output=[type#398, n#390L, c#391L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(type#398, 200), ENSURE_REQUIREMENTS, [plan_id=634]
+                        +- *(1) HashAggregate(keys=[type#398], functions=[partial_count(1), partial_sum(cited_by_count#400L)], output=[type#398, count#433L, sum#434L])
+                           +- *(1) ColumnarToRow
+                              +- BatchScan lake.layouts.works_flat[type#398, cited_by_count#400L] lake.layouts.works_flat (branch=null) [filters=, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(type#398, n#390L, c#391L, 42), 1000000007))], output=[out_rows#392L, checksum#393L])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=616]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(type#398, n#390L, c#391L, 42), 1000000007))], output=[count#429L, sum#430L])
+         +- HashAggregate(keys=[type#398], functions=[count(1), sum(cited_by_count#400L)], output=[type#398, n#390L, c#391L])
+            +- Exchange hashpartitioning(type#398, 200), ENSURE_REQUIREMENTS, [plan_id=612]
+               +- HashAggregate(keys=[type#398], functions=[partial_count(1), partial_sum(cited_by_count#400L)], output=[type#398, count#433L, sum#434L])
+                  +- BatchScan lake.layouts.works_flat[type#398, cited_by_count#400L] lake.layouts.works_flat (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+

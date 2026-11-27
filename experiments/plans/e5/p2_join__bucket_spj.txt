@@ -1,0 +1,111 @@
+-- e5|p2_join__bucket_spj|rep1
+-- conf khác mặc định: {"spark.sql.adaptive.enabled": "false", "spark.sql.autoBroadcastJoinThreshold": "-1", "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1", "spark.sql.sources.v2.bucketing.enabled": "true", "spark.sql.sources.v2.bucketing.pushPartValues.enabled": "true", "spark.sql.requireAllClusterKeysForCoPartition": "false", "spark.sql.iceberg.planning.preserve-data-grouping": "true"}
+
+    SELECT  wt.topic_id, wi.institution_id, count(*) AS n_works
+    FROM lake.layouts.wt_bkt wt JOIN lake.layouts.wi_bkt wi ON wt.work_id = wi.work_id
+    GROUP BY wt.topic_id, wi.institution_id
+
+== PLAN TRƯỚC KHI CHẠY (formatted) ==
+== Physical Plan ==
+* HashAggregate (14)
++- Exchange (13)
+   +- * HashAggregate (12)
+      +- * HashAggregate (11)
+         +- Exchange (10)
+            +- * HashAggregate (9)
+               +- * Project (8)
+                  +- * SortMergeJoin Inner (7)
+                     :- * Sort (3)
+                     :  +- * ColumnarToRow (2)
+                     :     +- BatchScan lake.layouts.wt_bkt (1)
+                     +- * Sort (6)
+                        +- * ColumnarToRow (5)
+                           +- BatchScan lake.layouts.wi_bkt (4)
+
+
+(1) BatchScan lake.layouts.wt_bkt
+Output [2]: [work_id#1203L, topic_id#1204L]
+lake.layouts.wt_bkt (branch=null) [filters=work_id IS NOT NULL, groupedBy=work_id_bucket]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [work_id#1203L, topic_id#1204L]
+
+(3) Sort [codegen id : 1]
+Input [2]: [work_id#1203L, topic_id#1204L]
+Arguments: [work_id#1203L ASC NULLS FIRST], false, 0
+
+(4) BatchScan lake.layouts.wi_bkt
+Output [2]: [work_id#1205L, institution_id#1206L]
+lake.layouts.wi_bkt (branch=null) [filters=work_id IS NOT NULL, groupedBy=work_id_bucket]
+
+(5) ColumnarToRow [codegen id : 2]
+Input [2]: [work_id#1205L, institution_id#1206L]
+
+(6) Sort [codegen id : 2]
+Input [2]: [work_id#1205L, institution_id#1206L]
+Arguments: [work_id#1205L ASC NULLS FIRST], false, 0
+
+(7) SortMergeJoin [codegen id : 3]
+Left keys [1]: [work_id#1203L]
+Right keys [1]: [work_id#1205L]
+Join type: Inner
+Join condition: None
+
+(8) Project [codegen id : 3]
+Output [2]: [topic_id#1204L, institution_id#1206L]
+Input [4]: [work_id#1203L, topic_id#1204L, work_id#1205L, institution_id#1206L]
+
+(9) HashAggregate [codegen id : 3]
+Input [2]: [topic_id#1204L, institution_id#1206L]
+Keys [2]: [topic_id#1204L, institution_id#1206L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1236L]
+Results [3]: [topic_id#1204L, institution_id#1206L, count#1237L]
+
+(10) Exchange
+Input [3]: [topic_id#1204L, institution_id#1206L, count#1237L]
+Arguments: hashpartitioning(topic_id#1204L, institution_id#1206L, 200), ENSURE_REQUIREMENTS, [plan_id=1420]
+
+(11) HashAggregate [codegen id : 4]
+Input [3]: [topic_id#1204L, institution_id#1206L, count#1237L]
+Keys [2]: [topic_id#1204L, institution_id#1206L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1207L]
+Results [3]: [topic_id#1204L, institution_id#1206L, count(1)#1207L AS n_works#1200L]
+
+(12) HashAggregate [codegen id : 4]
+Input [3]: [topic_id#1204L, institution_id#1206L, n_works#1200L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(pmod(xxhash64(topic_id#1204L, institution_id#1206L, n_works#1200L, 42), 1000000007))]
+Aggregate Attributes [2]: [count#1232L, sum#1233L]
+Results [2]: [count#1234L, sum#1235L]
+
+(13) Exchange
+Input [2]: [count#1234L, sum#1235L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1425]
+
+(14) HashAggregate [codegen id : 5]
+Input [2]: [count#1234L, sum#1235L]
+Keys: []
+Functions [2]: [count(1), sum(pmod(xxhash64(topic_id#1204L, institution_id#1206L, n_works#1200L, 42), 1000000007))]
+Aggregate Attributes [2]: [count(1)#1208L, sum(pmod(xxhash64(topic_id#1204L, institution_id#1206L, n_works#1200L, 42), 1000000007))#1223L]
+Results [2]: [count(1)#1208L AS out_rows#1201L, coalesce(sum(pmod(xxhash64(topic_id#1204L, institution_id#1206L, n_works#1200L, 42), 1000000007))#1223L, 0) AS checksum#1202L]
+
+
+
+== PLAN THỰC THI CUỐI ==
+*(5) HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(topic_id#1204L, institution_id#1206L, n_works#1200L, 42), 1000000007))], output=[out_rows#1201L, checksum#1202L])
++- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1425]
+   +- *(4) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(topic_id#1204L, institution_id#1206L, n_works#1200L, 42), 1000000007))], output=[count#1234L, sum#1235L])
+      +- *(4) HashAggregate(keys=[topic_id#1204L, institution_id#1206L], functions=[count(1)], output=[topic_id#1204L, institution_id#1206L, n_works#1200L])
+         +- Exchange hashpartitioning(topic_id#1204L, institution_id#1206L, 200), ENSURE_REQUIREMENTS, [plan_id=1420]
+            +- *(3) HashAggregate(keys=[topic_id#1204L, institution_id#1206L], functions=[partial_count(1)], output=[topic_id#1204L, institution_id#1206L, count#1237L])
+               +- *(3) Project [topic_id#1204L, institution_id#1206L]
+                  +- *(3) SortMergeJoin [work_id#1203L], [work_id#1205L], Inner
+                     :- *(1) Sort [work_id#1203L ASC NULLS FIRST], false, 0
+                     :  +- *(1) ColumnarToRow
+                     :     +- BatchScan lake.layouts.wt_bkt[work_id#1203L, topic_id#1204L] lake.layouts.wt_bkt (branch=null) [filters=work_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
+                     +- *(2) Sort [work_id#1205L ASC NULLS FIRST], false, 0
+                        +- *(2) ColumnarToRow
+                           +- BatchScan lake.layouts.wi_bkt[work_id#1205L, institution_id#1206L] lake.layouts.wi_bkt (branch=null) [filters=work_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
+

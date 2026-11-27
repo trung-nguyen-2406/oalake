@@ -1,0 +1,92 @@
+-- e5|p1a_filter_scan__works_by_year|rep1
+-- conf khác mặc định: {}
+SELECT type, count(*) AS n, sum(cited_by_count) AS c FROM lake.layouts.works_by_year WHERE publication_year BETWEEN 2020 AND 2022 GROUP BY type
+
+== PLAN TRƯỚC KHI CHẠY (formatted) ==
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- HashAggregate (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- HashAggregate (5)
+            +- Exchange (4)
+               +- HashAggregate (3)
+                  +- Project (2)
+                     +- BatchScan lake.layouts.works_by_year (1)
+
+
+(1) BatchScan lake.layouts.works_by_year
+Output [3]: [publication_year#560, type#562, cited_by_count#564L]
+lake.layouts.works_by_year (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2020, publication_year <= 2022, groupedBy=]
+
+(2) Project
+Output [2]: [type#562, cited_by_count#564L]
+Input [3]: [publication_year#560, type#562, cited_by_count#564L]
+
+(3) HashAggregate
+Input [2]: [type#562, cited_by_count#564L]
+Keys [1]: [type#562]
+Functions [2]: [partial_count(1), partial_sum(cited_by_count#564L)]
+Aggregate Attributes [2]: [count#596L, sum#597L]
+Results [3]: [type#562, count#598L, sum#599L]
+
+(4) Exchange
+Input [3]: [type#562, count#598L, sum#599L]
+Arguments: hashpartitioning(type#562, 200), ENSURE_REQUIREMENTS, [plan_id=711]
+
+(5) HashAggregate
+Input [3]: [type#562, count#598L, sum#599L]
+Keys [1]: [type#562]
+Functions [2]: [count(1), sum(cited_by_count#564L)]
+Aggregate Attributes [2]: [count(1)#576L, sum(cited_by_count#564L)#577L]
+Results [3]: [type#562, count(1)#576L AS n#554L, sum(cited_by_count#564L)#577L AS c#555L]
+
+(6) HashAggregate
+Input [3]: [type#562, n#554L, c#555L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(pmod(xxhash64(type#562, n#554L, c#555L, 42), 1000000007))]
+Aggregate Attributes [2]: [count#592L, sum#593L]
+Results [2]: [count#594L, sum#595L]
+
+(7) Exchange
+Input [2]: [count#594L, sum#595L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=715]
+
+(8) HashAggregate
+Input [2]: [count#594L, sum#595L]
+Keys: []
+Functions [2]: [count(1), sum(pmod(xxhash64(type#562, n#554L, c#555L, 42), 1000000007))]
+Aggregate Attributes [2]: [count(1)#578L, sum(pmod(xxhash64(type#562, n#554L, c#555L, 42), 1000000007))#586L]
+Results [2]: [count(1)#578L AS out_rows#556L, coalesce(sum(pmod(xxhash64(type#562, n#554L, c#555L, 42), 1000000007))#586L, 0) AS checksum#557L]
+
+(9) AdaptiveSparkPlan
+Output [2]: [out_rows#556L, checksum#557L]
+Arguments: isFinalPlan=false
+
+
+
+== PLAN THỰC THI CUỐI ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(type#562, n#554L, c#555L, 42), 1000000007))], output=[out_rows#556L, checksum#557L])
+   +- ShuffleQueryStage 1
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=772]
+         +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(type#562, n#554L, c#555L, 42), 1000000007))], output=[count#594L, sum#595L])
+            +- *(2) HashAggregate(keys=[type#562], functions=[count(1), sum(cited_by_count#564L)], output=[type#562, n#554L, c#555L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(type#562, 200), ENSURE_REQUIREMENTS, [plan_id=737]
+                        +- *(1) HashAggregate(keys=[type#562], functions=[partial_count(1), partial_sum(cited_by_count#564L)], output=[type#562, count#598L, sum#599L])
+                           +- *(1) Project [type#562, cited_by_count#564L]
+                              +- *(1) ColumnarToRow
+                                 +- BatchScan lake.layouts.works_by_year[publication_year#560, type#562, cited_by_count#564L] lake.layouts.works_by_year (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2020, publication_year <= 2022, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(type#562, n#554L, c#555L, 42), 1000000007))], output=[out_rows#556L, checksum#557L])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=715]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(type#562, n#554L, c#555L, 42), 1000000007))], output=[count#594L, sum#595L])
+         +- HashAggregate(keys=[type#562], functions=[count(1), sum(cited_by_count#564L)], output=[type#562, n#554L, c#555L])
+            +- Exchange hashpartitioning(type#562, 200), ENSURE_REQUIREMENTS, [plan_id=711]
+               +- HashAggregate(keys=[type#562], functions=[partial_count(1), partial_sum(cited_by_count#564L)], output=[type#562, count#598L, sum#599L])
+                  +- Project [type#562, cited_by_count#564L]
+                     +- BatchScan lake.layouts.works_by_year[publication_year#560, type#562, cited_by_count#564L] lake.layouts.works_by_year (branch=null) [filters=publication_year IS NOT NULL, publication_year >= 2020, publication_year <= 2022, groupedBy=] RuntimeFilters: []
+
