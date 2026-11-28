@@ -1,0 +1,181 @@
+-- e4|v2_aqe_skew_on|rep1
+-- conf khác mặc định: {"spark.sql.adaptive.enabled": "true", "spark.sql.autoBroadcastJoinThreshold": "-1", "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1", "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "64MB", "spark.sql.adaptive.skewJoin.enabled": "true"}
+
+    SELECT /*+ MERGE(i) */ i.country_code, i.type AS institution_type,
+           count(*) AS n_authorships, count(DISTINCT a.author_id) AS n_authors
+    FROM lake.silver.work_authorships a LEFT JOIN lake.silver.institutions i ON a.first_institution_id = i.institution_id
+    GROUP BY i.country_code, i.type
+
+== PLAN TRƯỚC KHI CHẠY (formatted) ==
+== Physical Plan ==
+AdaptiveSparkPlan (19)
++- HashAggregate (18)
+   +- Exchange (17)
+      +- HashAggregate (16)
+         +- HashAggregate (15)
+            +- Exchange (14)
+               +- HashAggregate (13)
+                  +- HashAggregate (12)
+                     +- Exchange (11)
+                        +- HashAggregate (10)
+                           +- Project (9)
+                              +- SortMergeJoin LeftOuter (8)
+                                 :- Sort (3)
+                                 :  +- Exchange (2)
+                                 :     +- BatchScan lake.silver.work_authorships (1)
+                                 +- Sort (7)
+                                    +- Exchange (6)
+                                       +- Filter (5)
+                                          +- BatchScan lake.silver.institutions (4)
+
+
+(1) BatchScan lake.silver.work_authorships
+Output [2]: [author_id#423L, first_institution_id#427L]
+lake.silver.work_authorships (branch=null) [filters=, groupedBy=]
+
+(2) Exchange
+Input [2]: [author_id#423L, first_institution_id#427L]
+Arguments: hashpartitioning(first_institution_id#427L, 200), ENSURE_REQUIREMENTS, [plan_id=799]
+
+(3) Sort
+Input [2]: [author_id#423L, first_institution_id#427L]
+Arguments: [first_institution_id#427L ASC NULLS FIRST], false, 0
+
+(4) BatchScan lake.silver.institutions
+Output [3]: [institution_id#429L, country_code#432, type#433]
+lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=]
+
+(5) Filter
+Input [3]: [institution_id#429L, country_code#432, type#433]
+Condition : isnotnull(institution_id#429L)
+
+(6) Exchange
+Input [3]: [institution_id#429L, country_code#432, type#433]
+Arguments: hashpartitioning(institution_id#429L, 200), ENSURE_REQUIREMENTS, [plan_id=800]
+
+(7) Sort
+Input [3]: [institution_id#429L, country_code#432, type#433]
+Arguments: [institution_id#429L ASC NULLS FIRST], false, 0
+
+(8) SortMergeJoin
+Left keys [1]: [first_institution_id#427L]
+Right keys [1]: [institution_id#429L]
+Join type: LeftOuter
+Join condition: None
+
+(9) Project
+Output [3]: [author_id#423L, country_code#432, type#433]
+Input [5]: [author_id#423L, first_institution_id#427L, institution_id#429L, country_code#432, type#433]
+
+(10) HashAggregate
+Input [3]: [author_id#423L, country_code#432, type#433]
+Keys [3]: [country_code#432, type#433, author_id#423L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count(1)#436L]
+Results [4]: [country_code#432, type#433, author_id#423L, count#466L]
+
+(11) Exchange
+Input [4]: [country_code#432, type#433, author_id#423L, count#466L]
+Arguments: hashpartitioning(country_code#432, type#433, author_id#423L, 200), ENSURE_REQUIREMENTS, [plan_id=807]
+
+(12) HashAggregate
+Input [4]: [country_code#432, type#433, author_id#423L, count#466L]
+Keys [3]: [country_code#432, type#433, author_id#423L]
+Functions [1]: [merge_count(1)]
+Aggregate Attributes [1]: [count(1)#436L]
+Results [4]: [country_code#432, type#433, author_id#423L, count#466L]
+
+(13) HashAggregate
+Input [4]: [country_code#432, type#433, author_id#423L, count#466L]
+Keys [2]: [country_code#432, type#433]
+Functions [2]: [merge_count(1), partial_count(distinct author_id#423L)]
+Aggregate Attributes [2]: [count(1)#436L, count(author_id#423L)#437L]
+Results [4]: [country_code#432, type#433, count#466L, count#469L]
+
+(14) Exchange
+Input [4]: [country_code#432, type#433, count#466L, count#469L]
+Arguments: hashpartitioning(country_code#432, type#433, 200), ENSURE_REQUIREMENTS, [plan_id=811]
+
+(15) HashAggregate
+Input [4]: [country_code#432, type#433, count#466L, count#469L]
+Keys [2]: [country_code#432, type#433]
+Functions [2]: [count(1), count(distinct author_id#423L)]
+Aggregate Attributes [2]: [count(1)#436L, count(author_id#423L)#437L]
+Results [4]: [country_code#432, type#433 AS institution_type#416, count(1)#436L AS n_authorships#417L, count(author_id#423L)#437L AS n_authors#418L]
+
+(16) HashAggregate
+Input [4]: [country_code#432, institution_type#416, n_authorships#417L, n_authors#418L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(pmod(xxhash64(country_code#432, institution_type#416, n_authorships#417L, n_authors#418L, 42), 1000000007))]
+Aggregate Attributes [2]: [count#461L, sum#462L]
+Results [2]: [count#463L, sum#464L]
+
+(17) Exchange
+Input [2]: [count#463L, sum#464L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=815]
+
+(18) HashAggregate
+Input [2]: [count#463L, sum#464L]
+Keys: []
+Functions [2]: [count(1), sum(pmod(xxhash64(country_code#432, institution_type#416, n_authorships#417L, n_authors#418L, 42), 1000000007))]
+Aggregate Attributes [2]: [count(1)#438L, sum(pmod(xxhash64(country_code#432, institution_type#416, n_authorships#417L, n_authors#418L, 42), 1000000007))#453L]
+Results [2]: [count(1)#438L AS out_rows#419L, coalesce(sum(pmod(xxhash64(country_code#432, institution_type#416, n_authorships#417L, n_authors#418L, 42), 1000000007))#453L, 0) AS checksum#420L]
+
+(19) AdaptiveSparkPlan
+Output [2]: [out_rows#419L, checksum#420L]
+Arguments: isFinalPlan=false
+
+
+
+== PLAN THỰC THI CUỐI ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(8) HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(country_code#432, institution_type#416, n_authorships#417L, n_authors#418L, 42), 1000000007))], output=[out_rows#419L, checksum#420L])
+   +- ShuffleQueryStage 4
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1156]
+         +- *(7) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(country_code#432, institution_type#416, n_authorships#417L, n_authors#418L, 42), 1000000007))], output=[count#463L, sum#464L])
+            +- *(7) HashAggregate(keys=[country_code#432, type#433], functions=[count(1), count(distinct author_id#423L)], output=[country_code#432, institution_type#416, n_authorships#417L, n_authors#418L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 3
+                     +- Exchange hashpartitioning(country_code#432, type#433, 200), ENSURE_REQUIREMENTS, [plan_id=1120]
+                        +- *(6) HashAggregate(keys=[country_code#432, type#433], functions=[merge_count(1), partial_count(distinct author_id#423L)], output=[country_code#432, type#433, count#466L, count#469L])
+                           +- *(6) HashAggregate(keys=[country_code#432, type#433, author_id#423L], functions=[merge_count(1)], output=[country_code#432, type#433, author_id#423L, count#466L])
+                              +- AQEShuffleRead coalesced
+                                 +- ShuffleQueryStage 2
+                                    +- Exchange hashpartitioning(country_code#432, type#433, author_id#423L, 200), ENSURE_REQUIREMENTS, [plan_id=1063]
+                                       +- *(5) HashAggregate(keys=[country_code#432, type#433, author_id#423L], functions=[partial_count(1)], output=[country_code#432, type#433, author_id#423L, count#466L])
+                                          +- *(5) Project [author_id#423L, country_code#432, type#433]
+                                             +- *(5) SortMergeJoin(skew=true) [first_institution_id#427L], [institution_id#429L], LeftOuter
+                                                :- *(3) Sort [first_institution_id#427L ASC NULLS FIRST], false, 0
+                                                :  +- AQEShuffleRead coalesced and skewed
+                                                :     +- ShuffleQueryStage 0
+                                                :        +- Exchange hashpartitioning(first_institution_id#427L, 200), ENSURE_REQUIREMENTS, [plan_id=851]
+                                                :           +- *(1) ColumnarToRow
+                                                :              +- BatchScan lake.silver.work_authorships[author_id#423L, first_institution_id#427L] lake.silver.work_authorships (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                +- *(4) Sort [institution_id#429L ASC NULLS FIRST], false, 0
+                                                   +- AQEShuffleRead coalesced
+                                                      +- ShuffleQueryStage 1
+                                                         +- Exchange hashpartitioning(institution_id#429L, 200), ENSURE_REQUIREMENTS, [plan_id=865]
+                                                            +- *(2) Filter isnotnull(institution_id#429L)
+                                                               +- *(2) ColumnarToRow
+                                                                  +- BatchScan lake.silver.institutions[institution_id#429L, country_code#432, type#433] lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(pmod(xxhash64(country_code#432, institution_type#416, n_authorships#417L, n_authors#418L, 42), 1000000007))], output=[out_rows#419L, checksum#420L])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=815]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(pmod(xxhash64(country_code#432, institution_type#416, n_authorships#417L, n_authors#418L, 42), 1000000007))], output=[count#463L, sum#464L])
+         +- HashAggregate(keys=[country_code#432, type#433], functions=[count(1), count(distinct author_id#423L)], output=[country_code#432, institution_type#416, n_authorships#417L, n_authors#418L])
+            +- Exchange hashpartitioning(country_code#432, type#433, 200), ENSURE_REQUIREMENTS, [plan_id=811]
+               +- HashAggregate(keys=[country_code#432, type#433], functions=[merge_count(1), partial_count(distinct author_id#423L)], output=[country_code#432, type#433, count#466L, count#469L])
+                  +- HashAggregate(keys=[country_code#432, type#433, author_id#423L], functions=[merge_count(1)], output=[country_code#432, type#433, author_id#423L, count#466L])
+                     +- Exchange hashpartitioning(country_code#432, type#433, author_id#423L, 200), ENSURE_REQUIREMENTS, [plan_id=807]
+                        +- HashAggregate(keys=[country_code#432, type#433, author_id#423L], functions=[partial_count(1)], output=[country_code#432, type#433, author_id#423L, count#466L])
+                           +- Project [author_id#423L, country_code#432, type#433]
+                              +- SortMergeJoin [first_institution_id#427L], [institution_id#429L], LeftOuter
+                                 :- Sort [first_institution_id#427L ASC NULLS FIRST], false, 0
+                                 :  +- Exchange hashpartitioning(first_institution_id#427L, 200), ENSURE_REQUIREMENTS, [plan_id=799]
+                                 :     +- BatchScan lake.silver.work_authorships[author_id#423L, first_institution_id#427L] lake.silver.work_authorships (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                 +- Sort [institution_id#429L ASC NULLS FIRST], false, 0
+                                    +- Exchange hashpartitioning(institution_id#429L, 200), ENSURE_REQUIREMENTS, [plan_id=800]
+                                       +- Filter isnotnull(institution_id#429L)
+                                          +- BatchScan lake.silver.institutions[institution_id#429L, country_code#432, type#433] lake.silver.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+
