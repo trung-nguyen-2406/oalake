@@ -1,0 +1,139 @@
+ exp |       grp       | distinct_checksums |  ok  
+-----+-----------------+--------------------+------
+ e1  | a               |                  1 | true 
+ e1  | b               |                  1 | true 
+ e2  | tier_le_1       |                  1 | true 
+ e2  | tier_le_2       |                  1 | true 
+ e2  | tier_le_3       |                  1 | true 
+ e3  | all             |                  1 | true 
+ e4  | all             |                  1 | true 
+ e5  | p1a_filter_scan |                  1 | true 
+ e5  | p1b_filter_join |                  1 | true 
+ e5  | p1c_full_scan   |                  1 | true 
+ e5  | p2_join         |                  1 | true 
+ e6  | all             |                  1 | true 
+(12 rows)
+ distinct_checksums |  ok  
+--------------------+------
+                  1 | true 
+(1 row)
+    variant     |      join_ops       | n_exchange | runs | median_s | min_s | max_s | shuffle_write_mb | shuffle_read_mb | spill_disk_mb | peak_heap_mb 
+----------------+---------------------+------------+------+----------+-------+-------+------------------+-----------------+---------------+--------------
+ a_broadcast    | BroadcastHashJoinx1 |          2 |    3 |     16.0 |  14.7 |  46.9 |            247.0 |           247.0 |           0.0 |       5977.0 
+ a_default_aqe  | BroadcastHashJoinx1 |          2 |    3 |     12.7 |  12.6 |  20.3 |            241.0 |           241.0 |           0.0 |       6874.0 
+ a_shufflehash  | ShuffledHashJoinx1  |          4 |    3 |     18.6 |  17.4 |  28.2 |            366.0 |           366.0 |           0.0 |       6945.0 
+ a_sortmerge    | SortMergeJoinx1     |          4 |    3 |     28.8 |  22.5 |  47.2 |            342.0 |           342.0 |           0.0 |       6016.0 
+ b_default_aqe  | SortMergeJoinx1     |          3 |    3 |     12.6 |  12.5 |  13.5 |            431.0 |           431.0 |           0.0 |       7580.0 
+ b_shufflehash  | ShuffledHashJoinx1  |          3 |    3 |     13.2 |  12.8 |  17.9 |            465.0 |           465.0 |           0.0 |       6770.0 
+ b_sortmerge    | SortMergeJoinx1     |          3 |    3 |     14.9 |  14.1 |  26.2 |            466.0 |           466.0 |           0.0 |       6954.0 
+ b_spj_bucketed | SortMergeJoinx1     |          1 |    3 |      8.0 |   7.8 |  12.3 |            116.0 |           116.0 |           0.0 |       3823.0 
+(8 rows)
+  variant  | median_s | min_s | max_s | input_records | input_mb | shuffle_write_mb | spill_disk_mb | data_ratio | time_ratio | records_per_s 
+-----------+----------+-------+-------+---------------+----------+------------------+---------------+------------+------------+---------------
+ tier_le_1 |     12.4 |  11.6 |  28.1 |   3.0862098E7 |    130.0 |            254.0 |           0.0 |        1.0 |        1.0 |     2480050.0 
+ tier_le_2 |     20.3 |  19.9 |  29.7 |   5.8693119E7 |    254.0 |            486.0 |           0.0 |        1.9 |       1.63 |     2890302.0 
+ tier_le_3 |     33.8 |  33.0 |  35.6 |   8.8075148E7 |    381.0 |            728.0 |           0.0 |       2.85 |       2.71 |     2609470.0 
+(3 rows)
+ executors | task_slots | median_s | min_s | max_s | speedup | efficiency | records_per_s | core_utilization | shuffle_read_mb | spill_disk_mb 
+-----------+------------+----------+-------+-------+---------+------------+---------------+------------------+-----------------+---------------
+         1 |          2 |     74.1 |  73.7 |  83.2 |     1.0 |        1.0 |     1189231.0 |             1.02 |           728.0 |           0.0 
+         2 |          4 |     43.8 |  42.2 |  53.2 |    1.69 |       0.85 |     2009839.0 |             0.99 |           728.0 |           0.0 
+         4 |          8 |     39.3 |  34.1 |  61.0 |    1.89 |       0.47 |     2243019.0 |             0.95 |           728.0 |           0.0 
+(3 rows)
+       variant       |      join_ops       | median_s | task_p50_s | task_p95_s | task_max_s | task_max_over_p50 | task_read_p50_mb | task_read_max_mb | shuffle_write_mb | spill_disk_mb | input_records | n_tasks 
+---------------------+---------------------+----------+------------+------------+------------+-------------------+------------------+------------------+------------------+---------------+---------------+---------
+ v0_smj_no_aqe       | SortMergeJoinx1     |     48.9 |        0.3 |        1.0 |       29.1 |              90.4 |              0.9 |            124.5 |            540.0 |           0.0 |   5.5657154E7 |   634.0 
+ v1_aqe_skew_off     | SortMergeJoinx1     |     34.7 |        9.9 |       25.3 |       25.3 |               2.6 |             39.7 |            124.5 |            523.0 |           0.0 |   5.5657154E7 |    51.0 
+ v2_aqe_skew_on      | SortMergeJoinx1     |     26.3 |       10.3 |       15.4 |       15.4 |               1.5 |             40.0 |             66.6 |            532.0 |           0.0 |   5.5657154E7 |    52.0 
+ v3_salt_null_keys   | SortMergeJoinx1     |     29.7 |        0.5 |        0.8 |        5.5 |              11.4 |              2.0 |              6.7 |            672.0 |           0.0 |   5.5657154E7 |   634.0 
+ v4_split_null_union | SortMergeJoinx1     |     25.7 |        0.2 |        0.4 |        0.6 |               2.4 |              1.2 |              1.2 |            443.0 |           0.0 |  1.11170853E8 |   665.0 
+ v5_broadcast        | BroadcastHashJoinx1 |     19.2 |        0.2 |        0.4 |        0.6 |               2.5 |              1.9 |              1.9 |            390.0 |           0.0 |   5.5657154E7 |   434.0 
+(6 rows)
+            variant             | median_s | input_records | input_mb | n_tasks | shuffle_write_mb |    join_ops     | n_exchange 
+--------------------------------+----------+---------------+----------+---------+------------------+-----------------+------------
+ p1a_filter_scan__works_by_year |      0.5 |     1826914.0 |      1.0 |     5.0 |              0.0 |                 |          1 
+ p1a_filter_scan__works_flat    |      1.8 |   1.9032674E7 |     23.0 |    26.0 |              0.0 |                 |          1 
+ p1b_filter_join__works_by_year |      6.2 |   1.9834811E7 |     96.0 |    21.0 |            193.0 | SortMergeJoinx1 |          3 
+ p1b_filter_join__works_flat    |      7.6 |   3.7040571E7 |    168.0 |    42.0 |            194.0 | SortMergeJoinx1 |          3 
+ p1c_full_scan__works_by_year   |      4.7 |   1.9032674E7 |     13.0 |    69.0 |              0.0 |                 |          1 
+ p1c_full_scan__works_flat      |      1.7 |   1.9032674E7 |     12.0 |    26.0 |              0.0 |                 |          1 
+ p2_join__bucket_spj            |      8.8 |   3.2170219E7 |    182.0 |   233.0 |            116.0 | SortMergeJoinx1 |          1 
+ p2_join__flat_smj              |     17.5 |   3.2170219E7 |    172.0 |   415.0 |            466.0 | SortMergeJoinx1 |          3 
+(8 rows)
+    layout     |            partition_spec            |  n_rows  | n_files | n_partitions |  size_mb   |    avg_file_mb     |   build_seconds    
+---------------+--------------------------------------+----------+---------+--------------+------------+--------------------+--------------------
+ wi_bkt        | PARTITIONED BY (bucket(32, work_id)) | 14162322 |      32 |           32 |  89.947344 |          2.8108545 |  8.290087223052979 
+ wi_flat       | (none)                               | 14162322 |       7 |            1 |  86.427743 |  12.34682042857143 |   5.20852518081665 
+ works_by_year | PARTITIONED BY (publication_year)    | 19032674 |     227 |          227 |  310.57999 | 1.3681937885462556 |  57.49262022972107 
+ works_flat    | (none)                               | 19032674 |      25 |            1 | 347.591341 |        13.90365364 |  44.40511512756348 
+ wt_bkt        | PARTITIONED BY (bucket(32, work_id)) | 18007897 |      32 |           32 | 101.255144 |         3.16422325 | 11.676546335220337 
+ wt_flat       | (none)                               | 18007897 |      21 |            1 |  94.096829 |  4.480801380952381 |  7.953060865402222 
+(6 rows)
+   variant   | rep | wall_s | n_tasks | failed_tasks | retried_stages | shuffle_write_mb | out_rows |    checksum    |                 app_id                 |          ts          
+-------------+-----+--------+---------+--------------+----------------+------------------+----------+----------------+----------------------------------------+----------------------
+ clean       |   1 |   53.2 |      76 |            0 |              0 |            728.0 |    81630 | 40770652822800 | spark-b89002f3f67a4dbf9b7b842cf332ce7a | 2026-11-30T04:12:49Z 
+ clean       |   2 |   39.7 |      76 |            0 |              0 |            728.0 |    81630 | 40770652822800 | spark-b89002f3f67a4dbf9b7b842cf332ce7a | 2026-11-30T04:13:38Z 
+ fault_early |   1 |  101.0 |      88 |            4 |              4 |            906.0 |    81630 | 40770652822800 | spark-e06e8271b1644d9885b9a291dbdc08af | 2026-11-30T04:33:20Z 
+ fault_late  |   1 |   68.2 |      93 |            3 |              4 |            944.0 |    81630 | 40770652822800 | spark-629671a0cfab41a2a15ceaff0928faa0 | 2026-11-30T04:43:04Z 
+(4 rows)
+       table_name        |       key_name       |  n_rows   | n_distinct | null_share | top1_share | top10_share | max_over_median 
+-------------------------+----------------------+-----------+------------+------------+------------+-------------+-----------------
+ work_countries          | country_code         |   9125933 |        227 |        0.0 |     0.2179 |      0.7119 |           418.0 
+ work_authorships        | first_institution_id |  55513699 |      84917 |     0.4716 |     0.4716 |       0.604 |           245.7 
+ works                   | publication_year     |  19741164 |        227 |     0.0359 |     0.0822 |      0.4414 |           132.1 
+ work_authorships        | author_id            |  55513699 |   15327489 |     0.2362 |     0.2362 |      0.2609 |            66.3 
+ authorship_institutions | institution_id       |  36676074 |      90087 |        0.0 |     0.1582 |      0.2071 |            44.3 
+ works                   | source_id            |  19741164 |     194024 |     0.1125 |     0.1125 |      0.3012 |            37.7 
+ work_topics             | topic_id             |  54023691 |       4429 |        0.0 |     0.0312 |      0.1131 |             7.8 
+ work_references         | cited_work_id        | 145736406 |   45035772 |        0.0 |     0.0016 |      0.0043 |             1.3 
+(8 rows)
+ k_bucket | n_works  | max_k |  pairs  
+----------+----------+-------+---------
+ 0-1      | 16923058 |     1 |       0 
+ 2-5      |  2574058 |     5 | 6848461 
+ 6-20     |   234776 |    20 | 7704192 
+ 21-100   |     8898 |   100 | 5654183 
+ 101-500  |      370 |   478 | 5709142 
+ 500+     |        4 |  1216 | 1348836 
+(6 rows)
+              tbl               | files |  n_rows   |  gb  
+--------------------------------+-------+-----------+------
+ silver.institutions            |     6 |    143455 |  0.0 
+ silver.work_countries          |    21 |   9125933 | 0.05 
+ silver.topics                  |     1 |      4516 |  0.0 
+ silver.sources                 |     6 |    268629 | 0.01 
+ silver.work_topics             |    62 |  54023691 |  0.3 
+ silver.authorship_institutions |    62 |  36676074 | 0.25 
+ silver.work_authorships        |    62 |  55513699 | 0.39 
+ silver.work_institutions       |    21 |  14162322 | 0.09 
+ bronze.works                   |    70 |  19927900 | 1.44 
+ silver.work_references         |    62 | 145736406 | 0.66 
+ silver.works                   |    62 |  19741164 | 0.35 
+(11 rows)
+ tier | n_works 
+------+---------
+    1 | 7170086 
+    2 | 6017867 
+    3 | 6553211 
+(3 rows)
+  edges  | total_weight | max_edge_weight 
+---------+--------------+-----------------
+ 5133625 |     17892099 |           22856 
+(1 row)
+ nodes | median_degree | p99_degree | max_degree | avg_share_foreign_partners 
+-------+---------------+------------+------------+----------------------------
+ 81551 |            18 |       1900 |      15266 |                    0.36800 
+(1 row)
+               institution_name               | country_code | degree | strength | share_foreign_partners 
+----------------------------------------------+--------------+--------+----------+------------------------
+ Centre National de la Recherche Scientifique | FR           |  15266 |   341780 |                0.71300 
+ Harvard University                           | US           |  13397 |   178131 |                0.67700 
+ University of Oxford                         | GB           |  10603 |    84043 |                0.84800 
+ University College London                    | GB           |  10445 |    86702 |                0.83700 
+ University of Toronto                        | CA           |   9887 |    90987 |                0.87400 
+ Inserm                                       | FR           |   9858 |   171862 |                0.72300 
+ Chinese Academy of Sciences                  | CN           |   9655 |   218065 |                0.64700 
+ Stanford University                          | US           |   9630 |    84071 |                0.64900 
+ Johns Hopkins University                     | US           |   9545 |    92449 |                0.64100 
+ Imperial College London                      | GB           |   9413 |    67968 |                0.84500 
+(10 rows)
