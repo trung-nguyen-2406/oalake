@@ -1,0 +1,36 @@
+2026-11-30T04:41:34Z chờ mốc E6_FAULT_WINDOW_START trong log driver...
+2026-11-30T04:41:49Z thấy mốc, chờ 37s
+NAME                               READY   STATUS    RESTARTS   AGE     IP           NODE                          NOMINATED NODE   READINESS GATES
+bench-e6-19a822a22abcdd6f-exec-1   1/1     Running   0          6m35s   10.12.2.9    gke-lake-work-4566e659-fzp6   <none>           <none>
+bench-e6-19a822a22abcdd6f-exec-2   1/1     Running   0          6m35s   10.12.1.9    gke-lake-work-4566e659-w1m5   <none>           <none>
+bench-e6-19a822a22abcdd6f-exec-3   1/1     Running   0          6m34s   10.12.2.10   gke-lake-work-4566e659-fzp6   <none>           <none>
+bench-e6-19a822a22abcdd6f-exec-4   0/1     Pending   0          6m34s   <none>       <none>                        <none>           <none>
+2026-11-30T04:42:28Z KILL bench-e6-19a822a22abcdd6f-exec-1
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "bench-e6-19a822a22abcdd6f-exec-1" force deleted from lake namespace
+2026-11-30T04:42:30Z theo dõi executor thay thế trong 180s
+2026-11-30T04:42:31Z NAME                               READY   STATUS              RESTARTS   AGE
+2026-11-30T04:42:31Z bench-e6-19a822a22abcdd6f-exec-2   1/1     Running             0          6m39s
+2026-11-30T04:42:31Z bench-e6-19a822a22abcdd6f-exec-3   1/1     Running             0          6m38s
+2026-11-30T04:42:31Z bench-e6-19a822a22abcdd6f-exec-4   0/1     ContainerCreating   0          6m38s
+2026-11-30T04:42:31Z bench-e6-19a822a22abcdd6f-exec-4   1/1     Running             0          6m38s
+2026-11-30T04:42:53Z bench-e6-19a822a22abcdd6f-exec-5   0/1     Pending             0          0s
+2026-11-30T04:42:53Z bench-e6-19a822a22abcdd6f-exec-5   0/1     Pending             0          0s
+2026-11-30T04:42:53Z bench-e6-19a822a22abcdd6f-exec-5   0/1     Pending             0          0s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-5   0/1     Terminating         0          16s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-2   1/1     Terminating         0          7m17s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-3   1/1     Terminating         0          7m16s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-4   1/1     Terminating         0          7m16s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-5   0/1     Terminating         0          16s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-3   1/1     Terminating         0          7m16s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-2   1/1     Terminating         0          7m17s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-4   1/1     Terminating         0          7m16s
+2026-11-30T04:43:09Z bench-e6-19a822a22abcdd6f-exec-4   0/1     Completed           0          7m16s
+2026-11-30T04:43:10Z bench-e6-19a822a22abcdd6f-exec-4   0/1     Completed           0          7m16s
+2026-11-30T04:43:10Z bench-e6-19a822a22abcdd6f-exec-4   0/1     Completed           0          7m16s
+2026-11-30T04:43:10Z bench-e6-19a822a22abcdd6f-exec-3   0/1     Completed           0          7m17s
+2026-11-30T04:43:10Z bench-e6-19a822a22abcdd6f-exec-2   0/1     Completed           0          7m18s
+2026-11-30T04:43:11Z bench-e6-19a822a22abcdd6f-exec-3   0/1     Completed           0          7m17s
+2026-11-30T04:43:11Z bench-e6-19a822a22abcdd6f-exec-3   0/1     Completed           0          7m17s
+2026-11-30T04:43:11Z bench-e6-19a822a22abcdd6f-exec-2   0/1     Completed           0          7m19s
+2026-11-30T04:43:11Z bench-e6-19a822a22abcdd6f-exec-2   0/1     Completed           0          7m19s

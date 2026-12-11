@@ -1,5 +1,5 @@
 *.json.key
 lake-key.json
-logs/
+/logs/
 __pycache__/
 .rendered/
