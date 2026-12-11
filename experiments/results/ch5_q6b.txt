@@ -1,0 +1,8 @@
+ country_a | country_b |   n   
+-----------+-----------+-------
+ CN        | US        | 15505 
+ GB        | US        | 12066 
+ DE        | US        |  9285 
+ CA        | US        |  9063 
+ DE        | GB        |  6110 
+(5 rows)

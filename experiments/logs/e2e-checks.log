@@ -1,0 +1,77 @@
+       Schema       
+--------------------
+ bronze             
+ gold               
+ information_schema 
+ layouts            
+ meta               
+ silver             
+ system             
+(7 rows)
+ gold_n | silver_n |  ok  
+--------+----------+------
+  19889 |    19889 | true 
+(1 row)
+ gold_n | silver_n |  ok  
+--------+----------+------
+ 416467 |   416467 | true 
+(1 row)
+ edge_weight | expected_pairs |  ok  
+-------------+----------------+------
+      490903 |         490903 | true 
+(1 row)
+ bad_edges |  ok  
+-----------+------
+         0 | true 
+(1 row)
+ dup_pairs |  ok  
+-----------+------
+         0 | true 
+(1 row)
+ dup_ids |  ok  
+---------+------
+       0 | true 
+(1 row)
+ year | by_join | by_record_field 
+------+---------+-----------------
+ 2005 | 0.11930 |             0.1 
+ 2015 | 0.15980 |             0.2 
+ 2023 | 0.17660 |             0.2 
+(3 rows)
+           table_name           |                 check                 |  value  |   pct   |                     note                     
+--------------------------------+---------------------------------------+---------+---------+----------------------------------------------
+ bronze.works                   | duplicate_work_ids                    |       0 |     0.0 | không có trùng                               
+ bronze.works                   | rejected_malformed_json               |       0 |     0.0 | loại                                         
+ bronze.works                   | rejected_null_id                      |       0 |     0.0 | loại                                         
+ bronze.works                   | rejected_paratext                     |     909 |  0.1316 | loại: bìa, mục lục...                        
+ bronze.works                   | rows                                  |  690628 |    NULL |                                              
+ silver.authorship_institutions | rows                                  | 1774484 |    NULL | files=2 size_mb=13                           
+ silver.institutions            | null_country_code                     |    6362 |  4.4348 |                                              
+ silver.institutions            | rows                                  |  143455 |    NULL |                                              
+ silver.sources                 | rows                                  |  268629 |    NULL |                                              
+ silver.topics                  | rows                                  |    4516 |    NULL |                                              
+ silver.work_authorships        | authorship_without_institution        |  766480 | 34.1495 | khoá NULL -> nguồn skew ở E4                 
+ silver.work_authorships        | rows                                  | 2244483 |    NULL | files=2 size_mb=17                           
+ silver.work_countries          | rows                                  |  482946 |    NULL | files=4 size_mb=3                            
+ silver.work_institutions       | fk_institution_id_not_in_institutions |       0 |     0.0 |                                              
+ silver.work_institutions       | rows                                  |  703305 |    NULL | files=4 size_mb=5                            
+ silver.work_references         | citation_target_in_subset             |   17629 |  0.2962 | phần còn lại là dangling (đích ngoài subset) 
+ silver.work_references         | rows                                  | 5952427 |    NULL | files=2 size_mb=28                           
+ silver.work_topics             | fk_topic_id_not_in_topics             |       0 |     0.0 |                                              
+ silver.work_topics             | rows                                  | 2029851 |    NULL | files=2 size_mb=11                           
+ silver.works                   | fk_source_id_not_in_sources           |       0 |     0.0 |                                              
+ silver.works                   | institutions_gt_100                   |       0 |     0.0 |                                              
+ silver.works                   | no_authorship                         |    1033 |  0.1498 |                                              
+ silver.works                   | no_country                            |  263947 | 38.2688 |                                              
+ silver.works                   | no_institution                        |  263133 | 38.1508 |                                              
+ silver.works                   | no_reference                          |  448167 | 64.9782 |                                              
+ silver.works                   | null_cited_by_count                   |       0 |     0.0 |                                              
+ silver.works                   | null_is_oa                            |       0 |     0.0 |                                              
+ silver.works                   | null_primary_topic                    |   13102 |  1.8996 |                                              
+ silver.works                   | null_publication_year                 |    1751 |  0.2539 |                                              
+ silver.works                   | null_source_id                        |   71226 | 10.3268 |                                              
+ silver.works                   | null_type                             |       0 |     0.0 |                                              
+ silver.works                   | rows                                  |  689719 |    NULL |                                              
+ silver.works                   | size_mb                               |      14 |    NULL | files=2                                      
+ silver.works                   | year_outside_2000_2025                |  271501 |  39.364 |                                              
+(34 rows)

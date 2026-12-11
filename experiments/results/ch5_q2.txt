@@ -1,0 +1,9 @@
+ topic_id |               topic_name                |      field_name       | n_prev | n_recent | growth_ratio 
+----------+-----------------------------------------+-----------------------+--------+----------+--------------
+    10346 | Magnetic confinement fusion research    | Physics and Astronomy |    973 |   303143 |       179.12 
+    13636 | Pentecostalism and Christianity Studies | Arts and Humanities   |    301 |     4425 |         13.2 
+    12307 | Ancient Near East History               | Arts and Humanities   |    464 |     6450 |        12.54 
+    11367 | Particle accelerators and beam dynamics | Engineering           |    910 |    18229 |        11.73 
+    11297 | Ferroptosis and cancer prognosis        | Medicine              |     57 |      738 |        10.95 
+    14414 | Artificial Intelligence in Education    | Computer Science      |     97 |     1120 |         8.55 
+(6 rows)

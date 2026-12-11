@@ -1,0 +1,8 @@
+              topic_name              |                  field_name                  | n_prev | n_recent | growth_ratio |       top_source       | pct  
+--------------------------------------+----------------------------------------------+--------+----------+--------------+------------------------+------
+ Ferroptosis and cancer prognosis     | Medicine                                     |     57 |      738 |        10.95 | Figshare               | 13.6 
+ Artificial Intelligence in Education | Computer Science                             |     97 |     1120 |         8.55 | NULL                   | 10.4 
+ Yeasts and Rust Fungi Studies        | Biochemistry, Genetics and Molecular Biology |    185 |     1167 |         6.17 | Entrepôt pour orphelin | 48.6 
+ Long-Term Effects of COVID-19        | Medicine                                     |    161 |     1289 |          5.5 | NULL                   |  7.1 
+ COVID-19 diagnosis using AI          | Medicine                                     |    127 |      636 |         4.54 | NULL                   |  6.6 
+(5 rows)

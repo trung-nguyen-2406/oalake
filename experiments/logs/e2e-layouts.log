@@ -1,0 +1,73 @@
+synced spark/jobs -> configmap/spark-jobs
+sparkapplication.sparkoperator.k8s.io/layouts created
+>> chờ driver pod layouts-driver ...
+26/11/23 18:36:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/23 18:36:37 INFO SparkContext: Running Spark version 3.5.7
+26/11/23 18:36:37 INFO SparkContext: OS info Linux, 6.12.110+, amd64
+26/11/23 18:36:37 INFO SparkContext: Java version 17.0.16
+26/11/23 18:36:37 INFO ResourceUtils: ==============================================================
+26/11/23 18:36:37 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/23 18:36:37 INFO ResourceUtils: ==============================================================
+26/11/23 18:36:37 INFO SparkContext: Submitted application: build_layouts
+26/11/23 18:36:37 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1500, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 9216, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/23 18:36:37 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/23 18:36:37 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/23 18:36:37 INFO SecurityManager: Changing view acls to: spark
+26/11/23 18:36:37 INFO SecurityManager: Changing modify acls to: spark
+26/11/23 18:36:37 INFO SecurityManager: Changing view acls groups to: 
+26/11/23 18:36:37 INFO SecurityManager: Changing modify acls groups to: 
+26/11/23 18:36:37 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/11/23 18:36:37 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/11/23 18:36:37 INFO SparkEnv: Registering MapOutputTracker
+26/11/23 18:36:37 INFO SparkEnv: Registering BlockManagerMaster
+26/11/23 18:36:37 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/23 18:36:37 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/23 18:36:37 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/23 18:36:37 INFO DiskBlockManager: Created local directory at /var/data/spark-867f952b-51e5-49f7-b843-5c864451c8f3/blockmgr-f21595b2-9cf8-4525-8121-0e546df01fba
+26/11/23 18:36:37 INFO MemoryStore: MemoryStore started with capacity 1663.2 MiB
+26/11/23 18:36:37 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/23 18:36:38 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/23 18:36:38 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/23 18:36:38 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/11/23 18:36:40 INFO ExecutorPodsAllocator: Going to request 2 executors from Kubernetes for ResourceProfile Id: 0, target: 2, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/11/23 18:36:40 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/11/23 18:36:40 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/23 18:36:40 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/23 18:36:40 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/11/23 18:36:40 INFO NettyBlockTransferService: Server created on layouts-62f23fa209b1fbfa-driver-svc.lake.svc 10.12.0.33:7079
+26/11/23 18:36:40 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/23 18:36:40 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, layouts-62f23fa209b1fbfa-driver-svc.lake.svc, 7079, None)
+26/11/23 18:36:40 INFO BlockManagerMasterEndpoint: Registering block manager layouts-62f23fa209b1fbfa-driver-svc.lake.svc:7079 with 1663.2 MiB RAM, BlockManagerId(driver, layouts-62f23fa209b1fbfa-driver-svc.lake.svc, 7079, None)
+26/11/23 18:36:40 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, layouts-62f23fa209b1fbfa-driver-svc.lake.svc, 7079, None)
+26/11/23 18:36:40 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, layouts-62f23fa209b1fbfa-driver-svc.lake.svc, 7079, None)
+26/11/23 18:36:42 INFO GhfsStorageStatistics: Detected potential high latency for operation op_get_file_status. latencyMs=619; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/23 18:36:42 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/11/23 18:36:42 INFO GhfsStorageStatistics: Detected potential high latency for operation op_mkdirs. latencyMs=181; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/23 18:36:42 INFO SingleEventLogFileWriter: Logging events to gs://oalake-1742-lake/spark-events/spark-03aa0a611995460b96fd1ee5f238a238.inprogress
+26/11/23 18:36:44 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.1.20:55074
+26/11/23 18:36:45 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.2.19:33666
+26/11/23 18:36:45 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.20:55088) with ID 1,  ResourceProfileId 0
+26/11/23 18:36:45 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.1.20:44549 with 5.2 GiB RAM, BlockManagerId(1, 10.12.1.20, 44549, None)
+26/11/23 18:36:45 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.19:33670) with ID 2,  ResourceProfileId 0
+26/11/23 18:36:45 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/11/23 18:36:45 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.2.19:39519 with 5.2 GiB RAM, BlockManagerId(2, 10.12.2.19, 39519, None)
+LAYOUT works_flat     rows=687,968 files=1 partitions=1 size=14 MB build=17s
+LAYOUT works_by_year  rows=687,968 files=223 partitions=223 size=14 MB build=37s
+LAYOUT wt_flat        rows=676,617 files=1 partitions=1 size=4 MB build=3s
+LAYOUT wi_flat        rows=703,305 files=1 partitions=1 size=4 MB build=3s
+LAYOUT wt_bkt         rows=676,617 files=32 partitions=32 size=4 MB build=7s
+LAYOUT wi_bkt         rows=703,305 files=32 partitions=32 size=5 MB build=6s
++-------------+------------------------------------+------+-------+------------+---------+-------------------+------------------+
+|layout       |partition_spec                      |n_rows|n_files|n_partitions|size_mb  |avg_file_mb        |build_seconds     |
++-------------+------------------------------------+------+-------+------------+---------+-------------------+------------------+
+|works_flat   |(none)                              |687968|1      |1           |14.056959|14.056959          |16.616018056869507|
+|works_by_year|PARTITIONED BY (publication_year)   |687968|223    |223         |14.451388|0.06480443049327354|37.304882287979126|
+|wt_flat      |(none)                              |676617|1      |1           |3.633784 |3.633784           |2.884164571762085 |
+|wi_flat      |(none)                              |703305|1      |1           |4.37233  |4.37233            |2.526414394378662 |
+|wt_bkt       |PARTITIONED BY (bucket(32, work_id))|676617|32     |32          |3.991921 |0.12474753125      |7.249241352081299 |
+|wi_bkt       |PARTITIONED BY (bucket(32, work_id))|703305|32     |32          |5.221684 |0.163177625        |6.336042165756226 |
++-------------+------------------------------------+------+-------+------------+---------+-------------------+------------------+
+
+LAYOUTS OK
+26/11/23 18:38:17 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
+>> layouts: COMPLETED  (log: logs/layouts-20261123-183639.log)

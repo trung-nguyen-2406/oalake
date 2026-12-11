@@ -1,0 +1,7 @@
+synced spark/jobs -> configmap/spark-jobs
+job.batch/oa-download created
+pod/oa-download-fcnqs condition met
+/usr/local/lib/python3.10/dist-packages/google/api_core/_python_version_support.py:212: FutureWarning: You are using a non-supported Python version (3.10.12). Google will not post any further updates to google.api_core supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.11, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+VERIFY files_expected=227 present=227 missing=0 extra=0 size_mismatch=0
+job.batch/oa-download condition met

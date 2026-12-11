@@ -1,0 +1,69 @@
+synced spark/jobs -> configmap/spark-jobs
+sparkapplication.sparkoperator.k8s.io/smoke created
+>> chờ driver pod smoke-driver ...
+26/11/23 18:23:30 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/23 18:23:31 INFO SparkContext: Running Spark version 3.5.7
+26/11/23 18:23:31 INFO SparkContext: OS info Linux, 6.12.110+, amd64
+26/11/23 18:23:31 INFO SparkContext: Java version 17.0.16
+26/11/23 18:23:32 INFO ResourceUtils: ==============================================================
+26/11/23 18:23:32 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/23 18:23:32 INFO ResourceUtils: ==============================================================
+26/11/23 18:23:32 INFO SparkContext: Submitted application: smoke
+26/11/23 18:23:32 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1500, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 9216, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/23 18:23:32 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/23 18:23:32 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/23 18:23:32 INFO SecurityManager: Changing view acls to: spark
+26/11/23 18:23:32 INFO SecurityManager: Changing modify acls to: spark
+26/11/23 18:23:32 INFO SecurityManager: Changing view acls groups to: 
+26/11/23 18:23:32 INFO SecurityManager: Changing modify acls groups to: 
+26/11/23 18:23:32 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/11/23 18:23:32 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/11/23 18:23:32 INFO SparkEnv: Registering MapOutputTracker
+26/11/23 18:23:32 INFO SparkEnv: Registering BlockManagerMaster
+26/11/23 18:23:32 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/23 18:23:32 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/23 18:23:32 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/23 18:23:32 INFO DiskBlockManager: Created local directory at /var/data/spark-29d3f9a1-9259-4417-9d75-b282962f8fe6/blockmgr-027adc75-858c-4f49-824a-0d98003e1a49
+26/11/23 18:23:32 INFO MemoryStore: MemoryStore started with capacity 1663.2 MiB
+26/11/23 18:23:32 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/23 18:23:32 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/23 18:23:33 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/23 18:23:33 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/11/23 18:23:35 INFO ExecutorPodsAllocator: Going to request 2 executors from Kubernetes for ResourceProfile Id: 0, target: 2, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/11/23 18:23:35 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/11/23 18:23:35 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/23 18:23:35 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/23 18:23:35 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/11/23 18:23:35 INFO NettyBlockTransferService: Server created on smoke-1f6f45a209a5fca9-driver-svc.lake.svc 10.12.0.28:7079
+26/11/23 18:23:35 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/23 18:23:35 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, smoke-1f6f45a209a5fca9-driver-svc.lake.svc, 7079, None)
+26/11/23 18:23:35 INFO BlockManagerMasterEndpoint: Registering block manager smoke-1f6f45a209a5fca9-driver-svc.lake.svc:7079 with 1663.2 MiB RAM, BlockManagerId(driver, smoke-1f6f45a209a5fca9-driver-svc.lake.svc, 7079, None)
+26/11/23 18:23:35 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, smoke-1f6f45a209a5fca9-driver-svc.lake.svc, 7079, None)
+26/11/23 18:23:35 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, smoke-1f6f45a209a5fca9-driver-svc.lake.svc, 7079, None)
+26/11/23 18:23:37 INFO GhfsStorageStatistics: Detected potential high latency for operation op_get_file_status. latencyMs=563; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/23 18:23:37 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/11/23 18:23:37 INFO GhfsStorageStatistics: Detected potential high latency for operation op_mkdirs. latencyMs=174; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/23 18:23:37 INFO SingleEventLogFileWriter: Logging events to gs://oalake-1742-lake/spark-events/spark-5898dfce2bfc4fc18db26ad88cf2cc18.inprogress
+26/11/23 18:23:39 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.1.13:38858
+26/11/23 18:23:40 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.2.14:57072
+26/11/23 18:23:40 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.13:38866) with ID 1,  ResourceProfileId 0
+26/11/23 18:23:40 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.1.13:34415 with 5.2 GiB RAM, BlockManagerId(1, 10.12.1.13, 34415, None)
+26/11/23 18:23:40 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.14:57080) with ID 2,  ResourceProfileId 0
+26/11/23 18:23:40 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/11/23 18:23:40 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.2.14:36379 with 5.2 GiB RAM, BlockManagerId(2, 10.12.2.14, 36379, None)
+executors đã đăng ký: 2
+task chạy trên các executor: ['smoke-510011a209a62523-exec-1', 'smoke-510011a209a62523-exec-2']
+iceberg files/bytes/rows: (8, 2251909, 2000000)
++---------+
+|namespace|
++---------+
+|     meta|
+|   silver|
+|   bronze|
+|  layouts|
+|     gold|
++---------+
+
+SMOKE OK
+26/11/23 18:24:07 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
+>> smoke: COMPLETED  (log: logs/smoke-20261123-182332.log)

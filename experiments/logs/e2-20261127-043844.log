@@ -1,0 +1,75 @@
+26/11/27 04:38:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/27 04:38:41 INFO SparkContext: Running Spark version 3.5.7
+26/11/27 04:38:41 INFO SparkContext: OS info Linux, 6.12.110+, amd64
+26/11/27 04:38:41 INFO SparkContext: Java version 17.0.16
+26/11/27 04:38:41 INFO ResourceUtils: ==============================================================
+26/11/27 04:38:41 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/27 04:38:41 INFO ResourceUtils: ==============================================================
+26/11/27 04:38:41 INFO SparkContext: Submitted application: bench-e2
+26/11/27 04:38:41 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1500, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 9216, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/27 04:38:41 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/27 04:38:41 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/27 04:38:41 INFO SecurityManager: Changing view acls to: spark
+26/11/27 04:38:41 INFO SecurityManager: Changing modify acls to: spark
+26/11/27 04:38:41 INFO SecurityManager: Changing view acls groups to: 
+26/11/27 04:38:41 INFO SecurityManager: Changing modify acls groups to: 
+26/11/27 04:38:41 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/11/27 04:38:42 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/11/27 04:38:42 INFO SparkEnv: Registering MapOutputTracker
+26/11/27 04:38:42 INFO SparkEnv: Registering BlockManagerMaster
+26/11/27 04:38:42 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/27 04:38:42 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/27 04:38:42 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/27 04:38:42 INFO DiskBlockManager: Created local directory at /var/data/spark-e599c032-73bf-45d5-9253-f2c6d5255d63/blockmgr-e85bef50-3802-4ae3-ae11-fef9894374bc
+26/11/27 04:38:42 INFO MemoryStore: MemoryStore started with capacity 1663.2 MiB
+26/11/27 04:38:42 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/27 04:38:42 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/27 04:38:42 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/27 04:38:42 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/11/27 04:38:44 INFO ExecutorPodsAllocator: Going to request 4 executors from Kubernetes for ResourceProfile Id: 0, target: 4, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/11/27 04:38:44 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/11/27 04:38:44 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/27 04:38:45 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/11/27 04:38:45 INFO NettyBlockTransferService: Server created on e2-90760ea21b4c4837-driver-svc.lake.svc 10.12.0.29:7079
+26/11/27 04:38:45 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/27 04:38:45 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, e2-90760ea21b4c4837-driver-svc.lake.svc, 7079, None)
+26/11/27 04:38:45 INFO BlockManagerMasterEndpoint: Registering block manager e2-90760ea21b4c4837-driver-svc.lake.svc:7079 with 1663.2 MiB RAM, BlockManagerId(driver, e2-90760ea21b4c4837-driver-svc.lake.svc, 7079, None)
+26/11/27 04:38:45 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/27 04:38:45 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, e2-90760ea21b4c4837-driver-svc.lake.svc, 7079, None)
+26/11/27 04:38:45 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, e2-90760ea21b4c4837-driver-svc.lake.svc, 7079, None)
+26/11/27 04:38:45 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/27 04:38:45 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/27 04:38:47 INFO GhfsStorageStatistics: Detected potential high latency for operation op_get_file_status. latencyMs=509; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/27 04:38:47 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/11/27 04:38:47 INFO SingleEventLogFileWriter: Logging events to gs://oalake-1742-lake/spark-events/spark-17cb9781561945878ca2449683114c1d.inprogress
+26/11/27 04:38:51 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.2.20:41864
+26/11/27 04:38:51 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.2.21:59350
+26/11/27 04:38:52 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.20:41870) with ID 1,  ResourceProfileId 0
+26/11/27 04:38:52 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.2.20:42503 with 5.2 GiB RAM, BlockManagerId(1, 10.12.2.20, 42503, None)
+26/11/27 04:38:52 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.21:59352) with ID 3,  ResourceProfileId 0
+26/11/27 04:38:52 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.2.21:45977 with 5.2 GiB RAM, BlockManagerId(3, 10.12.2.21, 45977, None)
+26/11/27 04:38:54 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.1.18:59210
+26/11/27 04:38:54 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.1.19:53742
+26/11/27 04:38:55 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.18:59218) with ID 2,  ResourceProfileId 0
+26/11/27 04:38:55 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.1.18:45939 with 5.2 GiB RAM, BlockManagerId(2, 10.12.1.18, 45939, None)
+26/11/27 04:38:55 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.19:53756) with ID 4,  ResourceProfileId 0
+26/11/27 04:38:55 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/11/27 04:38:55 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.1.19:42725 with 5.2 GiB RAM, BlockManagerId(4, 10.12.1.19, 42725, None)
+26/11/27 04:38:59 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+executors=4 app=spark-17cb9781561945878ca2449683114c1d
+biến thể: ['tier_le_1', 'tier_le_2', 'tier_le_3']
+RESULT e2|tier_le_1|rep1                            wall=    28.1s rows=     65586 checksum=32948664568083 shuffleR=      254MB spill=      0MB task p50/max=11.573/17.066s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+RESULT e2|tier_le_2|rep1                            wall=    29.7s rows=     76390 checksum=38226051217824 shuffleR=      486MB spill=      0MB task p50/max=14.554/17.89s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+RESULT e2|tier_le_3|rep1                            wall=    35.6s rows=     81630 checksum=40770652822800 shuffleR=      728MB spill=      0MB task p50/max=12.329/13.222s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+RESULT e2|tier_le_1|rep2                            wall=    12.4s rows=     65586 checksum=32948664568083 shuffleR=      254MB spill=      0MB task p50/max=5.592/6.989s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+RESULT e2|tier_le_2|rep2                            wall=    20.3s rows=     76390 checksum=38226051217824 shuffleR=      486MB spill=      0MB task p50/max=11.074/12.218s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+RESULT e2|tier_le_3|rep2                            wall=    33.0s rows=     81630 checksum=40770652822800 shuffleR=      728MB spill=      0MB task p50/max=10.768/13.594s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+RESULT e2|tier_le_1|rep3                            wall=    11.6s rows=     65586 checksum=32948664568083 shuffleR=      254MB spill=      0MB task p50/max=5.651/6.409s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+RESULT e2|tier_le_2|rep3                            wall=    19.9s rows=     76390 checksum=38226051217824 shuffleR=      486MB spill=      0MB task p50/max=10.755/12.027s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+RESULT e2|tier_le_3|rep3                            wall=    33.8s rows=     81630 checksum=40770652822800 shuffleR=      728MB spill=      0MB task p50/max=11.233/12.65s joins=BroadcastHashJoinx2,SortMergeJoinx2 exch=4
+== SUMMARY (median theo biến thể) ==
+tier_le_1                          median=    12.4s min=    11.6s max=    28.1s n=3 checksum_stable=True out_rows=65586 checksum=32948664568083
+tier_le_2                          median=    20.3s min=    19.9s max=    29.7s n=3 checksum_stable=True out_rows=76390 checksum=38226051217824
+tier_le_3                          median=    33.8s min=    33.0s max=    35.6s n=3 checksum_stable=True out_rows=81630 checksum=40770652822800
+BENCH OK
+26/11/27 04:44:13 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.

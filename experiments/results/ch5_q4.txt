@@ -1,0 +1,13 @@
+ rk | country_code | n_country |               institution_name               | n_inst 
+----+--------------+-----------+----------------------------------------------+--------
+  1 | US           |    292122 | Pacific Northwest National Laboratory        |  22770 
+  2 | CN           |    203036 | University of Michigan                       |  20926 
+  3 | GB           |     73218 | Environmental Molecular Sciences Laboratory  |  20024 
+  4 | DE           |     72766 | Chinese Academy of Sciences                  |  16258 
+  5 | FR           |     64845 | Harvard University                           |  16008 
+  6 | IN           |     63091 | Centre National de la Recherche Scientifique |  15123 
+  7 | RU           |     46723 | University of Oxford                         |   9212 
+  8 | ID           |     43892 | Russian Academy of Sciences                  |   8484 
+  9 | CA           |     40709 | University of Cape Town                      |   7914 
+ 10 | JP           |     40612 | Université de Lorraine                       |   7822 
+(10 rows)

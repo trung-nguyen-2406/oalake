@@ -1,0 +1,13 @@
+                       display_name                       |  n  | pct 
+----------------------------------------------------------+-----+-----
+ NULL                                                     | 542 | 4.2 
+ Jurnal Review Pendidikan dan Pengajaran                  | 153 | 1.2 
+ Zenodo (CERN European Organization for Nuclear Research) | 127 | 1.0 
+ Cakrawala Jurnal Ekonomi Manajemen dan Bisnis            | 116 | 0.9 
+ MEDIA BINA ILMIAH                                        |  89 | 0.7 
+ Prosiding University Research Colloquium                 |  88 | 0.7 
+ Jurnal Cakrawala Ilmiah                                  |  72 | 0.6 
+ IOP Conference Series Earth and Environmental Science    |  68 | 0.5 
+ Journal of Innovation Research and Knowledge             |  62 | 0.5 
+ Rekaman : Riset Ekonomi Bidang Akuntansi dan Manajemen   |  56 | 0.4 
+(10 rows)

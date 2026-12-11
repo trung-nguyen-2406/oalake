@@ -1,0 +1,96 @@
+26/11/27 03:54:43 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/27 03:54:44 INFO SparkContext: Running Spark version 3.5.7
+26/11/27 03:54:44 INFO SparkContext: OS info Linux, 6.12.110+, amd64
+26/11/27 03:54:44 INFO SparkContext: Java version 17.0.16
+26/11/27 03:54:44 INFO ResourceUtils: ==============================================================
+26/11/27 03:54:44 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/27 03:54:44 INFO ResourceUtils: ==============================================================
+26/11/27 03:54:44 INFO SparkContext: Submitted application: bench-e5
+26/11/27 03:54:44 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1500, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 9216, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/27 03:54:44 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/27 03:54:44 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/27 03:54:44 INFO SecurityManager: Changing view acls to: spark
+26/11/27 03:54:44 INFO SecurityManager: Changing modify acls to: spark
+26/11/27 03:54:44 INFO SecurityManager: Changing view acls groups to: 
+26/11/27 03:54:44 INFO SecurityManager: Changing modify acls groups to: 
+26/11/27 03:54:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/11/27 03:54:45 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/11/27 03:54:45 INFO SparkEnv: Registering MapOutputTracker
+26/11/27 03:54:45 INFO SparkEnv: Registering BlockManagerMaster
+26/11/27 03:54:45 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/27 03:54:45 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/27 03:54:45 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/27 03:54:45 INFO DiskBlockManager: Created local directory at /var/data/spark-9b301076-1795-4e98-b9d9-5197da6df42a/blockmgr-fa674607-065d-42da-9ef4-a819b4d1d2ae
+26/11/27 03:54:45 INFO MemoryStore: MemoryStore started with capacity 1663.2 MiB
+26/11/27 03:54:45 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/27 03:54:45 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/27 03:54:45 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/27 03:54:45 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/11/27 03:54:47 INFO ExecutorPodsAllocator: Going to request 4 executors from Kubernetes for ResourceProfile Id: 0, target: 4, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/11/27 03:54:47 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/11/27 03:54:47 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/27 03:54:48 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/11/27 03:54:48 INFO NettyBlockTransferService: Server created on e5-007c35a21b240874-driver-svc.lake.svc 10.12.0.23:7079
+26/11/27 03:54:48 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/27 03:54:48 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, e5-007c35a21b240874-driver-svc.lake.svc, 7079, None)
+26/11/27 03:54:48 INFO BlockManagerMasterEndpoint: Registering block manager e5-007c35a21b240874-driver-svc.lake.svc:7079 with 1663.2 MiB RAM, BlockManagerId(driver, e5-007c35a21b240874-driver-svc.lake.svc, 7079, None)
+26/11/27 03:54:48 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, e5-007c35a21b240874-driver-svc.lake.svc, 7079, None)
+26/11/27 03:54:48 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, e5-007c35a21b240874-driver-svc.lake.svc, 7079, None)
+26/11/27 03:54:48 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/27 03:54:48 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/27 03:54:49 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/27 03:54:50 INFO GhfsStorageStatistics: Detected potential high latency for operation op_get_file_status. latencyMs=513; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/27 03:54:50 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/11/27 03:54:50 INFO GhfsStorageStatistics: Detected potential high latency for operation op_mkdirs. latencyMs=192; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/27 03:54:50 INFO SingleEventLogFileWriter: Logging events to gs://oalake-1742-lake/spark-events/spark-3fae18baecc1456485dbe9f1449f236d.inprogress
+26/11/27 03:54:57 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.2.13:45614
+26/11/27 03:54:57 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.2.12:44570
+26/11/27 03:54:57 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.1.11:41110
+26/11/27 03:54:57 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.1.12:56288
+26/11/27 03:54:57 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.12:44574) with ID 1,  ResourceProfileId 0
+26/11/27 03:54:57 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.13:45630) with ID 3,  ResourceProfileId 0
+26/11/27 03:54:58 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.2.12:38267 with 5.2 GiB RAM, BlockManagerId(1, 10.12.2.12, 38267, None)
+26/11/27 03:54:58 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.2.13:42457 with 5.2 GiB RAM, BlockManagerId(3, 10.12.2.13, 42457, None)
+26/11/27 03:54:58 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.11:41114) with ID 2,  ResourceProfileId 0
+26/11/27 03:54:58 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.1.11:42101 with 5.2 GiB RAM, BlockManagerId(2, 10.12.1.11, 42101, None)
+26/11/27 03:54:58 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.12:56296) with ID 4,  ResourceProfileId 0
+26/11/27 03:54:58 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/11/27 03:54:59 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.1.12:35139 with 5.2 GiB RAM, BlockManagerId(4, 10.12.1.12, 35139, None)
+26/11/27 03:55:02 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+executors=4 app=spark-3fae18baecc1456485dbe9f1449f236d
+biến thể: ['p1a_filter_scan__works_flat', 'p1b_filter_join__works_flat', 'p1c_full_scan__works_flat', 'p1a_filter_scan__works_by_year', 'p1b_filter_join__works_by_year', 'p1c_full_scan__works_by_year', 'p2_join__flat_smj', 'p2_join__bucket_spj']
+RESULT e5|p1a_filter_scan__works_flat|rep1          wall=     6.0s rows=        24 checksum=11215420639 shuffleR=        0MB spill=      0MB task p50/max=0.104/0.104s joins= exch=1
+RESULT e5|p1b_filter_join__works_flat|rep1          wall=    14.3s rows=      4401 checksum=2198225778079 shuffleR=      194MB spill=      0MB task p50/max=3.204/6.17s joins=SortMergeJoinx1 exch=3
+RESULT e5|p1c_full_scan__works_flat|rep1            wall=     2.9s rows=        24 checksum=13182362278 shuffleR=        0MB spill=      0MB task p50/max=0.083/0.083s joins= exch=1
+RESULT e5|p1a_filter_scan__works_by_year|rep1       wall=     1.3s rows=        24 checksum=11215420639 shuffleR=        0MB spill=      0MB task p50/max=0.058/0.058s joins= exch=1
+RESULT e5|p1b_filter_join__works_by_year|rep1       wall=     7.2s rows=      4401 checksum=2198225778079 shuffleR=      193MB spill=      0MB task p50/max=1.77/3.557s joins=SortMergeJoinx1 exch=3
+RESULT e5|p1c_full_scan__works_by_year|rep1         wall=     5.7s rows=        24 checksum=13182362278 shuffleR=        0MB spill=      0MB task p50/max=0.102/0.102s joins= exch=1
+RESULT e5|p2_join__flat_smj|rep1                    wall=    24.8s rows=   4512587 checksum=2255127944963665 shuffleR=      466MB spill=      0MB task p50/max=0.355/1.421s joins=SortMergeJoinx1 exch=3
+RESULT e5|p2_join__bucket_spj|rep1                  wall=    13.0s rows=   4512587 checksum=2255127944963665 shuffleR=      116MB spill=      0MB task p50/max=0.107/0.251s joins=SortMergeJoinx1 exch=1
+RESULT e5|p1a_filter_scan__works_flat|rep2          wall=     1.8s rows=        24 checksum=11215420639 shuffleR=        0MB spill=      0MB task p50/max=0.022/0.022s joins= exch=1
+RESULT e5|p1b_filter_join__works_flat|rep2          wall=     7.6s rows=      4401 checksum=2198225778079 shuffleR=      194MB spill=      0MB task p50/max=2.68/3.322s joins=SortMergeJoinx1 exch=3
+RESULT e5|p1c_full_scan__works_flat|rep2            wall=     1.7s rows=        24 checksum=13182362278 shuffleR=        0MB spill=      0MB task p50/max=0.017/0.017s joins= exch=1
+RESULT e5|p1a_filter_scan__works_by_year|rep2       wall=     0.5s rows=        24 checksum=11215420639 shuffleR=        0MB spill=      0MB task p50/max=0.009/0.009s joins= exch=1
+RESULT e5|p1b_filter_join__works_by_year|rep2       wall=     6.2s rows=      4401 checksum=2198225778079 shuffleR=      193MB spill=      0MB task p50/max=1.701/2.732s joins=SortMergeJoinx1 exch=3
+RESULT e5|p1c_full_scan__works_by_year|rep2         wall=     4.7s rows=        24 checksum=13182362278 shuffleR=        0MB spill=      0MB task p50/max=0.021/0.021s joins= exch=1
+RESULT e5|p2_join__flat_smj|rep2                    wall=    17.5s rows=   4512587 checksum=2255127944963665 shuffleR=      466MB spill=      0MB task p50/max=0.268/0.601s joins=SortMergeJoinx1 exch=3
+RESULT e5|p2_join__bucket_spj|rep2                  wall=     8.8s rows=   4512587 checksum=2255127944963665 shuffleR=      116MB spill=      0MB task p50/max=0.063/0.175s joins=SortMergeJoinx1 exch=1
+RESULT e5|p1a_filter_scan__works_flat|rep3          wall=     1.4s rows=        24 checksum=11215420639 shuffleR=        0MB spill=      0MB task p50/max=0.014/0.014s joins= exch=1
+RESULT e5|p1b_filter_join__works_flat|rep3          wall=     6.2s rows=      4401 checksum=2198225778079 shuffleR=      194MB spill=      0MB task p50/max=2.129/2.313s joins=SortMergeJoinx1 exch=3
+RESULT e5|p1c_full_scan__works_flat|rep3            wall=     1.3s rows=        24 checksum=13182362278 shuffleR=        0MB spill=      0MB task p50/max=0.011/0.011s joins= exch=1
+RESULT e5|p1a_filter_scan__works_by_year|rep3       wall=     0.5s rows=        24 checksum=11215420639 shuffleR=        0MB spill=      0MB task p50/max=0.008/0.008s joins= exch=1
+RESULT e5|p1b_filter_join__works_by_year|rep3       wall=     5.8s rows=      4401 checksum=2198225778079 shuffleR=      193MB spill=      0MB task p50/max=1.525/2.243s joins=SortMergeJoinx1 exch=3
+RESULT e5|p1c_full_scan__works_by_year|rep3         wall=     3.2s rows=        24 checksum=13182362278 shuffleR=        0MB spill=      0MB task p50/max=0.015/0.015s joins= exch=1
+RESULT e5|p2_join__flat_smj|rep3                    wall=    16.2s rows=   4512587 checksum=2255127944963665 shuffleR=      466MB spill=      0MB task p50/max=0.272/0.567s joins=SortMergeJoinx1 exch=3
+RESULT e5|p2_join__bucket_spj|rep3                  wall=     8.3s rows=   4512587 checksum=2255127944963665 shuffleR=      116MB spill=      0MB task p50/max=0.055/0.122s joins=SortMergeJoinx1 exch=1
+== SUMMARY (median theo biến thể) ==
+p1a_filter_scan__works_flat        median=     1.8s min=     1.4s max=     6.0s n=3 checksum_stable=True out_rows=24 checksum=11215420639
+p1b_filter_join__works_flat        median=     7.6s min=     6.2s max=    14.3s n=3 checksum_stable=True out_rows=4401 checksum=2198225778079
+p1c_full_scan__works_flat          median=     1.7s min=     1.3s max=     2.9s n=3 checksum_stable=True out_rows=24 checksum=13182362278
+p1a_filter_scan__works_by_year     median=     0.5s min=     0.5s max=     1.3s n=3 checksum_stable=True out_rows=24 checksum=11215420639
+p1b_filter_join__works_by_year     median=     6.2s min=     5.8s max=     7.2s n=3 checksum_stable=True out_rows=4401 checksum=2198225778079
+p1c_full_scan__works_by_year       median=     4.7s min=     3.2s max=     5.7s n=3 checksum_stable=True out_rows=24 checksum=13182362278
+p2_join__flat_smj                  median=    17.5s min=    16.2s max=    24.8s n=3 checksum_stable=True out_rows=4512587 checksum=2255127944963665
+p2_join__bucket_spj                median=     8.8s min=     8.3s max=    13.0s n=3 checksum_stable=True out_rows=4512587 checksum=2255127944963665
+BENCH OK
+26/11/27 04:00:30 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.

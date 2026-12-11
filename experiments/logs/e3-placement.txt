@@ -1,0 +1,28 @@
+=== NODES ===
+NAME                                  STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP     OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME
+gke-lake-default-pool-793f3516-sqc7   Ready    <none>   14h   v1.36.4-gke.2377000   10.128.0.25   34.61.135.27    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+gke-lake-work-4566e659-6t9w           Ready    <none>   14h   v1.36.4-gke.2377000   10.128.0.26   136.71.3.106    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+gke-lake-work-4566e659-ssl8           Ready    <none>   14h   v1.36.4-gke.2377000   10.128.0.27   35.254.104.61   Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+=== CURRENT LAKE PODS ===
+NAME                                 READY   STATUS      RESTARTS   AGE     IP           NODE                                  NOMINATED NODE   READINESS GATES
+e1-driver                            0/1     Completed   0          14h     10.12.0.19   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+e1r-driver                           0/1     Completed   0          14h     10.12.0.21   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+e2-driver                            0/1     Completed   0          13m     10.12.0.29   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+e3-x1-driver                         0/1     Completed   0          25m     10.12.0.27   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+e3-x2-driver                         0/1     Completed   0          29m     10.12.0.26   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+e3-x4-driver                         0/1     Completed   0          32m     10.12.0.25   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+e5-driver                            0/1     Completed   0          57m     10.12.0.23   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+postgres-0                           1/1     Running     0          39h     10.12.0.18   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+spark-history-76d68df54b-x8dq6       1/1     Running     0          39h     10.12.0.16   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+superset-dc49768fd-h94pm             1/1     Running     0          4m14s   10.12.0.30   gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+trino-coordinator-65884b9d49-2rh4f   1/1     Running     0          39h     10.12.0.3    gke-lake-default-pool-793f3516-sqc7   <none>           <none>
+trino-worker-86f876965d-66lgd        1/1     Running     0          4m15s   10.12.2.22   gke-lake-work-4566e659-ssl8           <none>           <none>
+trino-worker-86f876965d-lggsz        1/1     Running     0          4m15s   10.12.1.20   gke-lake-work-4566e659-6t9w           <none>           <none>
+=== EXECUTOR REGISTRATIONS FROM LOGS ===
+logs/e3-x1-20261127-042640.log:26/11/27 04:26:45 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.18:58178) with ID 1,  ResourceProfileId 0
+logs/e3-x2-20261127-042257.log:26/11/27 04:23:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.17:49880) with ID 1,  ResourceProfileId 0
+logs/e3-x2-20261127-042257.log:26/11/27 04:23:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.16:59236) with ID 2,  ResourceProfileId 0
+logs/e3-x4-20261127-041917.log:26/11/27 04:19:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.15:36678) with ID 1,  ResourceProfileId 0
+logs/e3-x4-20261127-041917.log:26/11/27 04:19:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.16:60746) with ID 3,  ResourceProfileId 0
+logs/e3-x4-20261127-041917.log:26/11/27 04:19:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.14:54846) with ID 2,  ResourceProfileId 0
+logs/e3-x4-20261127-041917.log:26/11/27 04:19:27 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.15:39278) with ID 4,  ResourceProfileId 0

@@ -1,0 +1,85 @@
+synced spark/jobs -> configmap/spark-jobs
+sparkapplication.sparkoperator.k8s.io/skew created
+>> chờ driver pod skew-driver ...
+26/11/23 18:34:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/23 18:34:18 INFO SparkContext: Running Spark version 3.5.7
+26/11/23 18:34:18 INFO SparkContext: OS info Linux, 6.12.110+, amd64
+26/11/23 18:34:18 INFO SparkContext: Java version 17.0.16
+26/11/23 18:34:18 INFO ResourceUtils: ==============================================================
+26/11/23 18:34:18 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/23 18:34:18 INFO ResourceUtils: ==============================================================
+26/11/23 18:34:18 INFO SparkContext: Submitted application: skew_profile
+26/11/23 18:34:18 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1500, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 9216, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/23 18:34:18 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/23 18:34:18 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/23 18:34:18 INFO SecurityManager: Changing view acls to: spark
+26/11/23 18:34:18 INFO SecurityManager: Changing modify acls to: spark
+26/11/23 18:34:18 INFO SecurityManager: Changing view acls groups to: 
+26/11/23 18:34:18 INFO SecurityManager: Changing modify acls groups to: 
+26/11/23 18:34:18 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/11/23 18:34:19 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/11/23 18:34:19 INFO SparkEnv: Registering MapOutputTracker
+26/11/23 18:34:19 INFO SparkEnv: Registering BlockManagerMaster
+26/11/23 18:34:19 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/23 18:34:19 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/23 18:34:19 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/23 18:34:19 INFO DiskBlockManager: Created local directory at /var/data/spark-3ba36f06-fc2b-4f52-9a7d-352673d6e207/blockmgr-42e31ca8-d042-4ac3-b8a2-996df851ea6d
+26/11/23 18:34:19 INFO MemoryStore: MemoryStore started with capacity 1663.2 MiB
+26/11/23 18:34:19 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/23 18:34:19 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/23 18:34:19 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/23 18:34:20 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/11/23 18:34:21 INFO ExecutorPodsAllocator: Going to request 2 executors from Kubernetes for ResourceProfile Id: 0, target: 2, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/11/23 18:34:21 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/11/23 18:34:22 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/23 18:34:22 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/23 18:34:22 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/11/23 18:34:22 INFO NettyBlockTransferService: Server created on skew-80d8dda209afdf63-driver-svc.lake.svc 10.12.0.32:7079
+26/11/23 18:34:22 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/23 18:34:22 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, skew-80d8dda209afdf63-driver-svc.lake.svc, 7079, None)
+26/11/23 18:34:22 INFO BlockManagerMasterEndpoint: Registering block manager skew-80d8dda209afdf63-driver-svc.lake.svc:7079 with 1663.2 MiB RAM, BlockManagerId(driver, skew-80d8dda209afdf63-driver-svc.lake.svc, 7079, None)
+26/11/23 18:34:22 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, skew-80d8dda209afdf63-driver-svc.lake.svc, 7079, None)
+26/11/23 18:34:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, skew-80d8dda209afdf63-driver-svc.lake.svc, 7079, None)
+26/11/23 18:34:24 INFO GhfsStorageStatistics: Detected potential high latency for operation op_get_file_status. latencyMs=609; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/23 18:34:24 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/11/23 18:34:24 INFO SingleEventLogFileWriter: Logging events to gs://oalake-1742-lake/spark-events/spark-7b910c4482af42a386f5c96a03b4fcd2.inprogress
+26/11/23 18:34:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.1.19:34116
+26/11/23 18:34:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.2.18:38684
+26/11/23 18:34:27 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.19:34126) with ID 1,  ResourceProfileId 0
+26/11/23 18:34:27 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.1.19:46311 with 5.2 GiB RAM, BlockManagerId(1, 10.12.1.19, 46311, None)
+26/11/23 18:34:27 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.18:38686) with ID 2,  ResourceProfileId 0
+26/11/23 18:34:27 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/11/23 18:34:27 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.2.18:43393 with 5.2 GiB RAM, BlockManagerId(2, 10.12.2.18, 43393, None)
+SKEW work_authorships.first_institution_id: rows=2,244,483 distinct=33,374 null=34.15% top1=34.15% top10=51.72% max/median partition=148.67939078465395
+SKEW authorship_institutions.institution_id: rows=1,774,484 distinct=38,399 null=0.00% top1=19.29% top10=22.91% max/median partition=53.711016820730414
+SKEW work_authorships.author_id: rows=2,244,483 distinct=1,353,129 null=1.13% top1=4.33% top10=15.71% max/median partition=11.305086545609004
+SKEW work_countries.country_code: rows=482,946 distinct=206 null=0.00% top1=24.18% top10=74.84% max/median partition=335.63505747126436
+SKEW work_topics.topic_id: rows=2,029,851 distinct=4,420 null=0.00% top1=5.18% top10=16.88% max/median partition=13.706023230750809
+SKEW works.publication_year: rows=689,719 distinct=223 null=0.25% top1=19.22% top10=47.22% max/median partition=425.90372670807454
+SKEW works.source_id: rows=689,719 distinct=67,089 null=10.33% top1=15.01% top10=32.95% max/median partition=48.987155963302754
+SKEW work_references.cited_work_id: rows=5,952,427 distinct=4,739,812 null=0.00% top1=0.15% top10=0.24% max/median partition=1.3099616084057386
++-----------------------+--------------------+-------+----------+--------------------+---------------------+---------------------+------------------+---------------------+------------------+--------------------+
+|table_name             |key_name            |n_rows |n_distinct|null_share          |top1_share           |top10_share          |max_partition_rows|median_partition_rows|max_over_median   |non_empty_partitions|
++-----------------------+--------------------+-------+----------+--------------------+---------------------+---------------------+------------------+---------------------+------------------+--------------------+
+|works                  |publication_year    |689719 |223       |0.00253871504192287 |0.19220436148634443  |0.47217490021298525  |137141            |322                  |425.90372670807454|144                 |
+|work_countries         |country_code        |482946 |206       |0.0                 |0.24184898518674966  |0.7484149366595851   |116801            |348                  |335.63505747126436|121                 |
+|work_authorships       |first_institution_id|2244483|33374     |0.3414951238213878  |0.3414951238213878   |0.517175224762228    |771200            |5187                 |148.67939078465395|200                 |
+|authorship_institutions|institution_id      |1774484|38399     |0.0                 |0.19288480482213421  |0.22907053543452632  |354439            |6599                 |53.711016820730414|200                 |
+|works                  |source_id           |689719 |67089     |0.10326814253340853 |0.15006981103898834  |0.3294675077821547   |106792            |2180                 |48.987155963302754|200                 |
+|work_topics            |topic_id            |2029851|4420      |0.0                 |0.05180725087703482  |0.16881830242712395  |114459            |8351                 |13.706023230750809|200                 |
+|work_authorships       |author_id           |2244483|1353129   |0.011271638056514573|0.04330395908545531  |0.1570584406297575   |106460            |9417                 |11.305086545609004|200                 |
+|work_references        |cited_work_id       |5952427|4739812   |0.0                 |0.0014973724163269873|0.0023775176075237882|38898             |29694                |1.3099616084057386|200                 |
++-----------------------+--------------------+-------+----------+--------------------+---------------------+---------------------+------------------+---------------------+------------------+--------------------+
+
++--------+-------+-----+------+
+|k_bucket|n_works|max_k|pairs |
++--------+-------+-----+------+
+|0-1     |543265 |1    |0     |
+|2-5     |139038 |5    |357902|
+|6-20    |7389   |20   |186629|
+|21-100  |27     |40   |8258  |
++--------+-------+-----+------+
+
+SKEW OK
+26/11/23 18:36:14 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
+>> skew: COMPLETED  (log: logs/skew-20261123-183415.log)

@@ -1,0 +1,43 @@
+synced spark/jobs -> configmap/spark-jobs
+job.batch/oa-download created
+pod/oa-download-vnbs8 condition met
+== Đọc manifest OpenAlex ==
+  release date: 2026-10-14  format: jsonl
+  works (toàn bộ snapshot)     files=  1898  size=  675.30 GB  records= 464,765,485
+== Works được chọn ==
+  tier 1                       files=     2  size=    1.21 GB  records=     690,628
+  tổng subset                  files=     2  size=    1.21 GB  records=     690,628
+  tỷ lệ lấy mẫu: 0.1789% dung lượng, 0.1486% bản ghi
+== Dimension (tải toàn bộ) ==
+  institutions                 files=    83  size=    0.20 GB  records=     143,455
+  topics                       files=     6  size=    0.01 GB  records=       4,516
+  sources                      files=   136  size=    0.36 GB  records=     268,629
+== Tải 227 file bằng 8 luồng ==
+/usr/local/lib/python3.10/dist-packages/google/api_core/_python_version_support.py:212: FutureWarning: You are using a non-supported Python version (3.10.12). Google will not post any further updates to google.api_core supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.11, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+  10/227 file, 1.2 GB, 2s, 692 MB/s
+  20/227 file, 1.2 GB, 2s, 682 MB/s
+  30/227 file, 1.2 GB, 2s, 664 MB/s
+  40/227 file, 1.2 GB, 2s, 649 MB/s
+  50/227 file, 1.2 GB, 2s, 636 MB/s
+  60/227 file, 1.2 GB, 2s, 623 MB/s
+  70/227 file, 1.2 GB, 2s, 613 MB/s
+  80/227 file, 1.2 GB, 2s, 613 MB/s
+  90/227 file, 1.4 GB, 2s, 686 MB/s
+  100/227 file, 1.4 GB, 2s, 677 MB/s
+  110/227 file, 1.4 GB, 2s, 662 MB/s
+  120/227 file, 1.4 GB, 2s, 651 MB/s
+  130/227 file, 1.4 GB, 2s, 640 MB/s
+  140/227 file, 1.4 GB, 2s, 628 MB/s
+  150/227 file, 1.4 GB, 2s, 619 MB/s
+  160/227 file, 1.4 GB, 2s, 612 MB/s
+  170/227 file, 1.4 GB, 2s, 600 MB/s
+  180/227 file, 1.4 GB, 2s, 591 MB/s
+  190/227 file, 1.4 GB, 2s, 580 MB/s
+  200/227 file, 1.4 GB, 2s, 574 MB/s
+  210/227 file, 1.4 GB, 3s, 565 MB/s
+  220/227 file, 1.6 GB, 3s, 617 MB/s
+  227/227 file, 1.8 GB, 3s, 697 MB/s
+== Xong: copied=0 skipped=227 failed=0 trong 3s ==
+manifest: gs://oalake-1742-lake/raw/openalex/_manifest/selection.json
+job.batch/oa-download condition met

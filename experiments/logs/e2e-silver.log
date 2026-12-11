@@ -1,0 +1,97 @@
+synced spark/jobs -> configmap/spark-jobs
+sparkapplication.sparkoperator.k8s.io/silver created
+>> chờ driver pod silver-driver ...
+26/11/23 18:28:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/23 18:28:29 INFO SparkContext: Running Spark version 3.5.7
+26/11/23 18:28:29 INFO SparkContext: OS info Linux, 6.12.110+, amd64
+26/11/23 18:28:29 INFO SparkContext: Java version 17.0.16
+26/11/23 18:28:29 INFO ResourceUtils: ==============================================================
+26/11/23 18:28:29 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/23 18:28:29 INFO ResourceUtils: ==============================================================
+26/11/23 18:28:29 INFO SparkContext: Submitted application: etl_silver
+26/11/23 18:28:29 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1500, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 9216, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/23 18:28:29 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/23 18:28:29 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/23 18:28:29 INFO SecurityManager: Changing view acls to: spark
+26/11/23 18:28:29 INFO SecurityManager: Changing modify acls to: spark
+26/11/23 18:28:29 INFO SecurityManager: Changing view acls groups to: 
+26/11/23 18:28:29 INFO SecurityManager: Changing modify acls groups to: 
+26/11/23 18:28:29 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/11/23 18:28:29 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/11/23 18:28:29 INFO SparkEnv: Registering MapOutputTracker
+26/11/23 18:28:29 INFO SparkEnv: Registering BlockManagerMaster
+26/11/23 18:28:29 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/23 18:28:29 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/23 18:28:29 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/23 18:28:29 INFO DiskBlockManager: Created local directory at /var/data/spark-5277ba01-49e7-4185-bbdd-1b616dce11b7/blockmgr-1eb4405a-c7d3-4125-99f3-2c4244df2d92
+26/11/23 18:28:29 INFO MemoryStore: MemoryStore started with capacity 1663.2 MiB
+26/11/23 18:28:29 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/23 18:28:30 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/23 18:28:30 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/23 18:28:30 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/11/23 18:28:32 INFO ExecutorPodsAllocator: Going to request 2 executors from Kubernetes for ResourceProfile Id: 0, target: 2, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/11/23 18:28:32 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/11/23 18:28:32 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/23 18:28:32 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/11/23 18:28:32 INFO NettyBlockTransferService: Server created on silver-9062f3a209aa8800-driver-svc.lake.svc 10.12.0.30:7079
+26/11/23 18:28:32 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/23 18:28:32 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, silver-9062f3a209aa8800-driver-svc.lake.svc, 7079, None)
+26/11/23 18:28:32 INFO BlockManagerMasterEndpoint: Registering block manager silver-9062f3a209aa8800-driver-svc.lake.svc:7079 with 1663.2 MiB RAM, BlockManagerId(driver, silver-9062f3a209aa8800-driver-svc.lake.svc, 7079, None)
+26/11/23 18:28:32 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, silver-9062f3a209aa8800-driver-svc.lake.svc, 7079, None)
+26/11/23 18:28:32 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, silver-9062f3a209aa8800-driver-svc.lake.svc, 7079, None)
+26/11/23 18:28:32 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/23 18:28:34 INFO GhfsStorageStatistics: Detected potential high latency for operation op_get_file_status. latencyMs=545; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/23 18:28:34 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/11/23 18:28:34 INFO GhfsStorageStatistics: Detected potential high latency for operation op_mkdirs. latencyMs=193; previousMaxLatencyMs=0; operationCount=1; context=gs://oalake-1742-lake/spark-events
+26/11/23 18:28:34 INFO SingleEventLogFileWriter: Logging events to gs://oalake-1742-lake/spark-events/spark-389dddc0f28942c6b699f14c9e2b2730.inprogress
+26/11/23 18:28:36 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.1.17:35396
+26/11/23 18:28:36 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.12.2.16:41388
+26/11/23 18:28:37 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.1.17:35408) with ID 1,  ResourceProfileId 0
+26/11/23 18:28:37 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.1.17:40265 with 5.2 GiB RAM, BlockManagerId(1, 10.12.1.17, 40265, None)
+26/11/23 18:28:37 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.12.2.16:41404) with ID 2,  ResourceProfileId 0
+26/11/23 18:28:37 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/11/23 18:28:37 INFO BlockManagerMasterEndpoint: Registering block manager 10.12.2.16:41667 with 5.2 GiB RAM, BlockManagerId(2, 10.12.2.16, 41667, None)
+DQ silver.institutions          rows                                      143,455 
+DQ silver.topics                rows                                        4,516 
+DQ silver.sources               rows                                      268,629 
+DQ silver.institutions          null_country_code                           6,362 (4.435%) 
+DQ bronze.works                 rows                                      690,628 
+DQ bronze.works                 rejected_malformed_json                         0 (0.000%) loại
+DQ bronze.works                 rejected_null_id                                0 (0.000%) loại
+DQ bronze.works                 rejected_paratext                             909 (0.132%) loại: bìa, mục lục...
+DQ bronze.works                 duplicate_work_ids                              0 (0.000%) không có trùng
+DQ silver.works                 rows                                      689,719 
+DQ silver.works                 null_publication_year                       1,751 (0.254%) 
+DQ silver.works                 year_outside_2000_2025                    271,501 (39.364%) 
+DQ silver.works                 null_cited_by_count                             0 (0.000%) 
+DQ silver.works                 null_type                                       0 (0.000%) 
+DQ silver.works                 null_is_oa                                      0 (0.000%) 
+DQ silver.works                 null_primary_topic                         13,102 (1.900%) 
+DQ silver.works                 null_source_id                             71,226 (10.327%) 
+DQ silver.works                 no_authorship                               1,033 (0.150%) 
+DQ silver.works                 no_institution                            263,133 (38.151%) 
+DQ silver.works                 no_country                                263,947 (38.269%) 
+DQ silver.works                 no_reference                              448,167 (64.978%) 
+DQ silver.works                 institutions_gt_100                             0 (0.000%) 
+DQ silver.work_topics           rows                                    2,029,851 files=2 size_mb=11
+DQ silver.work_authorships      rows                                    2,244,483 files=2 size_mb=17
+DQ silver.authorship_institutions rows                                    1,774,484 files=2 size_mb=13
+DQ silver.work_institutions     rows                                      703,305 files=4 size_mb=5
+DQ silver.work_countries        rows                                      482,946 files=4 size_mb=3
+DQ silver.work_references       rows                                    5,952,427 files=2 size_mb=28
+DQ silver.works                 size_mb                                        14 files=2
+DQ silver.work_authorships      authorship_without_institution            766,480 (34.150%) khoá NULL -> nguồn skew ở E4
+DQ silver.work_topics           fk_topic_id_not_in_topics                       0 (0.000%) 
+DQ silver.work_institutions     fk_institution_id_not_in_institutions              0 (0.000%) 
+DQ silver.works                 fk_source_id_not_in_sources                     0 (0.000%) 
+DQ silver.work_references       citation_target_in_subset                  17,629 (0.296%) phần còn lại là dangling (đích ngoài subset)
+Số dòng theo tier:
++----+------+
+|tier| count|
++----+------+
+|   1|689719|
++----+------+
+
+SILVER OK
+26/11/23 18:30:54 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
+>> silver: COMPLETED  (log: logs/silver-20261123-182831.log)

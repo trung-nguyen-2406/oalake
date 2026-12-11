@@ -1,0 +1,8 @@
+              field_name              |                 topic_name                  |   n    | pct  
+--------------------------------------+---------------------------------------------+--------+------
+ Medicine                             | Microbial Natural Products and Biosynthesis | 364011 | 16.1 
+ Social Sciences                      | Higher Education Governance and Development | 304719 | 13.5 
+ Engineering                          | Architecture, Modernity, and Design         | 232729 | 10.3 
+ Agricultural and Biological Sciences | Botany and Plant Ecology Studies            | 189528 |  8.4 
+ Arts and Humanities                  | Ancient Near East History                   | 177607 |  7.9 
+(5 rows)

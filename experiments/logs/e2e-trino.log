@@ -1,0 +1,6 @@
+Nov 23, 2026 6:40:03 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ _col0 
+-------
+ 37580 
+(1 row)

@@ -9,7 +9,7 @@ FROM lake.gold.citation_hist;
 SELECT year, oa_status, n_works,
        CAST(n_works AS double) / sum(n_works) OVER (PARTITION BY year) AS share
 FROM lake.gold.oa_by_year;
-
+ 
 -- name: v_source_type_share  (thị phần loại nguồn xuất bản trong mỗi năm)
 SELECT year, source_type, sum(n_works) AS n_works,
        CAST(sum(n_works) AS double) / sum(sum(n_works)) OVER (PARTITION BY year) AS share
