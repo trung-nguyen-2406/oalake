@@ -3,3 +3,12 @@ lake-key.json
 /logs/
 __pycache__/
 .rendered/
+
+# Local docs, report, slides & macOS metadata
+.DS_Store
+/report/
+/slides/
+docs/*.pdf
+docs/*.docx
+docs/samples/
+docs/img/th*_e6_*.png
